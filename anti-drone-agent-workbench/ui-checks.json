@@ -1,0 +1,22 @@
+[
+  {
+    "page": "workbench",
+    "name": "工作台可打开并显示任务",
+    "steps": [
+      { "action": "visible", "selector": ".workbench" },
+      { "action": "text", "selector": ".task-group", "value": "待我处理" }
+    ]
+  },
+  {
+    "page": "workbench",
+    "name": "资料齐备任务可办结",
+    "steps": [
+      { "action": "click", "role": "button", "name": "备案资料核实" },
+      { "action": "click", "role": "button", "name": "记录核实结果" },
+      { "action": "fill", "selector": ".action-form textarea", "value": "已核对备案资料" },
+      { "action": "fill", "selector": ".action-form input", "value": "备案回执 B-018" },
+      { "action": "click", "role": "button", "name": "确认提交" },
+      { "action": "text", "selector": ".success-note", "value": "已办结" }
+    ]
+  }
+]

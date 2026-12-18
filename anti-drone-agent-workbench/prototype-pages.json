@@ -1,0 +1,47 @@
+{
+  "sourceId": "anti-drone-agent-workbench",
+  "viewer": {
+    "projectPath": ""
+  },
+  "groups": [
+    {
+      "id": "workspace",
+      "title": "Agent 工作台",
+      "order": 0
+    }
+  ],
+  "pages": [
+    {
+      "id": "workbench",
+      "title": "Agent 工作台",
+      "doc": "workbench.md",
+      "hash": "#/workbench",
+      "mode": "screen",
+      "parent": "workspace",
+      "order": 0,
+      "ready": {
+        "selector": ".workbench"
+      }
+    },
+    {
+      "id": "detail",
+      "title": "任务执行详情",
+      "doc": "detail.md",
+      "hash": "#/detail",
+      "mode": "screen",
+      "parent": "workspace",
+      "order": 1,
+      "ready": { "selector": ".detail-page" }
+    },
+    {
+      "id": "builder",
+      "title": "Agent 搭建",
+      "doc": "builder.md",
+      "hash": "#/builder",
+      "mode": "screen",
+      "parent": "workspace",
+      "order": 2,
+      "ready": { "selector": ".builder-page" }
+    }
+  ]
+}
