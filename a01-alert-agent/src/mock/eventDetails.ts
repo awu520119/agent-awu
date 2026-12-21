@@ -1,0 +1,90 @@
+export const events = [
+  {
+    id: 'AL-001',
+    name: '低空目标入侵告警',
+    place: '体育馆，东门',
+    source: '侦测设备，东门站',
+    status: '未处置',
+    time: '2026-12-16 14:05:22',
+    droneName: 'DJI Mavic 3T',
+    droneSn: '1581F6QEC23A9',
+    coordinate: '116.397128, 39.916527',
+    rawEvent: '{"target_type":"UAV","confidence":0.96,"altitude":86,"speed":12.4}',
+    relatedTask: 'AN-020，告警核查任务，待人工',
+    disposalRecords: [],
+  },
+  {
+    id: 'AL-002',
+    name: '低空目标入侵告警',
+    place: '体育馆，北侧停车场',
+    source: '侦测设备，北侧站',
+    status: '处置中',
+    time: '2026-12-16 14:12:08',
+    droneName: 'Autel EVO II Pro',
+    droneSn: 'AU2P-2024-0816',
+    coordinate: '116.399842, 39.918104',
+    rawEvent: '{"target_type":"UAV","confidence":0.91,"altitude":112,"speed":8.7}',
+    relatedTask: 'AN-021，告警核查任务，已完成',
+    disposalRecords: ['14:28 值班员接收告警，正在核查目标轨迹'],
+  },
+  {
+    id: 'AL-003',
+    name: '低空目标入侵告警',
+    place: '展览中心，西广场',
+    source: '侦测设备，西广场站',
+    status: '未处置',
+    time: '2026-12-16 14:16:41',
+    droneName: '未知无人机',
+    droneSn: '未识别',
+    coordinate: '116.392614, 39.914238',
+    rawEvent: '{"target_type":"UAV","confidence":0.73,"altitude":64,"speed":18.2}',
+    relatedTask: '未创建分析任务',
+    disposalRecords: [],
+  },
+  {
+    id: 'AL-004',
+    name: '低空目标入侵告警',
+    place: '展览中心，南广场',
+    source: '侦测设备，南广场站',
+    status: '处置中',
+    time: '2026-12-16 13:52:18',
+    droneName: 'DJI Matrice 30T',
+    droneSn: 'DJI-M30T-0328',
+    coordinate: '116.394221, 39.913602',
+    rawEvent: '{"target_type":"UAV","confidence":0.88,"altitude":98,"speed":10.6}',
+    relatedTask: 'AN-017，现场查看任务，已暂停',
+    disposalRecords: ['13:55 值班员发起无人机现场查看，任务已暂停等待继续'],
+  },
+  {
+    id: 'AL-005',
+    name: '低空目标入侵告警',
+    place: '体育馆，西门',
+    source: '侦测设备，西门站',
+    status: '已处置',
+    time: '2026-12-16 12:28:44',
+    droneName: 'Autel EVO Max 4T',
+    droneSn: 'AEM4T-2025-0122',
+    coordinate: '116.165821, 30.249102',
+    rawEvent: '{"target_type":"UAV","confidence":0.97,"altitude":72,"speed":5.1}',
+    relatedTask: 'AN-018，摄像头实时分析，已完成',
+    disposalRecords: [
+      '12:28:44 接收告警',
+      '12:29 启动实时分析 AN-018',
+      '12:31:20 西门广场 CAM-02 产生 1 条候选线索',
+      '12:36 告警以误报结束，已归档',
+      '12:37 摄像头分析资源已释放',
+    ],
+  },
+];
+
+export function localDate(d = new Date()) {
+  return [
+    d.getFullYear(),
+    String(d.getMonth() + 1).padStart(2, '0'),
+    String(d.getDate()).padStart(2, '0'),
+  ].join('-');
+}
+export function eventTime(a: { id: string; at: string; date?: string }) {
+  if (a.date) return a.date + ' ' + a.at;
+  return events.find((e) => e.id === a.id)?.time.slice(0, 16) ?? '2026-12-16 ' + a.at;
+}

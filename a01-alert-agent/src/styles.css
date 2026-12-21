@@ -1,0 +1,300 @@
+:root {
+  font-family: var(--design-font-family);
+  font-size: var(--design-font-size);
+  line-height: var(--design-line-height);
+  color: var(--design-text);
+  background: var(--design-page);
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-width: 0;
+  min-height: 100%;
+  margin: 0;
+}
+
+.white-card {
+  border-radius: var(--design-card-radius);
+  background: var(--design-surface);
+  box-shadow: var(--design-card-shadow);
+}
+
+.filter-panel {
+  min-height: 64px;
+  padding: var(--design-card-padding);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.list-panel {
+  flex: 1;
+  min-width: 0;
+  padding: 0 var(--design-card-padding) var(--design-card-padding);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.list-panel .ant-table-wrapper {
+  min-width: 0;
+}
+.list-panel .ant-pagination {
+  margin-bottom: 0;
+}
+
+.query-search-control {
+  display: flex;
+  width: var(--design-query-width);
+  height: var(--design-control-height);
+  flex-shrink: 0;
+}
+
+.query-search-control .ant-form-item {
+  flex: 1;
+  min-width: 0;
+}
+
+.query-search-control .ant-input {
+  width: 100%;
+  height: var(--design-control-height);
+  border-color: var(--design-border);
+  border-right: 0;
+  border-radius: var(--design-control-radius) 0 0 var(--design-control-radius);
+}
+.query-search-control .ant-input-affix-wrapper {
+  flex: 1;
+  min-width: 0;
+  height: var(--design-control-height);
+  border-radius: var(--design-control-radius) 0 0 var(--design-control-radius);
+  border-right: 0;
+}
+.query-search-control .ant-input-affix-wrapper .ant-input {
+  height: auto;
+}
+
+.query-search-button {
+  flex: 0 0 var(--design-query-button-width);
+  width: var(--design-query-button-width);
+  height: var(--design-control-height);
+  border: 0;
+  border-radius: 0 var(--design-control-radius) var(--design-control-radius) 0;
+  color: #fff;
+  background: var(--design-primary);
+}
+
+.query-search-button:hover,
+.query-search-button:focus {
+  color: #fff;
+  background: color-mix(in srgb, var(--design-primary) 90%, black);
+}
+
+.list-panel .ant-table-cell .ant-btn-link {
+  padding-inline: 0;
+}
+
+/* Keep the fixed action column visibly separated while the table scrolls. */
+.list-panel .ant-table-cell-fix-right-first::after {
+  box-shadow: inset -10px 0 8px -8px rgba(0, 0, 0, 0.12);
+}
+
+.design-drawer .ant-drawer-header {
+  min-height: var(--design-drawer-header-height);
+  padding: 16px var(--design-drawer-padding);
+  background: var(--design-drawer-header-background);
+}
+
+.design-drawer .ant-drawer-body {
+  padding: var(--design-drawer-padding);
+}
+
+.muted {
+  color: var(--design-muted);
+}
+.design-drawer .ant-drawer-footer {
+  padding: 12px var(--design-drawer-padding);
+  display: flex;
+  justify-content: flex-end;
+  background: var(--design-surface);
+  border-top: 1px solid var(--design-divider);
+  box-shadow: var(--design-footer-shadow);
+  position: relative;
+  z-index: 1;
+}
+.design-drawer .ant-drawer-header-title {
+  min-width: 0;
+}
+.design-drawer .ant-descriptions-item-content {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.ant-table-cell {
+  font-variant-numeric: tabular-nums;
+}
+.design-drawer .ant-form-item {
+  margin-top: 0;
+  margin-bottom: var(--design-form-gap);
+  padding: 0;
+}
+.design-drawer .ant-form-item-label {
+  padding-bottom: 0;
+}
+.design-drawer .ant-form-item-explain-error {
+  font-size: var(--design-helper-size);
+  line-height: 18px;
+}
+.design-drawer .ant-drawer-title {
+  font-size: var(--design-drawer-title-size);
+  line-height: 24px;
+  font-weight: 700;
+}
+.ant-btn:focus-visible {
+  outline: 2px solid var(--design-primary);
+  outline-offset: 2px;
+}
+.list-panel > .ant-table-wrapper {
+  flex: 1;
+  min-height: 0;
+}
+.list-panel .ant-table-pagination {
+  margin-top: var(--design-pagination-gap);
+}
+.query-search-button:hover {
+  filter: brightness(1.08);
+}
+
+/* Figma component states; preserve visible keyboard focus and viewport adaptation. */
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-affix-wrapper-focused {
+  background: var(--design-surface);
+}
+.ant-select-focused .ant-select-selector {
+  background: var(--design-surface) !important;
+}
+.ant-pagination .ant-pagination-item-active a {
+  color: var(--design-primary);
+}
+.ant-pagination .ant-pagination-item-active:hover a {
+  color: var(--design-primary);
+}
+.ant-tabs .ant-tabs-tab-active .ant-tabs-tab-btn,
+.ant-pagination .ant-pagination-item-active a,
+.ant-pagination .ant-pagination-item-active:hover a,
+.ant-select-dropdown .ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  color: var(--design-primary) !important;
+}
+.ant-menu-light .ant-menu-item-selected,
+.ant-menu-light .ant-menu-submenu-selected > .ant-menu-submenu-title,
+.ant-segmented-item-selected .ant-segmented-item-label,
+.ant-radio-button-wrapper-checked:not(.ant-radio-button-wrapper-disabled) {
+  color: var(--design-primary) !important;
+}
+.ant-btn-primary,
+.ant-btn-primary:hover,
+.ant-btn-primary:focus {
+  color: #fff;
+}
+.ant-btn-primary:active {
+  color: #fff;
+}
+.ant-alert-success {
+  background: var(--design-successBg);
+  border-color: var(--design-successBorder);
+}
+.ant-alert-warning {
+  background: var(--design-warningBg);
+  border-color: var(--design-warningBorder);
+}
+.ant-alert-error {
+  background: var(--design-errorBg);
+  border-color: var(--design-errorBorder);
+}
+.ant-alert-info {
+  background: var(--design-primaryLight);
+  border-color: var(--design-primaryBorder);
+}
+.ant-empty-description {
+  color: var(--design-helper);
+}
+.ant-modal .ant-modal-title {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 700;
+}
+.ant-popover .ant-popover-inner {
+  border-radius: 2px;
+}
+.ant-modal-mask {
+  background: rgba(0, 0, 0, 0.45) !important;
+}
+.ant-modal .ant-modal-content {
+  box-shadow:
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 6px 16px rgba(0, 0, 0, 0.08),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05);
+}
+.ant-popover:has(.ant-popconfirm) {
+  min-width: min(300px, calc(100vw - 32px));
+}
+.ant-tabs .ant-tabs-ink-bar {
+  height: 2px;
+}
+
+/* Figma source: navigation, list and overlay details. */
+.design-drawer .ant-drawer-header {
+  height: 56px;
+  padding: 16px 24px;
+  box-shadow: inset 0 -1px 0 #f0f0f0;
+}
+.design-drawer .ant-drawer-footer {
+  min-height: 56px;
+  gap: 12px;
+}
+.design-drawer .ant-drawer-mask {
+  background: rgba(0, 0, 0, 0.4);
+}
+.ant-pagination .ant-pagination-total-text {
+  margin-right: auto;
+  color: var(--design-helper);
+}
+.list-panel .ant-table-pagination {
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 0;
+  margin: 0;
+}
+.ant-pagination .ant-pagination-item {
+  border: 1px solid var(--design-border);
+  background: white;
+}
+.ant-pagination .ant-pagination-item-active {
+  border-color: var(--design-primary);
+}
+.ant-tabs .ant-tabs-tab + .ant-tabs-tab {
+  margin-left: 32px;
+}
+.ant-tabs .ant-tabs-tab {
+  min-height: 52px;
+}
+.ant-tabs .ant-tabs-tab-active .ant-tabs-tab-btn {
+  font-weight: 500;
+}
+.ant-modal-confirm .ant-modal-content,
+.delete-chat-modal .ant-modal-content {
+  padding: 32px 32px 24px;
+}
+.ant-modal-confirm,
+.delete-chat-modal {
+  max-width: calc(100vw - 32px);
+}
+.ant-badge-count {
+  font-family: DIN, 'Helvetica Neue', sans-serif;
+}

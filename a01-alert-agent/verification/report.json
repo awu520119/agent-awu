@@ -1,0 +1,955 @@
+{
+  "createdAt": "2026-12-15T09:28:38.966942+00:00",
+  "artifact": "/Users/awu/Desktop/Work/反无项目/admin-demo-code/a01-alert-agent/dist/admin-share.html",
+  "sha256": "5f10a6ab2dca6d975a5c5726e07199ad8442d5715b4f91b0c5cc8347961f41d7",
+  "design": {
+    "version": 3,
+    "name": "反无告警工作台",
+    "colors": {
+      "primary": "#3D53B5",
+      "success": "#16805E",
+      "warning": "#9B570D",
+      "error": "#FF4D4F",
+      "text": "#202B3C",
+      "muted": "#4E5D71",
+      "placeholder": "#778197",
+      "border": "#DCE4EF",
+      "divider": "#E6EBF2",
+      "page": "#F3F5F8",
+      "surface": "#FFFFFF",
+      "helper": "#5B6A7D",
+      "input": "#FFFFFF",
+      "primaryLight": "#ECF1FB",
+      "primaryBorder": "#CCD8F1",
+      "successBg": "#EAF7F0",
+      "successBorder": "#BFE4D1",
+      "warningBg": "#FFF4E1",
+      "warningBorder": "#F5D9A7",
+      "errorBg": "#FFF1F0",
+      "errorBorder": "#FF7875"
+    },
+    "typography": {
+      "family": "'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif",
+      "size": 14,
+      "lineHeight": 22,
+      "titleSize": 18,
+      "titleWeight": 500,
+      "helperSize": 14,
+      "drawerTitleSize": 16
+    },
+    "layout": {
+      "pagePadding": 24,
+      "pageGap": 16,
+      "cardPadding": 24,
+      "scrollMode": "table"
+    },
+    "navigation": {
+      "mode": "light",
+      "width": 248,
+      "collapsedWidth": 80,
+      "itemHeight": 40,
+      "showBrand": true,
+      "brand": "反无告警 Agent",
+      "subtitle": "低空安全工作台",
+      "darkBackground": "#000000",
+      "darkSubmenu": "#171C24",
+      "darkItemText": "#D9DEE7",
+      "darkText": "#FFFFFF",
+      "darkMuted": "#AAB1BD"
+    },
+    "header": {
+      "visible": true,
+      "height": 68,
+      "background": "#FFFFFF",
+      "showAccount": true,
+      "border": true
+    },
+    "controls": {
+      "height": 32,
+      "radius": 2,
+      "cardRadius": 8,
+      "cardShadow": false,
+      "queryWidth": 200,
+      "queryButtonWidth": 40
+    },
+    "table": {
+      "paddingBlock": 13,
+      "paddingInline": 12,
+      "headerBackground": "#FAFAFA",
+      "headerText": "#8F9499",
+      "paginationGap": 16
+    },
+    "form": {
+      "itemGap": 16,
+      "columnGap": 16,
+      "columns": 1,
+      "labelPosition": "vertical"
+    },
+    "drawer": {
+      "formWidth": 600,
+      "detailWidth": 800,
+      "padding": 24,
+      "headerHeight": 56,
+      "headerTint": true,
+      "footerShadow": true
+    }
+  },
+  "scenarios": [
+    {
+      "page": "alert-agent",
+      "name": "自然语言检索、选择告警并启动共享分析",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".new-chat"
+        },
+        {
+          "action": "visible",
+          "selector": ".empty-conversation",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查一下体育馆刚才的无人机告警，有备案吗？"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".alarm-choices button",
+          "value": 2,
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "就是 14:05 东门那条，看看现在有什么线索。"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "尚未启动"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "启动实时分析"
+        },
+        {
+          "action": "text",
+          "selector": ".proposal-fields",
+          "value": "300 米",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "index": 1,
+          "value": "1 条待核查线索"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "AN-021 · 运行中"
+        },
+        {
+          "action": "click",
+          "selector": ".snapshot-footer .link-button"
+        },
+        {
+          "action": "text",
+          "selector": ".candidate",
+          "value": "关联待人工核验",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "模拟飞行交接、接收及到场回执",
+      "steps": [
+        {
+          "action": "click",
+          "role": "button",
+          "name": "安排现场查看"
+        },
+        {
+          "action": "fill",
+          "role": "spinbutton",
+          "name": "悬停高度（米 · 演示）",
+          "value": "70"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "等待接收回执",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查询模拟飞行回执')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "已接收，前往现场"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查询模拟飞行回执')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "已到达现场"
+        },
+        {
+          "action": "click",
+          "selector": ".snapshot-footer .link-button"
+        },
+        {
+          "action": "click",
+          "selector": ".evidence-frame:has-text('无人机现场画面')"
+        },
+        {
+          "action": "text",
+          "selector": ".frame-preview",
+          "value": "空中现场画面占位",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "人工核验结束、共享任务保留及释放确认",
+      "steps": [
+        {
+          "action": "click",
+          "role": "button",
+          "name": "启动实时分析"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "人工核验"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "备案与现场一致"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "备注（选填）",
+          "value": "已查看地面监控并复核备案。"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "共享运行中"
+        },
+        {
+          "action": "text",
+          "selector": ".panel-section",
+          "index": 3,
+          "value": "已查看地面监控并复核备案。",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".history-item:has-text('北侧停车场告警')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "AN-021 · 运行中"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "结束告警"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "误报结束"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "已关闭"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "待确认",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查询模拟释放回执')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "已释放"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "设备自动上报与异常状态",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".device-trigger"
+        },
+        {
+          "action": "click",
+          "selector": ".report-options button:has-text('坐标有效')"
+        },
+        {
+          "action": "text",
+          "selector": ".reply-text",
+          "value": "已自动关联共享分析任务"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "未匹配"
+        },
+        {
+          "action": "click",
+          "selector": ".device-trigger"
+        },
+        {
+          "action": "click",
+          "selector": ".report-options button:has-text('坐标缺失')"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "未查询"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "安排无人机到现场查看"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "缺少有效坐标"
+        },
+        {
+          "action": "click",
+          "selector": ".device-trigger"
+        },
+        {
+          "action": "click",
+          "selector": ".report-options button:has-text('查询异常')"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "查询失败"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "启动失败",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "主题预设、自定义颜色与恢复默认",
+      "steps": [
+        {
+          "action": "click",
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "绿色主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #13764F']",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "invalid"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "应用主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "#accent-error"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "#8C265B"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "Enter"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #8C265B']",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "默认主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #3D53B5']"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "历史会话就地重命名、取消与删除",
+      "steps": [
+        {
+          "action": "click",
+          "role": "button",
+          "name": "体育馆东门告警的更多操作"
+        },
+        {
+          "action": "click",
+          "role": "menuitem",
+          "name": "重命名"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "对话名称",
+          "value": "东门复核记录"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "对话名称",
+          "value": "Escape"
+        },
+        {
+          "action": "text",
+          "selector": ".workbench-path h1",
+          "value": "体育馆东门告警"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "体育馆东门告警的更多操作"
+        },
+        {
+          "action": "click",
+          "role": "menuitem",
+          "name": "重命名"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "对话名称",
+          "value": "东门复核记录",
+          "checkpoint": true
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "对话名称",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".workbench-path h1",
+          "value": "东门复核记录"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "告警 AL-001 核验了吗？"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".workbench-path h1",
+          "value": "东门复核记录"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "东门复核记录的更多操作"
+        },
+        {
+          "action": "click",
+          "role": "menuitem",
+          "name": "删除"
+        },
+        {
+          "action": "text",
+          "selector": ".delete-chat-detail",
+          "value": "东门复核记录",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "取消删除对话"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 3
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "坐标缺失告警的更多操作"
+        },
+        {
+          "action": "click",
+          "role": "menuitem",
+          "name": "删除"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "确认删除对话"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 2
+        },
+        {
+          "action": "text",
+          "selector": ".workbench-path h1",
+          "value": "东门复核记录"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "东门复核记录的更多操作"
+        },
+        {
+          "action": "click",
+          "role": "menuitem",
+          "name": "删除"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "确认删除对话"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 1
+        },
+        {
+          "action": "text",
+          "selector": ".workbench-path h1",
+          "value": "北侧停车场告警"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "左侧栏收起展开、草稿保留及会话切换",
+      "steps": [
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "正在撰写核查问题"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "收起左侧栏"
+        },
+        {
+          "action": "hidden",
+          "selector": "#agent-sidebar"
+        },
+        {
+          "action": "visible",
+          "role": "button",
+          "name": "展开左侧栏",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".workbench-path h1",
+          "value": "体育馆东门告警"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001"
+        },
+        {
+          "action": "value",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "正在撰写核查问题"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "展开左侧栏"
+        },
+        {
+          "action": "visible",
+          "selector": "#agent-sidebar",
+          "checkpoint": true
+        },
+        {
+          "action": "value",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "正在撰写核查问题"
+        },
+        {
+          "action": "click",
+          "selector": ".history-item:has-text('北侧停车场告警')"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-002"
+        }
+      ]
+    }
+  ],
+  "scope": "布局及已声明操作；截图仍需视觉审阅，不代表全部业务验收",
+  "results": [
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "入口布局",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-0-final.png"
+      ],
+      "stepsCompleted": 0,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "自然语言检索、选择告警并启动共享分析",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-1-1.png",
+        "alert-agent-1440-1-4.png",
+        "alert-agent-1440-1-10.png",
+        "alert-agent-1440-1-15.png",
+        "alert-agent-1440-1-final.png"
+      ],
+      "stepsCompleted": 16,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "模拟飞行交接、接收及到场回执",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-2-3.png",
+        "alert-agent-1440-2-10.png",
+        "alert-agent-1440-2-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "人工核验结束、共享任务保留及释放确认",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-3-7.png",
+        "alert-agent-1440-3-14.png",
+        "alert-agent-1440-3-final.png"
+      ],
+      "stepsCompleted": 17,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "设备自动上报与异常状态",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-4-13.png",
+        "alert-agent-1440-4-final.png"
+      ],
+      "stepsCompleted": 14,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "主题预设、自定义颜色与恢复默认",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-5-2.png",
+        "alert-agent-1440-5-8.png",
+        "alert-agent-1440-5-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "历史会话就地重命名、取消与删除",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-6-7.png",
+        "alert-agent-1440-6-15.png",
+        "alert-agent-1440-6-final.png"
+      ],
+      "stepsCompleted": 28,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "左侧栏收起展开、草稿保留及会话切换",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-7-3.png",
+        "alert-agent-1440-7-8.png",
+        "alert-agent-1440-7-final.png"
+      ],
+      "stepsCompleted": 12,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "入口布局",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-0-final.png"
+      ],
+      "stepsCompleted": 0,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "自然语言检索、选择告警并启动共享分析",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-1-1.png",
+        "alert-agent-1920-1-4.png",
+        "alert-agent-1920-1-10.png",
+        "alert-agent-1920-1-15.png",
+        "alert-agent-1920-1-final.png"
+      ],
+      "stepsCompleted": 16,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "模拟飞行交接、接收及到场回执",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-2-3.png",
+        "alert-agent-1920-2-10.png",
+        "alert-agent-1920-2-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "人工核验结束、共享任务保留及释放确认",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-3-7.png",
+        "alert-agent-1920-3-14.png",
+        "alert-agent-1920-3-final.png"
+      ],
+      "stepsCompleted": 17,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "设备自动上报与异常状态",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-4-13.png",
+        "alert-agent-1920-4-final.png"
+      ],
+      "stepsCompleted": 14,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "主题预设、自定义颜色与恢复默认",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-5-2.png",
+        "alert-agent-1920-5-8.png",
+        "alert-agent-1920-5-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "历史会话就地重命名、取消与删除",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-6-7.png",
+        "alert-agent-1920-6-15.png",
+        "alert-agent-1920-6-final.png"
+      ],
+      "stepsCompleted": 28,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "左侧栏收起展开、草稿保留及会话切换",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-7-3.png",
+        "alert-agent-1920-7-8.png",
+        "alert-agent-1920-7-final.png"
+      ],
+      "stepsCompleted": 12,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "businessScenariosExecuted": 14
+}

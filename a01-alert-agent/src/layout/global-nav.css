@@ -1,0 +1,51 @@
+.agent-logo {
+  display: block;
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 3px 5px rgb(0 0 0 / 16%));
+}
+.sidebar-toggle-icon {
+  display: block;
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sidebar-toggle-icon.reversed {
+  transform: scaleX(-1);
+}
+.global-nav-user {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--design-text);
+  font-family: var(--design-font-family);
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  cursor: pointer;
+}
+.global-nav-user:hover,
+.global-nav-user.open {
+  background: var(--design-primaryLight);
+  color: var(--design-primary);
+}
+.global-nav-avatar {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--design-primary);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}

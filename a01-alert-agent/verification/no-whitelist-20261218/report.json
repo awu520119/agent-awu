@@ -1,0 +1,158 @@
+{
+  "createdAt": "2026-12-18T02:50:39.066386+00:00",
+  "artifact": "/Users/awu/Desktop/Work/反无项目/admin-demo-code/a01-alert-agent/dist/admin-share.html",
+  "sha256": "a0798815c9d91937c294be3fd840647de830f3a0c4b9ea84dad4599bf12cdf0c",
+  "design": {
+    "version": 3,
+    "name": "反无告警工作台",
+    "colors": {
+      "primary": "#3D53B5",
+      "success": "#16805E",
+      "warning": "#9B570D",
+      "error": "#FF4D4F",
+      "text": "#202124",
+      "muted": "#555b63",
+      "placeholder": "#737982",
+      "border": "#e3e5e8",
+      "divider": "#ebedef",
+      "page": "#f7f7f8",
+      "surface": "#FFFFFF",
+      "helper": "#626870",
+      "input": "#FFFFFF",
+      "primaryLight": "#f0f2f8",
+      "primaryBorder": "#d9deeb",
+      "successBg": "#EAF7F0",
+      "successBorder": "#BFE4D1",
+      "warningBg": "#FFF4E1",
+      "warningBorder": "#F5D9A7",
+      "errorBg": "#FFF1F0",
+      "errorBorder": "#FF7875"
+    },
+    "typography": {
+      "family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "size": 14,
+      "lineHeight": 22,
+      "titleSize": 18,
+      "titleWeight": 500,
+      "helperSize": 13,
+      "drawerTitleSize": 16
+    },
+    "layout": {
+      "pagePadding": 24,
+      "pageGap": 16,
+      "cardPadding": 24,
+      "scrollMode": "table"
+    },
+    "navigation": {
+      "mode": "light",
+      "width": 248,
+      "collapsedWidth": 80,
+      "itemHeight": 40,
+      "showBrand": true,
+      "brand": "低空反无 Agent",
+      "subtitle": "低空安全工作台",
+      "darkBackground": "#000000",
+      "darkSubmenu": "#171C24",
+      "darkItemText": "#D9DEE7",
+      "darkText": "#FFFFFF",
+      "darkMuted": "#AAB1BD"
+    },
+    "header": {
+      "visible": true,
+      "height": 56,
+      "background": "#FFFFFF",
+      "showAccount": true,
+      "border": true
+    },
+    "controls": {
+      "height": 36,
+      "radius": 8,
+      "cardRadius": 12,
+      "cardShadow": false,
+      "queryWidth": 200,
+      "queryButtonWidth": 40
+    },
+    "table": {
+      "paddingBlock": 13,
+      "paddingInline": 12,
+      "headerBackground": "#FAFAFA",
+      "headerText": "#626870",
+      "paginationGap": 16
+    },
+    "form": {
+      "itemGap": 16,
+      "columnGap": 16,
+      "columns": 1,
+      "labelPosition": "vertical"
+    },
+    "drawer": {
+      "formWidth": 600,
+      "detailWidth": 800,
+      "padding": 24,
+      "headerHeight": 56,
+      "headerTint": false,
+      "footerShadow": false
+    }
+  },
+  "scenarios": [
+    {
+      "page": "alert-agent",
+      "name": "组合查询与候选继承",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "体育馆刚才的告警有备案吗"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "东门那条"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "R-018",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "备案和线索怎么样"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "地面画面来自",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "R-018",
+          "checkpoint": true
+        }
+      ]
+    }
+  ],
+  "scope": "布局及已声明操作；截图仍需视觉审阅，不代表全部业务验收",
+  "results": [],
+  "setupError": "BrowserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/x2/4pn7pp8n7bv32ryrf8jxw87w0000gn/T/playwright_chromiumdev_profile-mhv374 --remote-debugging-pipe --no-startup-window\n<launched> pid=5430\nCall log:\n  - <launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,BoundaryEventDispatchTracksNodeRemoval,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,Translate,AutoDeElevate,OptimizationHints,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/x2/4pn7pp8n7bv32ryrf8jxw87w0000gn/T/playwright_chromiumdev_profile-mhv374 --remote-debugging-pipe --no-startup-window\n  - <launched> pid=5430\n  - [pid=5430] <gracefully close start>\n  - [pid=5430] <kill>\n  - [pid=5430] <will force kill>\n  - [pid=5430] exception while trying to kill process: Error: kill EPERM\n  - [pid=5430] <process did exit: exitCode=null, signal=SIGABRT>\n  - [pid=5430] starting temporary directories cleanup\n  - [pid=5430] finished temporary directories cleanup\n  - [pid=5430] <gracefully close end>\n",
+  "passed": false,
+  "businessScenariosExecuted": 0
+}

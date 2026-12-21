@@ -1,0 +1,129 @@
+{
+  "htmlSha256": "4cf315e224613ce86e4bec8059aa18473e8f87631722c82db81bb647c211b016",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "分析失败、重新配置及关闭焦点返回",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "人工核验后仍需确认结束",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "归档遗留飞行任务显著提示及窄屏边界",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "浏览器拒绝复制时明确失败反馈",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "无运行时错误",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "分析失败、重新配置及关闭焦点返回",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "人工核验后仍需确认结束",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "归档遗留飞行任务显著提示及窄屏边界",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "浏览器拒绝复制时明确失败反馈",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "无运行时错误",
+      "passed": true,
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "分析失败、重新配置及关闭焦点返回",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "人工核验后仍需确认结束",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "归档遗留飞行任务显著提示及窄屏边界",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "浏览器拒绝复制时明确失败反馈",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "无运行时错误",
+      "passed": true,
+      "errors": []
+    }
+  ],
+  "passed": true
+}

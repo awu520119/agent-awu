@@ -1,0 +1,129 @@
+{
+  "htmlSha256": "e860ceaab3341bedf88c3f58d0c8e72c1bd79f11a3d9820114299e4c918dfb35",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "failure",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "stale_clue",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "verified",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "residual",
+      "passed": false,
+      "error": "Locator expected to contain text '已接收任务'\nActual value: 摄像头分析关闭中任务详情分析任务编号AN-EDGE分析范围半径 300 米 · 2 路摄像头摄像头通道入口 CAM-99、外围 CAM-98无人机现场查看已接收，前往现场查询进度任务详情执行无人机现场设备 01实时算力释放任务关闭中分析任务 AN-EDGE已释放 0/2 路，剩余 2 路 \nCall log:\n  - Expect \"to_contain_text\" with timeout 5000ms\n  - waiting for locator(\".task-overview\")\n    14 × locator resolved to <div aria-label=\"核查任务进展\" class=\"dossier-facts task-overview\">…</div>\n       - unexpected value \"摄像头分析关闭中任务详情分析任务编号AN-EDGE分析范围半径 300 米 · 2 路摄像头摄像头通道入口 CAM-99、外围 CAM-98无人机现场查看已接收，前往现场查询进度任务详情执行无人机现场设备 01实时算力释放任务关闭中分析任务 AN-EDGE已释放 0/2 路，剩余 2 路\"\n\nAria snapshot:\n- article:\n  - heading \"摄像头分析\" [level=4]\n  - text: 关闭中\n  - group: 任务详情\n- article:\n  - heading \"无人机现场查看\" [level=4]\n  - text: 已接收，前往现场\n  - button \"查询进度\"\n  - group: 任务详情\n- strong: 实时算力释放\n- text: 任务关闭中 分析任务 AN-EDGE\n- paragraph:\n  - strong: 已释放 0/2 路\n  - text: ，剩余 2 路\n- progressbar \"实时算力释放进度\""
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "copy_denied",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "failure",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "stale_clue",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "verified",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "residual",
+      "passed": false,
+      "error": "Locator expected to contain text '已接收任务'\nActual value: 摄像头分析关闭中任务详情分析任务编号AN-EDGE分析范围半径 300 米 · 2 路摄像头摄像头通道入口 CAM-99、外围 CAM-98无人机现场查看已接收，前往现场查询进度任务详情执行无人机现场设备 01实时算力释放任务关闭中分析任务 AN-EDGE已释放 0/2 路，剩余 2 路 \nCall log:\n  - Expect \"to_contain_text\" with timeout 5000ms\n  - waiting for locator(\".task-overview\")\n    14 × locator resolved to <div aria-label=\"核查任务进展\" class=\"dossier-facts task-overview\">…</div>\n       - unexpected value \"摄像头分析关闭中任务详情分析任务编号AN-EDGE分析范围半径 300 米 · 2 路摄像头摄像头通道入口 CAM-99、外围 CAM-98无人机现场查看已接收，前往现场查询进度任务详情执行无人机现场设备 01实时算力释放任务关闭中分析任务 AN-EDGE已释放 0/2 路，剩余 2 路\"\n\nAria snapshot:\n- article:\n  - heading \"摄像头分析\" [level=4]\n  - text: 关闭中\n  - group: 任务详情\n- article:\n  - heading \"无人机现场查看\" [level=4]\n  - text: 已接收，前往现场\n  - button \"查询进度\"\n  - group: 任务详情\n- strong: 实时算力释放\n- text: 任务关闭中 分析任务 AN-EDGE\n- paragraph:\n  - strong: 已释放 0/2 路\n  - text: ，剩余 2 路\n- progressbar \"实时算力释放进度\""
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "copy_denied",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "failure",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "stale_clue",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "verified",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "residual",
+      "passed": false,
+      "error": "Locator expected to contain text '已接收任务'\nActual value: 摄像头分析关闭中任务详情分析任务编号AN-EDGE分析范围半径 300 米 · 2 路摄像头摄像头通道入口 CAM-99、外围 CAM-98无人机现场查看已接收，前往现场查询进度任务详情执行无人机现场设备 01实时算力释放任务关闭中分析任务 AN-EDGE已释放 0/2 路，剩余 2 路 \nCall log:\n  - Expect \"to_contain_text\" with timeout 5000ms\n  - waiting for locator(\".task-overview\")\n    14 × locator resolved to <div aria-label=\"核查任务进展\" class=\"dossier-facts task-overview\">…</div>\n       - unexpected value \"摄像头分析关闭中任务详情分析任务编号AN-EDGE分析范围半径 300 米 · 2 路摄像头摄像头通道入口 CAM-99、外围 CAM-98无人机现场查看已接收，前往现场查询进度任务详情执行无人机现场设备 01实时算力释放任务关闭中分析任务 AN-EDGE已释放 0/2 路，剩余 2 路\"\n\nAria snapshot:\n- article:\n  - heading \"摄像头分析\" [level=4]\n  - text: 关闭中\n  - group: 任务详情\n- article:\n  - heading \"无人机现场查看\" [level=4]\n  - text: 已接收，前往现场\n  - button \"查询进度\"\n  - group: 任务详情\n- strong: 实时算力释放\n- text: 任务关闭中 分析任务 AN-EDGE\n- paragraph:\n  - strong: 已释放 0/2 路\n  - text: ，剩余 2 路\n- progressbar \"实时算力释放进度\""
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "copy_denied",
+      "passed": true
+    }
+  ],
+  "passed": false
+}

@@ -1,0 +1,39 @@
+{
+  "sourceId": "a01-alert-agent",
+  "viewer": {
+    "projectPath": "../agent-workbench-viewer"
+  },
+  "groups": [
+    {
+      "id": "general",
+      "title": "告警核查",
+      "order": 0
+    }
+  ],
+  "pages": [
+    {
+      "id": "alert-agent",
+      "title": "工作台",
+      "doc": "A01-核心反无告警-Agent流程.md",
+      "hash": "#/agent",
+      "mode": "screen",
+      "parent": "general",
+      "order": 0,
+      "ready": {
+        "selector": ".agent-workbench"
+      }
+    },
+    {
+      "id": "events",
+      "title": "告警中心",
+      "doc": "A01-核心反无告警-Agent流程.md",
+      "hash": "#/events",
+      "mode": "screen",
+      "parent": "general",
+      "order": 1,
+      "ready": {
+        "selector": ".structural-shell"
+      }
+    }
+  ]
+}

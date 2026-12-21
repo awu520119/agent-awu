@@ -1,0 +1,126 @@
+{
+  "htmlSha256": "aebac9314a03c3bdea9f4a0320ceec8e60a13ede3e43d2cfcbc52344aa908eec",
+  "results": [
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "failure",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "stale_clue",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "verified",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "residual",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "case": "copy_denied",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "failure",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "stale_clue",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "verified",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "residual",
+      "passed": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "case": "copy_denied",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "failure",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "stale_clue",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "verified",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "residual",
+      "passed": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "case": "copy_denied",
+      "passed": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,4 @@
+对话告警2Aadmin智能工作台新建对话 对话历史新对话2Aadmin后台任务 1 进行中 1 待关注暂无数据先找到一条告警，再决定如何处置。输入告警编号、时间或地点。我会先查找告警，再给出核查建议。试试这些问题查找一条告警查一下体育馆刚才的无人机告警查看指定编号告警 AL-001 核验了吗？查看待
+prefill + stop passed
+narrow: capture, manual review and evidence passed
+camera picker passed

@@ -1,0 +1,181 @@
+.agent-reply .snapshot.chat-alert-card {
+  padding: 20px;
+  margin-top: 12px;
+  border: 1px solid var(--design-border);
+  border-radius: var(--design-card-radius);
+  background: var(--design-surface);
+  box-shadow: none;
+  color: var(--design-text);
+}
+.chat-alert-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.chat-alert-heading > strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+.chat-alert-status {
+  flex: none;
+  font-size: 12px;
+  line-height: 22px;
+  padding: 0 8px;
+  background: var(--design-page);
+  color: var(--design-muted);
+  border-radius: var(--design-control-radius);
+}
+.chat-alert-status[data-status='待处理'] {
+  background: var(--design-warningBg);
+  color: var(--design-text);
+  border: 1px solid var(--design-warningBorder);
+  font-weight: 600;
+}
+.chat-alert-status[data-status='处理中'] {
+  background: var(--design-primaryLight);
+  color: var(--design-text);
+  border: 1px solid var(--design-primaryBorder);
+  font-weight: 600;
+}
+.chat-alert-status[data-status='已结束'] {
+  background: var(--design-successBg);
+  color: var(--design-text);
+  border: 1px solid var(--design-successBorder);
+  font-weight: 600;
+}
+.chat-alert-card .chat-alert-coordinates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.chat-alert-coordinates > span:first-child {
+  color: var(--design-muted);
+}
+.chat-alert-card .chat-alert-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin: 6px 0 0;
+  color: var(--design-helper);
+  font-size: 12px;
+  line-height: 20px;
+}
+.chat-alert-card .chat-alert-result {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+.chat-alert-result > span {
+  color: var(--design-helper);
+}
+.chat-alert-card .brief-open-action,
+.chat-alert-card .closure-review-action {
+  margin: 16px 0 0;
+}
+.chat-alert-card .ant-btn-primary {
+  box-shadow: none;
+  font-size: 13px;
+}
+.chat-alert-card .chat-alert-warning {
+  margin: 12px 0 0;
+  color: var(--design-warning);
+  font-size: 13px;
+  line-height: 22px;
+}
+.agent-reply .chat-alert-card .evidence-index {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 20px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--design-divider);
+}
+.chat-alert-card .evidence-index .evidence-index-label {
+  margin: 0 0 4px;
+  padding: 0;
+  color: var(--design-helper);
+  font-size: 12px;
+  line-height: 20px;
+}
+.agent-reply .chat-alert-card .evidence-index > button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 12px 0;
+  min-height: 48px;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--design-divider);
+  border-radius: 0;
+  color: var(--design-text);
+  text-align: left;
+}
+.agent-reply .chat-alert-card .evidence-index > button:last-child {
+  border-bottom: 0;
+}
+.agent-reply .chat-alert-card .evidence-index > button:hover {
+  background: var(--design-page);
+}
+.chat-alert-card .evidence-index > button > .anticon:first-child {
+  color: var(--design-helper);
+  font-size: 16px;
+  width: 20px;
+  flex: none;
+}
+.chat-alert-card .evidence-index > button > strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 22px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.chat-alert-card .evidence-index > button > .anticon:last-child {
+  color: var(--design-helper);
+  font-size: 12px;
+}
+.chat-alert-card .chat-alert-outcome {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 16px 0 0;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.chat-alert-card .chat-alert-outcome div {
+  min-width: 0;
+}
+.chat-alert-card .chat-alert-outcome dt {
+  font-size: 12px;
+  color: var(--design-helper);
+  font-weight: 400;
+  margin: 0 0 4px;
+}
+.chat-alert-card .chat-alert-outcome dd {
+  font-size: 14px;
+  color: var(--design-text);
+  font-weight: 500;
+  line-height: 22px;
+  margin: 0;
+}
+@container reply (max-width:430px) {
+  .agent-reply .snapshot.chat-alert-card {
+    padding: 16px;
+  }
+  .chat-alert-card .chat-alert-outcome {
+    gap: 12px;
+  }
+}

@@ -1,0 +1,47 @@
+.app-shell {
+  min-height: 100vh;
+  background: var(--design-page);
+}
+
+.agent-role-guidance {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 4px 0 14px;
+  color: var(--design-helper);
+  font-size: 12px;
+}
+.agent-role-guidance > div {
+  display: grid;
+  gap: 3px;
+}
+.agent-role-guidance strong {
+  color: var(--design-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.agent-role-guidance span {
+  color: var(--design-helper);
+  font-size: 12px;
+}
+.restore-agent-button.ant-btn {
+  height: 32px;
+  padding-inline: 11px;
+  border-color: var(--design-border);
+  border-radius: 8px;
+  color: var(--design-muted);
+  background: var(--design-surface);
+  box-shadow: none;
+}
+.restore-agent-button.ant-btn:hover {
+  color: var(--design-primary);
+  border-color: var(--design-primaryBorder);
+  background: var(--design-primaryLight);
+}
+.demo-presets {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0;
+  border-block: 1px solid var(--design-divider);
+}

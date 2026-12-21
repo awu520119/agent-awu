@@ -1,0 +1,2431 @@
+{
+  "createdAt": "2026-12-16T15:05:22.707265+00:00",
+  "artifact": "/Users/onelonely/Desktop/tool/admin-demo-code/a01-alert-agent/dist/admin-share.html",
+  "sha256": "7cf0c321a42178d6b033b2824de8c6b612fe5bf9128ceeae358124a90c30c969",
+  "design": {
+    "version": 3,
+    "name": "反无告警工作台",
+    "colors": {
+      "primary": "#3D53B5",
+      "success": "#16805E",
+      "warning": "#9B570D",
+      "error": "#FF4D4F",
+      "text": "#202124",
+      "muted": "#555b63",
+      "placeholder": "#737982",
+      "border": "#e3e5e8",
+      "divider": "#ebedef",
+      "page": "#f7f7f8",
+      "surface": "#FFFFFF",
+      "helper": "#626870",
+      "input": "#FFFFFF",
+      "primaryLight": "#f0f2f8",
+      "primaryBorder": "#d9deeb",
+      "successBg": "#EAF7F0",
+      "successBorder": "#BFE4D1",
+      "warningBg": "#FFF4E1",
+      "warningBorder": "#F5D9A7",
+      "errorBg": "#FFF1F0",
+      "errorBorder": "#FF7875"
+    },
+    "typography": {
+      "family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "size": 14,
+      "lineHeight": 22,
+      "titleSize": 18,
+      "titleWeight": 500,
+      "helperSize": 13,
+      "drawerTitleSize": 16
+    },
+    "layout": {
+      "pagePadding": 24,
+      "pageGap": 16,
+      "cardPadding": 24,
+      "scrollMode": "table"
+    },
+    "navigation": {
+      "mode": "light",
+      "width": 248,
+      "collapsedWidth": 80,
+      "itemHeight": 40,
+      "showBrand": true,
+      "brand": "反无告警 Agent",
+      "subtitle": "低空安全工作台",
+      "darkBackground": "#000000",
+      "darkSubmenu": "#171C24",
+      "darkItemText": "#D9DEE7",
+      "darkText": "#FFFFFF",
+      "darkMuted": "#AAB1BD"
+    },
+    "header": {
+      "visible": true,
+      "height": 56,
+      "background": "#FFFFFF",
+      "showAccount": true,
+      "border": true
+    },
+    "controls": {
+      "height": 36,
+      "radius": 8,
+      "cardRadius": 12,
+      "cardShadow": false,
+      "queryWidth": 200,
+      "queryButtonWidth": 40
+    },
+    "table": {
+      "paddingBlock": 13,
+      "paddingInline": 12,
+      "headerBackground": "#FAFAFA",
+      "headerText": "#626870",
+      "paginationGap": 16
+    },
+    "form": {
+      "itemGap": 16,
+      "columnGap": 16,
+      "columns": 1,
+      "labelPosition": "vertical"
+    },
+    "drawer": {
+      "formWidth": 600,
+      "detailWidth": 800,
+      "padding": 24,
+      "headerHeight": 56,
+      "headerTint": false,
+      "footerShadow": false
+    }
+  },
+  "scenarios": [
+    {
+      "page": "alert-agent",
+      "name": "自然语言检索、选择告警并启动共享分析",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".empty-conversation",
+          "checkpoint": true
+        },
+        {
+          "action": "visible",
+          "selector": ".composer"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查一下体育馆刚才的无人机告警，有备案吗？"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".alarm-choices button",
+          "value": 2,
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "就是 14:05 东门那条，看看现在有什么线索。"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "尚未启动"
+        },
+        {
+          "action": "text",
+          "selector": ".quick-actions button:first-child",
+          "value": "开始周边分析",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "开始周边分析"
+        },
+        {
+          "action": "text",
+          "selector": ".proposal-fields",
+          "value": "周边半径",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"查看候选线索\")"
+        },
+        {
+          "action": "click",
+          "selector": ".refresh-clues"
+        },
+        {
+          "action": "text",
+          "selector": ".candidate",
+          "value": "94%",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".refresh-clues"
+        },
+        {
+          "action": "text",
+          "selector": ".candidate",
+          "value": "92%"
+        },
+        {
+          "action": "visible",
+          "selector": ".capture-frame svg"
+        },
+        {
+          "action": "click",
+          "selector": ".capture-frame"
+        },
+        {
+          "action": "visible",
+          "selector": ".frame-preview-large",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-close"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "1 条待核查目标"
+        },
+        {
+          "action": "text",
+          "selector": ".task-summary",
+          "value": "AN-021 待人工核验"
+        },
+        {
+          "action": "click",
+          "selector": ".task-summary > button:first-child"
+        },
+        {
+          "action": "visible",
+          "selector": ".task-progress-card ul",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".snapshot-footer button:has-text(\"查看证据\")"
+        },
+        {
+          "action": "text",
+          "selector": ".evidence-outcome",
+          "value": "待人工核验",
+          "checkpoint": true
+        },
+        {
+          "action": "count",
+          "selector": ".snapshot",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "现场查看交接、接收及到场回执",
+      "steps": [
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "指派无人机到现场"
+        },
+        {
+          "action": "text",
+          "selector": ".proposal-fields",
+          "value": "120.1680, 30.2473"
+        },
+        {
+          "action": "visible",
+          "selector": ".proposal button[type=submit]:disabled"
+        },
+        {
+          "action": "select",
+          "selector": ".dispatch-inputs select",
+          "value": "巡查二号（EVO II Pro）",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "spinbutton",
+          "name": "悬停高度（米）",
+          "value": "70"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "等待接收回执",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "巡查二号（EVO II Pro）"
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "70 米"
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "指派了哪架无人机？"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "巡查二号（EVO II Pro）"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "70 米"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查看飞行进度')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "已接收，前往现场"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查看飞行进度')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "已到达现场"
+        },
+        {
+          "action": "click",
+          "selector": ".snapshot-footer button:has-text(\"查看证据\")"
+        },
+        {
+          "action": "click",
+          "selector": ".evidence-frame:has-text('无人机现场画面')"
+        },
+        {
+          "action": "text",
+          "selector": ".preview-wrap",
+          "value": "巡查二号"
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"放大画面\"]"
+        },
+        {
+          "action": "visible",
+          "selector": ".frame-preview-large",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".frame-preview-large",
+          "value": "模拟示意图"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "人工核验与结束告警解耦",
+      "steps": [
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "提交人工核验"
+        },
+        {
+          "action": "visible",
+          "selector": ".evidence-workspace",
+          "checkpoint": true
+        },
+        {
+          "action": "hidden",
+          "selector": ".chat-sidebar"
+        },
+        {
+          "action": "visible",
+          "selector": ".proposal select",
+          "checkpoint": true
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "证据不足"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "核验结果已保存"
+        },
+        {
+          "action": "hidden",
+          "selector": ".evidence-workspace"
+        },
+        {
+          "action": "visible",
+          "selector": ".chat-sidebar",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "结束这条告警"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "误报结束"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "告警已结束"
+        },
+        {
+          "action": "text",
+          "selector": ".closure-fields",
+          "value": "证据不足",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".no-release",
+          "value": "无需释放"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "从空白对话查询坐标缺失告警",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".empty-conversation"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-003"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "未查询"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "安排无人机到现场查看"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "缺少有效坐标",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "主题预设、自定义颜色与恢复默认",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[aria-label=\"打开账号菜单\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-dropdown-menu-item:last-child"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "绿色主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #13764F']",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "invalid"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "应用主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "#accent-error"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "#8C265B"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "Enter"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #8C265B']",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "默认主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #3D53B5']"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "新对话在发送后进入历史",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".chat-sidebar"
+        },
+        {
+          "action": "click",
+          "selector": ".new-chat"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 0
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 1,
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "历史折叠与账号设置菜单",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".history-label"
+        },
+        {
+          "action": "hidden",
+          "selector": ".history-section nav"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "打开账号菜单"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-dropdown-menu"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-dropdown-menu",
+          "value": "设置"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "逐路释放及执行记录",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-002"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"结束这条告警\")"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "误报结束"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "任务关闭中",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "CAM-07",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "已释放 1/3 路",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "已释放 3/3 路",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "已全部释放"
+        },
+        {
+          "action": "click",
+          "selector": ".task-entry"
+        },
+        {
+          "action": "visible",
+          "selector": ".alarm-dossier",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".activity-list",
+          "value": "结束告警",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "共享任务保留算力",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".empty-conversation",
+          "checkpoint": true
+        },
+        {
+          "action": "visible",
+          "selector": ".composer"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查一下体育馆刚才的无人机告警，有备案吗？"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".alarm-choices button",
+          "value": 2,
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "就是 14:05 东门那条，看看现在有什么线索。"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "尚未启动"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "开始周边分析"
+        },
+        {
+          "action": "text",
+          "selector": ".proposal-fields",
+          "value": "周边半径",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"结束这条告警\")"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "误报结束"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "共享运行中",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "另有 1 条告警使用",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "按序号选告警并追问备案与证据",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".empty-conversation",
+          "checkpoint": true
+        },
+        {
+          "action": "visible",
+          "selector": ".composer"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查一下体育馆刚才的无人机告警，有备案吗？"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".alarm-choices button",
+          "value": 2,
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "第一条"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "白名单匹配"
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "有备案吗"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "R-018"
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "帮我整理证据"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "地面画面来自"
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "这条告警的坐标是什么"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "120.1680"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "默认无常驻面板，查看告警与原始事件",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "hidden",
+          "selector": ".evidence-workspace"
+        },
+        {
+          "action": "hidden",
+          "selector": ".workflow-guide"
+        },
+        {
+          "action": "visible",
+          "selector": ".active-context",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"查看告警详情\"]"
+        },
+        {
+          "action": "visible",
+          "selector": ".alarm-dossier",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".raw-detail summary"
+        },
+        {
+          "action": "text",
+          "selector": ".raw-detail pre",
+          "value": "target_type"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-drawer-footer button"
+        },
+        {
+          "action": "visible",
+          "selector": ".activity-list",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "证据区固定、切换上下文与恢复布局",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": ".evidence-index button:first-child"
+        },
+        {
+          "action": "visible",
+          "selector": ".evidence-workspace",
+          "checkpoint": true
+        },
+        {
+          "action": "hidden",
+          "selector": ".chat-sidebar"
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"固定证据区\"]"
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"全屏查看证据\"]"
+        },
+        {
+          "action": "visible",
+          "selector": ".workspace-full",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"退出全屏\"]"
+        },
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-002"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".evidence-owner",
+          "value": "已从 AL-001 切换至 AL-002"
+        },
+        {
+          "action": "text",
+          "selector": ".preview-wrap",
+          "value": "CAM-07"
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"关闭证据区\"]"
+        },
+        {
+          "action": "hidden",
+          "selector": ".evidence-workspace"
+        },
+        {
+          "action": "visible",
+          "selector": ".chat-sidebar",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "固定时核验保留工作区和历史",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"提交人工核验\")"
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"固定证据区\"]"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "证据不足"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "text",
+          "selector": ".evidence-workspace",
+          "value": "证据不足"
+        },
+        {
+          "action": "click",
+          "selector": ".task-entry"
+        },
+        {
+          "action": "text",
+          "selector": ".activity-list",
+          "value": "人工核验"
+        },
+        {
+          "action": "text",
+          "selector": ".activity-list",
+          "value": "值班员"
+        }
+      ]
+    },
+    {
+      "page": "events",
+      "name": "告警中心筛选与共享详情",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".inbox-card",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "selector": ".query-search-control input",
+          "value": "AL-003"
+        },
+        {
+          "action": "count",
+          "selector": "tbody tr[data-row-key]",
+          "value": 1
+        },
+        {
+          "action": "click",
+          "selector": ".event-link"
+        },
+        {
+          "action": "text",
+          "selector": ".alarm-dossier",
+          "value": "待设备补充"
+        },
+        {
+          "action": "visible",
+          "selector": ".raw-detail",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".ant-drawer-footer .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-003"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "坐标缺失"
+        }
+      ]
+    },
+    {
+      "page": "events",
+      "name": "处理中告警进入工作台",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".ant-tabs-tab:has-text(\"处理中\")"
+        },
+        {
+          "action": "hidden",
+          "selector": "[data-row-key=\"AL-001\"]"
+        },
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AL-002\"] button:has-text(\"继续处理\")"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-002"
+        },
+        {
+          "action": "visible",
+          "selector": ".task-progress-card",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "双入口与恢复原对话",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": ".inbox-link"
+        },
+        {
+          "action": "visible",
+          "selector": ".inbox-card",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "后台任务暂停及恢复",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".background-entry"
+        },
+        {
+          "action": "visible",
+          "selector": ".background-tasks",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "[data-task=\"AN-021\"] footer .ant-btn-default"
+        },
+        {
+          "action": "text",
+          "selector": ".background-tasks [role=status]",
+          "value": "已暂停"
+        },
+        {
+          "action": "click",
+          "selector": ".background-tasks .ant-tabs-tab:has-text(\"待处理\")"
+        },
+        {
+          "action": "click",
+          "selector": "[data-task=\"AN-021\"] footer .ant-btn-default"
+        },
+        {
+          "action": "text",
+          "selector": ".background-tasks [role=status]",
+          "value": "已继续执行"
+        },
+        {
+          "action": "click",
+          "selector": ".background-tasks .ant-tabs-tab:has-text(\"进行中\")"
+        },
+        {
+          "action": "click",
+          "selector": "[data-task=\"AN-021\"] .ant-btn-link"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-002"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "查询失败后重试",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".background-entry"
+        },
+        {
+          "action": "click",
+          "selector": ".background-tasks .ant-tabs-tab:has-text(\"待处理\")"
+        },
+        {
+          "action": "visible",
+          "selector": "[data-task=\"AN-016\"]",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "[data-task=\"AN-016\"] .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": "[data-task=\"AN-016\"]",
+          "value": "备案重试成功"
+        },
+        {
+          "action": "click",
+          "selector": "[data-task=\"AN-016\"] .ant-btn-link"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-006"
+        },
+        {
+          "action": "click",
+          "selector": ".task-entry"
+        },
+        {
+          "action": "text",
+          "selector": ".activity-list",
+          "value": "重新查询备案"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "账号菜单进入单个 Agent 配置",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[aria-label=\"打开账号菜单\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-dropdown-menu-item:first-child"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-modal",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": ".ant-modal",
+          "value": "Agent 配置"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "独立演练从重置到释放后再次开始",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[aria-label=\"打开账号菜单\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-dropdown-menu-item:has-text(\"模拟设置\")"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-modal-body",
+          "value": "完整演练",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "button:has-text(\"重置并开始演练\")"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-confirm .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001",
+          "checkpoint": true
+        },
+        {
+          "action": "count",
+          "selector": ".history-item small",
+          "value": 0
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"开始周边分析\")"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"查看候选线索\")"
+        },
+        {
+          "action": "click",
+          "selector": ".refresh-clues"
+        },
+        {
+          "action": "text",
+          "selector": ".candidate",
+          "value": "94%",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".refresh-clues"
+        },
+        {
+          "action": "text",
+          "selector": ".candidate",
+          "value": "92%"
+        },
+        {
+          "action": "visible",
+          "selector": ".capture-frame svg"
+        },
+        {
+          "action": "click",
+          "selector": ".capture-frame"
+        },
+        {
+          "action": "visible",
+          "selector": ".frame-preview-large",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-close"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"指派无人机到现场\")"
+        },
+        {
+          "action": "select",
+          "selector": ".dispatch-inputs select",
+          "value": "巡查二号（EVO II Pro）"
+        },
+        {
+          "action": "fill",
+          "selector": ".dispatch-inputs input",
+          "value": "70"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"查看飞行进度\")"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"查看飞行进度\")"
+        },
+        {
+          "action": "text",
+          "selector": ".task-progress-card",
+          "value": "已到达现场",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"提交人工核验\")"
+        },
+        {
+          "action": "text",
+          "selector": ".clue-fields",
+          "value": "画面来源",
+          "checkpoint": true
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "证据不足"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"结束这条告警\")"
+        },
+        {
+          "action": "select",
+          "selector": ".proposal select",
+          "value": "误报结束"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "已释放 1/3 路"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot .release-report",
+          "value": "已释放 3/3 路",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"打开账号菜单\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-dropdown-menu-item:has-text(\"模拟设置\")"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-modal-body",
+          "value": "完整演练",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": "button:has-text(\"重置并开始演练\")"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-confirm .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001",
+          "checkpoint": true
+        },
+        {
+          "action": "visible",
+          "selector": ".quick-actions button:has-text(\"开始周边分析\")"
+        },
+        {
+          "action": "count",
+          "selector": ".release-report",
+          "value": 0
+        }
+      ]
+    },
+    {
+      "page": "events",
+      "name": "按无人机 SN 查询并检查告警字段",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".query-search-control input",
+          "value": "1581F6QEC23A9"
+        },
+        {
+          "action": "count",
+          "selector": "tbody tr[data-row-key]",
+          "value": 1
+        },
+        {
+          "action": "text",
+          "selector": "[data-row-key=\"AL-001\"]",
+          "value": "DJI Mavic 3T",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": "[data-row-key=\"AL-001\"]",
+          "value": "2026-12-16 14:05",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": "[data-row-key=\"AL-001\"]",
+          "value": "120.1680",
+          "checkpoint": true
+        },
+        {
+          "action": "text",
+          "selector": "[data-row-key=\"AL-001\"]",
+          "value": "30.2473",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".event-link"
+        },
+        {
+          "action": "text",
+          "selector": ".dossier-facts",
+          "value": "尚未核验",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "自定义分析半径和校验",
+      "steps": [
+        {
+          "action": "fill",
+          "selector": ".composer textarea",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "selector": ".composer textarea",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text(\"开始周边分析\")"
+        },
+        {
+          "action": "fill",
+          "selector": ".radius-setting input",
+          "value": "0"
+        },
+        {
+          "action": "visible",
+          "selector": ".proposal button[type=submit]:disabled"
+        },
+        {
+          "action": "fill",
+          "selector": ".radius-setting input",
+          "value": "200"
+        },
+        {
+          "action": "text",
+          "selector": ".radius-setting",
+          "value": "覆盖 2 路",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type=submit]"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child",
+          "value": "半径 200 米"
+        },
+        {
+          "action": "click",
+          "selector": "[aria-label=\"查看告警详情\"]"
+        },
+        {
+          "action": "text",
+          "selector": ".alarm-dossier",
+          "value": "200 米",
+          "checkpoint": true
+        }
+      ]
+    }
+  ],
+  "scope": "布局及已声明操作；截图仍需视觉审阅，不代表全部业务验收",
+  "results": [
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "入口布局",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-0-final.png"
+      ],
+      "stepsCompleted": 0,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "自然语言检索、选择告警并启动共享分析",
+      "failures": [
+        "Locator expected to be visible\nActual value: None\nError: strict mode violation: locator(\".capture-frame svg\") resolved to 2 elements:\n    1) <svg aria-hidden=\"true\" viewBox=\"0 0 640 320\" preserveAspectRatio=\"xMidYMid slice\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n    2) <svg width=\"1em\" height=\"1em\" focusable=\"false\" data-icon=\"expand\" aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"64 64 896 896\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n \nCall log:\n  - Expect \"to_be_visible\" locator(\".capture-frame svg\") with timeout 5000ms\n  - waiting for locator(\".capture-frame svg\")\n"
+      ],
+      "screenshots": [
+        "alert-agent-1440-1-0.png",
+        "alert-agent-1440-1-4.png",
+        "alert-agent-1440-1-9.png",
+        "alert-agent-1440-1-11.png",
+        "alert-agent-1440-1-15.png",
+        "alert-agent-1440-1-failure.png"
+      ],
+      "stepsCompleted": 18,
+      "passed": false
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "现场查看交接、接收及到场回执",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-2-5.png",
+        "alert-agent-1440-2-8.png",
+        "alert-agent-1440-2-23.png",
+        "alert-agent-1440-2-final.png"
+      ],
+      "stepsCompleted": 25,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "人工核验与结束告警解耦",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-3-3.png",
+        "alert-agent-1440-3-5.png",
+        "alert-agent-1440-3-10.png",
+        "alert-agent-1440-3-16.png",
+        "alert-agent-1440-3-final.png"
+      ],
+      "stepsCompleted": 18,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "从空白对话查询坐标缺失告警",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-4-6.png",
+        "alert-agent-1440-4-final.png"
+      ],
+      "stepsCompleted": 7,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "主题预设、自定义颜色与恢复默认",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-5-3.png",
+        "alert-agent-1440-5-9.png",
+        "alert-agent-1440-5-final.png"
+      ],
+      "stepsCompleted": 12,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "新对话在发送后进入历史",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-6-5.png",
+        "alert-agent-1440-6-final.png"
+      ],
+      "stepsCompleted": 6,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "历史折叠与账号设置菜单",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-7-final.png"
+      ],
+      "stepsCompleted": 5,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "逐路释放及执行记录",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-8-5.png",
+        "alert-agent-1440-8-6.png",
+        "alert-agent-1440-8-7.png",
+        "alert-agent-1440-8-8.png",
+        "alert-agent-1440-8-11.png",
+        "alert-agent-1440-8-12.png",
+        "alert-agent-1440-8-final.png"
+      ],
+      "stepsCompleted": 13,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "共享任务保留算力",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-9-0.png",
+        "alert-agent-1440-9-4.png",
+        "alert-agent-1440-9-10.png",
+        "alert-agent-1440-9-15.png",
+        "alert-agent-1440-9-16.png",
+        "alert-agent-1440-9-final.png"
+      ],
+      "stepsCompleted": 17,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "按序号选告警并追问备案与证据",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-10-0.png",
+        "alert-agent-1440-10-4.png",
+        "alert-agent-1440-10-final.png"
+      ],
+      "stepsCompleted": 17,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "默认无常驻面板，查看告警与原始事件",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-11-4.png",
+        "alert-agent-1440-11-6.png",
+        "alert-agent-1440-11-10.png",
+        "alert-agent-1440-11-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "证据区固定、切换上下文与恢复布局",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-12-3.png",
+        "alert-agent-1440-12-7.png",
+        "alert-agent-1440-12-15.png",
+        "alert-agent-1440-12-final.png"
+      ],
+      "stepsCompleted": 16,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "固定时核验保留工作区和历史",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-13-final.png"
+      ],
+      "stepsCompleted": 10,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "双入口与恢复原对话",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-14-3.png",
+        "alert-agent-1440-14-final.png"
+      ],
+      "stepsCompleted": 7,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "后台任务暂停及恢复",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-15-1.png",
+        "alert-agent-1440-15-final.png"
+      ],
+      "stepsCompleted": 10,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "查询失败后重试",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-16-2.png",
+        "alert-agent-1440-16-final.png"
+      ],
+      "stepsCompleted": 9,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "账号菜单进入单个 Agent 配置",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-17-2.png",
+        "alert-agent-1440-17-final.png"
+      ],
+      "stepsCompleted": 4,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "独立演练从重置到释放后再次开始",
+      "failures": [
+        "Locator expected to be visible\nActual value: None\nError: strict mode violation: locator(\".capture-frame svg\") resolved to 2 elements:\n    1) <svg aria-hidden=\"true\" viewBox=\"0 0 640 320\" preserveAspectRatio=\"xMidYMid slice\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n    2) <svg width=\"1em\" height=\"1em\" focusable=\"false\" data-icon=\"expand\" aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"64 64 896 896\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n \nCall log:\n  - Expect \"to_be_visible\" locator(\".capture-frame svg\") with timeout 5000ms\n  - waiting for locator(\".capture-frame svg\")\n"
+      ],
+      "screenshots": [
+        "alert-agent-1440-18-2.png",
+        "alert-agent-1440-18-5.png",
+        "alert-agent-1440-18-11.png",
+        "alert-agent-1440-18-failure.png"
+      ],
+      "stepsCompleted": 14,
+      "passed": false
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "自定义分析半径和校验",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1440-19-6.png",
+        "alert-agent-1440-19-10.png",
+        "alert-agent-1440-19-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "入口布局",
+      "failures": [],
+      "screenshots": [
+        "events-1440-0-final.png"
+      ],
+      "stepsCompleted": 0,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "告警中心筛选与共享详情",
+      "failures": [],
+      "screenshots": [
+        "events-1440-1-0.png",
+        "events-1440-1-5.png",
+        "events-1440-1-final.png"
+      ],
+      "stepsCompleted": 9,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "处理中告警进入工作台",
+      "failures": [],
+      "screenshots": [
+        "events-1440-2-4.png",
+        "events-1440-2-final.png"
+      ],
+      "stepsCompleted": 5,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1440,
+        900
+      ],
+      "scenario": "按无人机 SN 查询并检查告警字段",
+      "failures": [],
+      "screenshots": [
+        "events-1440-3-2.png",
+        "events-1440-3-3.png",
+        "events-1440-3-4.png",
+        "events-1440-3-5.png",
+        "events-1440-3-7.png",
+        "events-1440-3-final.png"
+      ],
+      "stepsCompleted": 8,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "入口布局",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-0-final.png"
+      ],
+      "stepsCompleted": 0,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "自然语言检索、选择告警并启动共享分析",
+      "failures": [
+        "Locator expected to be visible\nActual value: None\nError: strict mode violation: locator(\".capture-frame svg\") resolved to 2 elements:\n    1) <svg aria-hidden=\"true\" viewBox=\"0 0 640 320\" preserveAspectRatio=\"xMidYMid slice\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n    2) <svg width=\"1em\" height=\"1em\" focusable=\"false\" data-icon=\"expand\" aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"64 64 896 896\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n \nCall log:\n  - Expect \"to_be_visible\" locator(\".capture-frame svg\") with timeout 5000ms\n  - waiting for locator(\".capture-frame svg\")\n"
+      ],
+      "screenshots": [
+        "alert-agent-1920-1-0.png",
+        "alert-agent-1920-1-4.png",
+        "alert-agent-1920-1-9.png",
+        "alert-agent-1920-1-11.png",
+        "alert-agent-1920-1-15.png",
+        "alert-agent-1920-1-failure.png"
+      ],
+      "stepsCompleted": 18,
+      "passed": false
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "现场查看交接、接收及到场回执",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-2-5.png",
+        "alert-agent-1920-2-8.png",
+        "alert-agent-1920-2-23.png",
+        "alert-agent-1920-2-final.png"
+      ],
+      "stepsCompleted": 25,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "人工核验与结束告警解耦",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-3-3.png",
+        "alert-agent-1920-3-5.png",
+        "alert-agent-1920-3-10.png",
+        "alert-agent-1920-3-16.png",
+        "alert-agent-1920-3-final.png"
+      ],
+      "stepsCompleted": 18,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "从空白对话查询坐标缺失告警",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-4-6.png",
+        "alert-agent-1920-4-final.png"
+      ],
+      "stepsCompleted": 7,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "主题预设、自定义颜色与恢复默认",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-5-3.png",
+        "alert-agent-1920-5-9.png",
+        "alert-agent-1920-5-final.png"
+      ],
+      "stepsCompleted": 12,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "新对话在发送后进入历史",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-6-5.png",
+        "alert-agent-1920-6-final.png"
+      ],
+      "stepsCompleted": 6,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "历史折叠与账号设置菜单",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-7-final.png"
+      ],
+      "stepsCompleted": 5,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "逐路释放及执行记录",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-8-5.png",
+        "alert-agent-1920-8-6.png",
+        "alert-agent-1920-8-7.png",
+        "alert-agent-1920-8-8.png",
+        "alert-agent-1920-8-11.png",
+        "alert-agent-1920-8-12.png",
+        "alert-agent-1920-8-final.png"
+      ],
+      "stepsCompleted": 13,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "共享任务保留算力",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-9-0.png",
+        "alert-agent-1920-9-4.png",
+        "alert-agent-1920-9-10.png",
+        "alert-agent-1920-9-15.png",
+        "alert-agent-1920-9-16.png",
+        "alert-agent-1920-9-final.png"
+      ],
+      "stepsCompleted": 17,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "按序号选告警并追问备案与证据",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-10-0.png",
+        "alert-agent-1920-10-4.png",
+        "alert-agent-1920-10-final.png"
+      ],
+      "stepsCompleted": 17,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "默认无常驻面板，查看告警与原始事件",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-11-4.png",
+        "alert-agent-1920-11-6.png",
+        "alert-agent-1920-11-10.png",
+        "alert-agent-1920-11-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "证据区固定、切换上下文与恢复布局",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-12-3.png",
+        "alert-agent-1920-12-7.png",
+        "alert-agent-1920-12-15.png",
+        "alert-agent-1920-12-final.png"
+      ],
+      "stepsCompleted": 16,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "固定时核验保留工作区和历史",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-13-final.png"
+      ],
+      "stepsCompleted": 10,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "双入口与恢复原对话",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-14-3.png",
+        "alert-agent-1920-14-final.png"
+      ],
+      "stepsCompleted": 7,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "后台任务暂停及恢复",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-15-1.png",
+        "alert-agent-1920-15-final.png"
+      ],
+      "stepsCompleted": 10,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "查询失败后重试",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-16-2.png",
+        "alert-agent-1920-16-final.png"
+      ],
+      "stepsCompleted": 9,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "账号菜单进入单个 Agent 配置",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-17-2.png",
+        "alert-agent-1920-17-final.png"
+      ],
+      "stepsCompleted": 4,
+      "passed": true
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "独立演练从重置到释放后再次开始",
+      "failures": [
+        "Locator expected to be visible\nActual value: None\nError: strict mode violation: locator(\".capture-frame svg\") resolved to 2 elements:\n    1) <svg aria-hidden=\"true\" viewBox=\"0 0 640 320\" preserveAspectRatio=\"xMidYMid slice\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n    2) <svg width=\"1em\" height=\"1em\" focusable=\"false\" data-icon=\"expand\" aria-hidden=\"true\" fill=\"currentColor\" viewBox=\"64 64 896 896\">…</svg> aka get_by_role(\"button\", name=\"放大监控抓拍\")\n \nCall log:\n  - Expect \"to_be_visible\" locator(\".capture-frame svg\") with timeout 5000ms\n  - waiting for locator(\".capture-frame svg\")\n"
+      ],
+      "screenshots": [
+        "alert-agent-1920-18-2.png",
+        "alert-agent-1920-18-5.png",
+        "alert-agent-1920-18-11.png",
+        "alert-agent-1920-18-failure.png"
+      ],
+      "stepsCompleted": 14,
+      "passed": false
+    },
+    {
+      "page": "alert-agent",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "自定义分析半径和校验",
+      "failures": [],
+      "screenshots": [
+        "alert-agent-1920-19-6.png",
+        "alert-agent-1920-19-10.png",
+        "alert-agent-1920-19-final.png"
+      ],
+      "stepsCompleted": 11,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "入口布局",
+      "failures": [],
+      "screenshots": [
+        "events-1920-0-final.png"
+      ],
+      "stepsCompleted": 0,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "告警中心筛选与共享详情",
+      "failures": [],
+      "screenshots": [
+        "events-1920-1-0.png",
+        "events-1920-1-5.png",
+        "events-1920-1-final.png"
+      ],
+      "stepsCompleted": 9,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "处理中告警进入工作台",
+      "failures": [],
+      "screenshots": [
+        "events-1920-2-4.png",
+        "events-1920-2-final.png"
+      ],
+      "stepsCompleted": 5,
+      "passed": true
+    },
+    {
+      "page": "events",
+      "viewport": [
+        1920,
+        1080
+      ],
+      "scenario": "按无人机 SN 查询并检查告警字段",
+      "failures": [],
+      "screenshots": [
+        "events-1920-3-2.png",
+        "events-1920-3-3.png",
+        "events-1920-3-4.png",
+        "events-1920-3-5.png",
+        "events-1920-3-7.png",
+        "events-1920-3-final.png"
+      ],
+      "stepsCompleted": 8,
+      "passed": true
+    }
+  ],
+  "passed": false,
+  "businessScenariosExecuted": 44
+}

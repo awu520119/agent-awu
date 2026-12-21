@@ -1,0 +1,760 @@
+{
+  "createdAt": "2026-12-16T13:37:32.644110+00:00",
+  "artifact": "/Users/onelonely/Desktop/tool/admin-demo-code/a01-alert-agent/dist/admin-share.html",
+  "sha256": "01f63a0ea13f8bbe321b1bd8212ae3bcc16f67dbcff3680150dd9d842eb3eb84",
+  "design": {
+    "version": 3,
+    "name": "反无告警工作台",
+    "colors": {
+      "primary": "#3D53B5",
+      "success": "#16805E",
+      "warning": "#9B570D",
+      "error": "#FF4D4F",
+      "text": "#202124",
+      "muted": "#555b63",
+      "placeholder": "#737982",
+      "border": "#e3e5e8",
+      "divider": "#ebedef",
+      "page": "#f7f7f8",
+      "surface": "#FFFFFF",
+      "helper": "#626870",
+      "input": "#FFFFFF",
+      "primaryLight": "#f0f2f8",
+      "primaryBorder": "#d9deeb",
+      "successBg": "#EAF7F0",
+      "successBorder": "#BFE4D1",
+      "warningBg": "#FFF4E1",
+      "warningBorder": "#F5D9A7",
+      "errorBg": "#FFF1F0",
+      "errorBorder": "#FF7875"
+    },
+    "typography": {
+      "family": "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif",
+      "size": 14,
+      "lineHeight": 22,
+      "titleSize": 18,
+      "titleWeight": 500,
+      "helperSize": 13,
+      "drawerTitleSize": 16
+    },
+    "layout": {
+      "pagePadding": 24,
+      "pageGap": 16,
+      "cardPadding": 24,
+      "scrollMode": "table"
+    },
+    "navigation": {
+      "mode": "light",
+      "width": 248,
+      "collapsedWidth": 80,
+      "itemHeight": 40,
+      "showBrand": true,
+      "brand": "反无告警 Agent",
+      "subtitle": "低空安全工作台",
+      "darkBackground": "#000000",
+      "darkSubmenu": "#171C24",
+      "darkItemText": "#D9DEE7",
+      "darkText": "#FFFFFF",
+      "darkMuted": "#AAB1BD"
+    },
+    "header": {
+      "visible": true,
+      "height": 56,
+      "background": "#FFFFFF",
+      "showAccount": true,
+      "border": true
+    },
+    "controls": {
+      "height": 36,
+      "radius": 8,
+      "cardRadius": 12,
+      "cardShadow": false,
+      "queryWidth": 200,
+      "queryButtonWidth": 40
+    },
+    "table": {
+      "paddingBlock": 13,
+      "paddingInline": 12,
+      "headerBackground": "#FAFAFA",
+      "headerText": "#626870",
+      "paginationGap": 16
+    },
+    "form": {
+      "itemGap": 16,
+      "columnGap": 16,
+      "columns": 1,
+      "labelPosition": "vertical"
+    },
+    "drawer": {
+      "formWidth": 600,
+      "detailWidth": 800,
+      "padding": 24,
+      "headerHeight": 56,
+      "headerTint": false,
+      "footerShadow": false
+    }
+  },
+  "scenarios": [
+    {
+      "page": "alert-agent",
+      "name": "自然语言检索、选择告警并启动共享分析",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".empty-conversation",
+          "checkpoint": true
+        },
+        {
+          "action": "visible",
+          "selector": ".composer"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查一下体育馆刚才的无人机告警，有备案吗？"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".alarm-choices button",
+          "value": 2,
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "就是 14:05 东门那条，看看现在有什么线索。"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".context-id",
+          "value": "AL-001"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "尚未启动"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "开始周边分析"
+        },
+        {
+          "action": "text",
+          "selector": ".proposal-fields",
+          "value": "300 米",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "index": 1,
+          "value": "1 条待核查线索"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "AN-021 · 运行中"
+        },
+        {
+          "action": "click",
+          "selector": ".snapshot-footer .link-button"
+        },
+        {
+          "action": "text",
+          "selector": ".candidate",
+          "value": "关联待人工核验",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "现场查看交接、接收及到场回执",
+      "steps": [
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "安排现场查看"
+        },
+        {
+          "action": "fill",
+          "role": "spinbutton",
+          "name": "悬停高度（米）",
+          "value": "70"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "等待接收回执",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查看飞行进度')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "已接收，前往现场"
+        },
+        {
+          "action": "click",
+          "selector": ".quick-actions button:has-text('查看飞行进度')"
+        },
+        {
+          "action": "text",
+          "selector": ".task-section",
+          "value": "已到达现场"
+        },
+        {
+          "action": "click",
+          "selector": ".snapshot-footer .link-button"
+        },
+        {
+          "action": "click",
+          "selector": ".evidence-frame:has-text('无人机现场画面')"
+        },
+        {
+          "action": "text",
+          "selector": ".frame-preview",
+          "value": "空中现场画面占位",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "人工核验与结束告警解耦",
+      "steps": [
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "提交人工核验"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "尚未结束"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "结束这条告警"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "click",
+          "selector": ".proposal-actions button[type='submit']"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "告警已结束"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "从空白对话查询坐标缺失告警",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".empty-conversation"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-003"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".snapshot",
+          "value": "未查询"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "安排无人机到现场查看"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "text",
+          "selector": ".agent-message:last-child .reply-text",
+          "value": "缺少有效坐标",
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "主题预设、自定义颜色与恢复默认",
+      "steps": [
+        {
+          "action": "click",
+          "role": "button",
+          "name": "设置"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "绿色主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #13764F']",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "invalid"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "应用主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "#accent-error"
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "#8C265B"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "自定义颜色",
+          "value": "Enter"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #8C265B']",
+          "checkpoint": true
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "默认主题色"
+        },
+        {
+          "action": "visible",
+          "selector": "html[style*='--design-primary: #3D53B5']"
+        }
+      ]
+    },
+    {
+      "page": "events",
+      "name": "事件中心筛选与详情抽屉",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".structural-shell",
+          "checkpoint": true
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "搜索告警编号、无人机或坐标",
+          "value": "AL-003"
+        },
+        {
+          "action": "count",
+          "selector": ".ant-table-tbody tr",
+          "value": 1
+        },
+        {
+          "action": "click",
+          "selector": ".ant-table-tbody tr"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-drawer"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-summary",
+          "value": "AL-003"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-block",
+          "value": "原始事件数据"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "开始处置"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-modal"
+        }
+      ]
+    },
+    {
+      "page": "tasks",
+      "name": "任务列表打开任务详情",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".structural-shell"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-table-tbody tr"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-drawer"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-summary",
+          "value": "AN-021"
+        }
+      ]
+    },
+    {
+      "page": "agents",
+      "name": "Agent 管理创建入口",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".structural-shell"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "创建 Agent"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-modal"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-modal",
+          "value": "Agent 名称"
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "新对话在发送后进入历史",
+      "steps": [
+        {
+          "action": "visible",
+          "selector": ".chat-sidebar"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "新建对话"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 0
+        },
+        {
+          "action": "fill",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "查看告警 AL-001"
+        },
+        {
+          "action": "press",
+          "role": "textbox",
+          "name": "输入告警核查消息",
+          "value": "Enter"
+        },
+        {
+          "action": "count",
+          "selector": ".history-row",
+          "value": 1,
+          "checkpoint": true
+        }
+      ]
+    },
+    {
+      "page": "alert-agent",
+      "name": "历史折叠与账号设置菜单",
+      "steps": [
+        {
+          "action": "click",
+          "role": "button",
+          "name": "对话历史"
+        },
+        {
+          "action": "hidden",
+          "selector": ".history-section nav"
+        },
+        {
+          "action": "click",
+          "role": "button",
+          "name": "打开账号菜单"
+        },
+        {
+          "action": "visible",
+          "selector": ".ant-dropdown-menu"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-dropdown-menu",
+          "value": "设置"
+        }
+      ]
+    },
+    {
+      "page": "tasks",
+      "name": "新建任务保存入列表",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".structural-header button"
+        },
+        {
+          "action": "fill",
+          "selector": ".ant-modal input",
+          "value": "测试新增"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-footer .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-table-tbody",
+          "value": "测试新增"
+        }
+      ]
+    },
+    {
+      "page": "agents",
+      "name": "创建 Agent保存入列表",
+      "steps": [
+        {
+          "action": "click",
+          "selector": ".structural-header button"
+        },
+        {
+          "action": "fill",
+          "selector": ".ant-modal input",
+          "value": "测试新增"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-footer .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-table-tbody",
+          "value": "测试新增"
+        }
+      ]
+    },
+    {
+      "page": "agents",
+      "name": "编辑已有 Agent",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AG-002\"] button"
+        },
+        {
+          "action": "value",
+          "selector": ".ant-modal input",
+          "value": "场地巡检 Agent"
+        },
+        {
+          "action": "fill",
+          "selector": ".ant-modal input",
+          "value": "新的巡检"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-footer .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": "tbody",
+          "value": "新的巡检"
+        }
+      ]
+    },
+    {
+      "page": "tasks",
+      "name": "失败重试",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AN-016\"] button"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-summary",
+          "value": "运行中"
+        }
+      ]
+    },
+    {
+      "page": "tasks",
+      "name": "继续暂停任务",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AN-017\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-drawer-footer button"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-summary",
+          "value": "运行中"
+        }
+      ]
+    },
+    {
+      "page": "events",
+      "name": "取消处置保持原状态",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AL-001\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-drawer-footer button"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-footer button:first-child"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-summary",
+          "value": "未处置"
+        },
+        {
+          "action": "text",
+          "selector": "[data-row-key=\"AL-001\"]",
+          "value": "未处置"
+        }
+      ]
+    },
+    {
+      "page": "events",
+      "name": "确认后关联共享任务",
+      "steps": [
+        {
+          "action": "click",
+          "selector": "[data-row-key=\"AL-001\"]"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-drawer-footer button"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal-footer .ant-btn-primary"
+        },
+        {
+          "action": "click",
+          "selector": ".ant-modal:visible .ant-modal-footer .ant-btn-primary"
+        },
+        {
+          "action": "text",
+          "selector": ".drawer-summary",
+          "value": "处置中"
+        },
+        {
+          "action": "text",
+          "selector": ".ant-drawer-body",
+          "value": "AN-021"
+        }
+      ]
+    }
+  ],
+  "scope": "布局及已声明操作；截图仍需视觉审阅，不代表全部业务验收",
+  "results": [],
+  "setupError": "BrowserType.launch: Target page, context or browser has been closed\nBrowser logs:\n\n<launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/jj/tp_48dnn30zb931_16l6qy9h0000gn/T/playwright_chromiumdev_profile-qECwrV --remote-debugging-pipe --no-startup-window\n<launched> pid=23279\nCall log:\n  - <launching> /Applications/Google Chrome.app/Contents/MacOS/Google Chrome --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-client-side-phishing-detection --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,DialMediaRouteProvider,GlobalMediaControls,HttpsUpgrades,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,BlockOriginHeaderModificationOnRedirect,AvoidCorsURLLoaderRestartOnRedirect,Translate,AutoDeElevate,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --export-tagged-pdf --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --edge-skip-compat-layer-relaunch --disable-infobars --disable-search-engine-choice-screen --disable-sync --enable-unsafe-swiftshader --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=/var/folders/jj/tp_48dnn30zb931_16l6qy9h0000gn/T/playwright_chromiumdev_profile-qECwrV --remote-debugging-pipe --no-startup-window\n  - <launched> pid=23279\n  - [pid=23279] <gracefully close start>\n  - [pid=23279] <kill>\n  - [pid=23279] <will force kill>\n  - [pid=23279] exception while trying to kill process: Error: kill EPERM\n  - [pid=23279] <process did exit: exitCode=null, signal=SIGABRT>\n  - [pid=23279] starting temporary directories cleanup\n  - [pid=23279] finished temporary directories cleanup\n  - [pid=23279] <gracefully close end>\n",
+  "passed": false,
+  "businessScenariosExecuted": 0
+}
