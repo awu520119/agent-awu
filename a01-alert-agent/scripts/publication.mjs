@@ -101,7 +101,7 @@ export function fragment(config) {
       title: page.title,
       order: page.order,
       templateType: page.mode,
-      routeHash: page.hash,
+      routeHash: page.finalHash || page.hash,
       ...(page.ready ? { ready: page.ready } : {}),
       htmlPath: `.published/${config.sourceId}/pages/${page.id}.html`,
       mdPath: `.published/${config.sourceId}/desc/${page.doc}`,

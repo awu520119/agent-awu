@@ -1,23 +1,91 @@
 {
   "sourceId": "a01-alert-agent",
   "viewer": {
-    "projectPath": "../agent-workbench-viewer"
+    "projectPath": "./agent-workbench-viewer",
+    "pages": [
+      {
+        "id": "workbench",
+        "title": "对话首页",
+        "doc": "prd/对话首页PRD-20261220.md",
+        "hash": "#/agent",
+        "parent": "dialogue",
+        "order": 0,
+        "mode": "screen",
+        "ready": {
+          "selector": ".agent-workbench"
+        }
+      },
+      {
+        "id": "processing",
+        "title": "告警处理",
+        "doc": "prd/告警处理PRD-20261220.md",
+        "hash": "#/agent",
+        "parent": "dialogue",
+        "order": 1,
+        "mode": "screen",
+        "ready": {
+          "selector": ".agent-workbench"
+        }
+      },
+      {
+        "id": "tasks",
+        "title": "任务管理",
+        "doc": "prd/任务管理PRD-20261220.md",
+        "hash": "#/agent?review=tasks",
+        "parent": "dialogue",
+        "order": 2,
+        "mode": "screen",
+        "ready": {
+          "selector": ".task-center"
+        }
+      },
+      {
+        "id": "alerts",
+        "title": "告警列表",
+        "doc": "prd/告警列表PRD-20261220.md",
+        "hash": "#/events",
+        "parent": "alarm",
+        "order": 0,
+        "mode": "screen",
+        "ready": {
+          "selector": ".structural-shell"
+        }
+      },
+      {
+        "id": "details",
+        "title": "告警详情",
+        "doc": "prd/告警详情PRD-20261220.md",
+        "hash": "#/agent?event=AL-002&evidence=1",
+        "parent": "alarm",
+        "order": 1,
+        "mode": "screen",
+        "ready": {
+          "selector": ".evidence-workspace"
+        },
+        "finalHash": "#/agent"
+      }
+    ]
   },
   "groups": [
     {
-      "id": "general",
-      "title": "告警核查",
+      "id": "dialogue",
+      "title": "对话",
       "order": 0
+    },
+    {
+      "id": "alarm",
+      "title": "告警",
+      "order": 1
     }
   ],
   "pages": [
     {
       "id": "alert-agent",
       "title": "工作台",
-      "doc": "A01-核心反无告警-Agent流程.md",
+      "doc": "prd/告警处理PRD-20261220.md",
       "hash": "#/agent",
       "mode": "screen",
-      "parent": "general",
+      "parent": "dialogue",
       "order": 0,
       "ready": {
         "selector": ".agent-workbench"
@@ -26,10 +94,10 @@
     {
       "id": "events",
       "title": "告警中心",
-      "doc": "A01-核心反无告警-Agent流程.md",
+      "doc": "prd/告警列表PRD-20261220.md",
       "hash": "#/events",
       "mode": "screen",
-      "parent": "general",
+      "parent": "alarm",
       "order": 1,
       "ready": {
         "selector": ".structural-shell"

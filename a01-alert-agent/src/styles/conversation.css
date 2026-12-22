@@ -1,0 +1,307 @@
+/* Agent 对话工作台的公共视觉规则 */
+.chat-main {
+  container: conversation / inline-size;
+}
+
+.chat-main .conversation-content {
+  gap: 24px;
+  max-width: 848px;
+}
+
+.chat-main .composer-inner {
+  max-width: 848px;
+}
+
+.chat-main .agent-message {
+  column-gap: 12px;
+}
+
+.chat-main .quick-actions-wrap {
+  padding: 0 0 8px;
+  border: 0;
+  background: transparent;
+}
+
+.chat-main .quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-main .quick-actions > button {
+  min-width: 0;
+  min-height: 36px;
+  flex: 0 1 auto;
+  border: 1px solid var(--design-border);
+  background: var(--design-surface);
+  box-shadow: none;
+  color: var(--design-text);
+  font-size: 14px;
+  line-height: 20px;
+  white-space: normal;
+}
+
+.chat-main .quick-actions > button.primary-action:not(.end-action),
+.chat-main .quick-actions > button:first-child:not(.end-action) {
+  border-color: var(--design-primary);
+  background: var(--design-primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.chat-main .quick-actions > button.end-action:not(.primary-action) {
+  border-color: transparent;
+  background: transparent;
+  color: var(--design-muted);
+}
+
+.chat-main .quick-actions > button.end-action.primary-action {
+  color: #754000;
+  background: #fff4e1;
+  border-color: #d9b77c;
+  font-weight: 600;
+}
+
+.chat-main .quick-actions > button.end-action .anticon {
+  color: inherit;
+}
+
+.chat-main .quick-actions > button.end-action.primary-action:hover {
+  color: #653600;
+  background: #ffecd0;
+  border-color: #b88b48;
+}
+
+.chat-main .quick-actions > button:hover {
+  border-color: var(--design-primary);
+  filter: brightness(0.97);
+}
+
+.chat-main .quick-actions > button:focus-visible,
+.chat-main :is(button, select, textarea, input, .proposal):focus-visible {
+  outline: 2px solid var(--design-primary);
+  outline-offset: 2px;
+}
+
+.chat-main .composer {
+  border-radius: 14px;
+  box-shadow: none;
+}
+
+.chat-main .composer:focus-within {
+  border-color: var(--design-primary);
+  box-shadow: 0 0 0 2px var(--design-primaryLight);
+}
+
+.chat-main .composer-input textarea {
+  min-height: 58px;
+  max-height: min(250px, 32vh);
+  height: auto;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 24px;
+  field-sizing: content;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.chat-main .ai-output {
+  position: relative;
+  padding-right: 30px;
+}
+
+.chat-main .ai-output:has(.retry-answer) {
+  padding-right: 56px;
+}
+
+.chat-main .message-tool,
+.chat-main .context-jump {
+  border: 0;
+  border-radius: var(--design-control-radius);
+  background: none;
+  color: var(--design-muted);
+}
+
+.chat-main .context-jump {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  padding: 2px 0;
+  color: var(--design-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-main .message-tool {
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  vertical-align: middle;
+}
+
+.chat-main .ai-output .message-tool {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.chat-main .ai-output .retry-answer {
+  right: 28px;
+}
+
+.chat-main :is(.agent-message, .user-message):is(:focus-within, :hover) .message-tool {
+  opacity: 1;
+}
+
+.chat-main :is(.message-tool, .context-jump):hover {
+  background: var(--design-page);
+  color: var(--design-text);
+}
+
+.chat-main .turn-trace {
+  margin-bottom: 6px;
+  color: var(--design-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.chat-main .turn-trace summary {
+  min-height: 26px;
+  padding: 3px 0;
+  cursor: pointer;
+}
+
+.chat-main .turn-trace > div {
+  margin-left: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--design-divider);
+}
+
+.chat-main .pending-turn {
+  display: flex;
+  width: min(100%, 800px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 auto 8px;
+  padding: 8px 12px;
+  border-radius: var(--design-control-radius);
+  background: var(--design-page);
+  color: var(--design-muted);
+  font-size: 13px;
+}
+
+.chat-main .pending-turn > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-main .proposal-inputs .decision-options {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chat-main .decision-options .ant-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-main .decision-options .ant-radio-wrapper {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid var(--design-border);
+  border-radius: var(--design-control-radius);
+  color: var(--design-text);
+  font-size: 14px;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.chat-main .decision-options .ant-radio-wrapper:hover,
+.chat-main .decision-options .ant-radio-wrapper-checked {
+  border-color: var(--design-primary);
+  background: var(--design-primaryLight);
+}
+
+.chat-main .decision-options .ant-radio-wrapper:focus-within {
+  outline: 2px solid var(--design-primary);
+  outline-offset: 2px;
+}
+
+.chat-main .decision-options legend {
+  margin-bottom: 6px;
+  color: var(--design-text);
+  font-size: 14px;
+}
+
+.chat-main .agent-reply .proposal-actions {
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--design-divider);
+}
+
+.chat-main .agent-reply .proposal-actions .ant-btn {
+  min-height: 36px;
+  box-shadow: none;
+}
+
+.chat-main .agent-reply .task-progress-card .process-current {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: var(--design-control-radius);
+  background: var(--design-page);
+}
+
+.chat-main .agent-reply .task-progress-card .process-current > strong {
+  color: var(--design-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+@container conversation (max-width: 540px) {
+  .chat-main .conversation-content {
+    gap: 20px;
+    padding: 16px 12px 20px;
+  }
+
+  .chat-main .composer-region {
+    padding: 8px 12px 12px;
+  }
+
+  .chat-main .quick-actions > button {
+    min-height: 40px;
+    padding: 6px 9px;
+    font-size: 13px;
+  }
+
+  .chat-main .agent-reply :is(.proposal, .task-progress-card, .chat-alert-card) {
+    padding: 12px;
+  }
+
+  .chat-main .agent-reply .proposal-actions .ant-btn {
+    min-height: 40px;
+  }
+}
+
+@container conversation (max-width: 360px) {
+  .chat-main .quick-actions > button {
+    flex: 1;
+  }
+
+  .chat-main .quick-actions > button:first-child {
+    flex-basis: 100%;
+  }
+}

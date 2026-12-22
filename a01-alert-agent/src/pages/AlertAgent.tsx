@@ -31,17 +31,32 @@ import {
   VideoCameraOutlined,
   CheckCircleOutlined,
 } from '@ant-design/icons';
-import { App, Button, Checkbox, Dropdown, Input, Modal, Tabs } from 'antd';
+import {
+  App,
+  Alert,
+  Button,
+  Checkbox,
+  Dropdown,
+  Input,
+  InputNumber,
+  Modal,
+  Progress,
+  Radio,
+  Select,
+  Tabs,
+} from 'antd';
 import AlarmOverview, { LowAltitudeTargetInfo } from './AlarmOverview';
 import { alarmPresentation } from './alarmPresentation';
 import AccountMenu from '../layout/AccountMenu';
 import { AlarmInbox } from './StructuralPage';
 import TaskCenter from './TaskCenter';
+import DeviceInfo from '../components/ui/DeviceInfo';
 import { groupedTasks, updateTask, sampleTasks } from '../mock/tasks';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   alarmLabel,
   analysisLabels,
+  disposalHistory,
   cancel,
   choose,
   confirm,
@@ -56,6 +71,7 @@ import {
   demoStateStorageKey,
   flightLabels,
   restore,
+  initialState,
   taskFor,
   pauseTask,
   openAlarmChat,
@@ -73,6 +89,8 @@ import './alert-agent.css';
 import './chat-alert-card.css';
 import SidebarToggleIcon from '../components/SidebarToggleIcon';
 import CopyValue from '../components/CopyValue';
+import StatusTag from '../components/ui/StatusTag';
+import OperationTimeline from '../components/ui/OperationTimeline';
 
 import EvidenceWorkspace, { type EvidenceFocus, type EvidenceKind } from './EvidenceWorkspace';
 import { events, eventTime } from '../mock/eventDetails';
@@ -117,7 +135,14 @@ function getPrimaryAgent() {
 }
 
 function Badge({ children, tone = 'neutral' }: { children: ReactNode; tone?: string }) {
-  return <span className={`agent-badge tone-${tone}`}>{children}</span>;
+  return (
+    <StatusTag
+      className={`agent-badge tone-${tone}`}
+      tone={tone === 'good' ? 'success' : tone === 'info' ? 'processing' : 'default'}
+    >
+      {children}
+    </StatusTag>
+  );
 }
 
 function RadarMark({ large = false }: { large?: boolean }) {
@@ -159,11 +184,8 @@ function TaskProgress({
   onHistory: () => void;
   onRetry: () => void;
 }) {
-  const [expanded, setExpanded] = useState(true);
+  const [expanded, setExpanded] = useState(false);
   const card = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (expanded) card.current?.querySelector('button')?.scrollIntoView({ block: 'nearest' });
-  }, [expanded]);
 
   const active = a.flight !== 'idle' && (!a.completed || a.flight !== 'onsite');
   const title = a.completed ? '处置总结' : '处置过程';
@@ -314,6 +336,13 @@ function TaskProgress({
         >
           <DownOutlined rotate={expanded ? 180 : 0} />
           <strong>{title}</strong>
+          {!a.completed &&
+            !a.paused &&
+            (a.analysis === 'running' || ['pending', 'accepted'].includes(a.flight)) && (
+              <span role="status">
+                <LoadingOutlined spin /> 正在运行
+              </span>
+            )}
           <span>{expanded ? '收起执行过程' : '查看执行过程'}</span>
         </button>
         <div className="inline-task-actions">
@@ -403,12 +432,17 @@ function TaskProgress({
         </ol>
       )}
       {a.flightError && (
-        <div className="turn-error" role="alert">
-          {a.flightError}{' '}
-          <button className="link-button" onClick={onFlight}>
-            查询原任务状态
-          </button>
-        </div>
+        <Alert
+          className="turn-error"
+          type="error"
+          showIcon
+          message={a.flightError}
+          action={
+            <Button type="link" size="small" onClick={onFlight}>
+              查询原任务状态
+            </Button>
+          }
+        />
       )}
       {active && !a.flightError && (
         <p>
@@ -452,7 +486,14 @@ function ReleaseReport({
             路已释放
           </span>
         </div>
-        {!active && <progress aria-label="算力释放进度" value={count} max={names.length} />}
+        {!active && (
+          <Progress
+            aria-label="算力释放进度"
+            percent={names.length ? Math.round((count / names.length) * 100) : 0}
+            showInfo={false}
+            size="small"
+          />
+        )}
       </section>
     );
   }
@@ -477,7 +518,14 @@ function ReleaseReport({
             ? '，分析任务已关闭'
             : '，剩余 ' + (names.length - count) + ' 路'}
       </p>
-      {!active && <progress aria-label="实时算力释放进度" value={count} max={names.length} />}
+      {!active && (
+        <Progress
+          aria-label="实时算力释放进度"
+          percent={names.length ? Math.round((count / names.length) * 100) : 0}
+          showInfo={false}
+          size="small"
+        />
+      )}
       {!compact && names.length > 0 && (
         <details className="release-details">
           <summary>查看释放明细（{names.length} 路）</summary>
@@ -500,6 +548,7 @@ function ReleaseReport({
 }
 
 function Snapshot({ alarm }: { alarm: Alarm }) {
+  const device = events.find((event) => event.id === alarm.id);
   const end = alarm.completed;
   const n = alarm.suspiciousTargets?.length ?? 0;
   return (
@@ -517,10 +566,20 @@ function Snapshot({ alarm }: { alarm: Alarm }) {
         {alarm.id}
         <span>{eventTime(alarm)}</span>
       </p>
-      <p className="chat-alert-coordinates">
-        <span>经纬度</span>
-        <CopyValue value={alarm.coordinates || '未记录'} label="告警经纬度" />
-      </p>
+      <div className="chat-alert-devices">
+        <DeviceInfo
+          name="告警无人机"
+          model={device?.droneName}
+          sn={device?.droneSn}
+          coordinates={alarm.coordinates}
+        />
+        <DeviceInfo
+          name="遥控器"
+          model={device?.remoteModel}
+          sn={device?.remoteSn}
+          coordinates={device?.remoteCoordinates}
+        />
+      </div>
       {end ? (
         <dl className="closure-fields chat-alert-outcome">
           <div>
@@ -589,7 +648,7 @@ function Proposal({
     intent === 'analysis' &&
     (!alarm.coordinates || cameras({ ...alarm, radius: Number(radius) }).length === 0);
   const fields = entry.fields ?? {
-    drone: '',
+    drone: alarm.deviceAvailable ? (drones[0] ?? '') : '',
     height: '60',
     result: entry.proposal?.result ?? '',
     note: '',
@@ -688,14 +747,14 @@ function Proposal({
             <dd className="radius-setting">
               <label>
                 周边半径
-                <Input
+                <InputNumber
                   aria-label="周边半径（米）"
-                  type="number"
-                  value={radius}
+                  value={Number(radius) || undefined}
                   min={1}
                   step={1}
                   required
-                  onChange={(e) => onRadius(e.target.value)}
+                  precision={0}
+                  onChange={(value) => onRadius(value == null ? '' : String(value))}
                 />
                 米
               </label>
@@ -722,19 +781,12 @@ function Proposal({
         <div className="proposal-inputs">
           <fieldset className="decision-options">
             <legend>{intent === 'verify' ? '核验结论' : '结束原因'}</legend>
-            {resultOptions.map((option) => (
-              <label key={option}>
-                <input
-                  type="radio"
-                  required
-                  name="decision"
-                  checked={result === option}
-                  value={option}
-                  onChange={() => setResult(option)}
-                />
-                {option}
-              </label>
-            ))}
+            <Radio.Group
+              aria-label={intent === 'verify' ? '核验结论' : '结束原因'}
+              value={result || undefined}
+              onChange={(event) => setResult(event.target.value)}
+              options={resultOptions.map((option) => ({ label: option, value: option }))}
+            />
           </fieldset>
           <label>
             备注（选填）
@@ -751,28 +803,22 @@ function Proposal({
         <div className="proposal-inputs dispatch-inputs">
           <label>
             执行无人机
-            <select
+            <Select
               aria-label="执行无人机"
-              required
-              value={drone}
-              onChange={(e) => setDrone(e.target.value)}
-            >
-              <option value="" disabled>
-                请选择无人机
-              </option>
-              {drones.map((name) => (
-                <option key={name}>{name}</option>
-              ))}
-            </select>
+              placeholder="请选择无人机"
+              value={drone || undefined}
+              onChange={(value) => setDrone(value)}
+              options={drones.map((name) => ({ label: name, value: name }))}
+            />
           </label>
           <label>
             悬停高度（米）
-            <Input
+            <InputNumber
               required
-              type="number"
               min={1}
-              value={height}
-              onChange={(event) => setHeight(event.target.value)}
+              precision={0}
+              value={Number(height) || undefined}
+              onChange={(value) => setHeight(value == null ? '' : String(value))}
             />
           </label>
         </div>
@@ -836,6 +882,7 @@ type TimelineEntry = {
   key: string;
   title: string;
   detail: string;
+  result?: string;
   actor?: string;
   at?: string;
   timestamp?: number;
@@ -899,7 +946,8 @@ function AlarmContent({
   embedded?: boolean;
 }) {
   const base = events.find((item) => item.id === alarm.id);
-  const history = alarm.activity ?? [];
+  const [selectedKey, selectRecord] = useState<string>();
+  const history = disposalHistory(alarm);
   const release = alarm.taskId && alarm.completed ? releaseInfo(state, alarm) : null;
   const analysis = alarm.paused
     ? '已暂停'
@@ -915,11 +963,30 @@ function AlarmContent({
   const isCancelRecord = (title: string, detail = '') =>
     title === '取消操作' || /取消操作/.test(detail);
   const entries: TimelineEntry[] = history
-    .filter((item) => !isCancelRecord(item.title, item.detail))
+    .filter(
+      (item) => item.actor !== '系统' && !!item.actor && !isCancelRecord(item.title, item.detail),
+    )
+    .reverse()
     .map((item, index) => ({
-      key: `activity-${index}`,
-      title: item.title,
-      detail: item.detail,
+      key: `activity-${history.length - 1 - index}`,
+      title:
+        item.title === '启动分析'
+          ? '开启实时分析'
+          : item.title === '指派无人机'
+            ? '指派无人机到现场'
+            : item.title,
+      result: item.detail.match(
+        /^(?:人工核验已记录为|结束原因：[^。]*。处置总结：.*?结束原因为)「([^」]+)」/,
+      )?.[1],
+      detail: item.detail
+        .replace('。此任务与无人机现场查看相互独立，候选线索将自动更新。', '。')
+        .replace('。当前正在等待接收回执，尚未确认起飞。', '。')
+        .replace(
+          /^人工核验已记录为「[^」]+」，告警仍保持处置中。你可以继续查询或明确结束告警。\s*(?:备注：)?/,
+          '',
+        )
+        .replace(/^结束原因：[^。]*。处置总结：.*?结束原因为「[^」]+」。/, '')
+        .replace(/ 备注：/, '\n备注：'),
       actor: item.actor,
       at: item.at,
       timestamp: timelineTimestamp(alarm, item.at),
@@ -929,7 +996,8 @@ function AlarmContent({
     entries.push({
       key: 'closure',
       title: '结束告警',
-      detail: [alarm.completed.result, alarm.completed.note].filter(Boolean).join('，'),
+      result: alarm.completed.result,
+      detail: alarm.completed.note,
       actor: alarm.completed.operator,
       at: alarm.completed.at,
       timestamp: timelineTimestamp(alarm, alarm.completed.at),
@@ -939,23 +1007,25 @@ function AlarmContent({
     entries.push({
       key: 'verification',
       title: '人工核验',
-      detail: [alarm.verification.result, alarm.verification.note].filter(Boolean).join('，'),
+      result: alarm.verification.result,
+      detail: alarm.verification.note,
       actor: alarm.verification.operator,
       at: alarm.verification.at,
       timestamp: timelineTimestamp(alarm, alarm.verification.at),
       kind: 'verification',
     });
   alarm.records?.forEach((detail, index) => {
-    if (isCancelRecord('处置记录', detail)) return;
+    if (isCancelRecord('处置记录', detail) || !/值班员|管理员|admin/i.test(detail)) return;
     entries.push({
       key: `record-${index}`,
+      actor: detail.match(/值班员|管理员|admin/i)?.[0],
       title: '处置记录',
       detail,
       kind: timelineKind(detail),
     });
   });
   base?.disposalRecords.forEach((detail, index) => {
-    if (isCancelRecord('处置记录', detail)) return;
+    if (isCancelRecord('处置记录', detail) || !/值班员|管理员|admin/i.test(detail)) return;
     const parsed = detail.match(/^(\d{1,2}:\d{2}(?::\d{2})?)\s*(.*)$/);
     const content = parsed?.[2] ?? detail;
     const actor = /值班员|管理员|系统/.exec(content)?.[0];
@@ -973,6 +1043,7 @@ function AlarmContent({
     const kind = timelineKind(title);
     if (
       history.some((item) => detail.includes(item.detail) || item.detail.includes(detail)) ||
+      (kind === 'flight' && history.some((item) => item.title.includes('指派无人机'))) ||
       (kind === 'closure' && alarm.completed) ||
       (kind === 'verification' && alarm.verification)
     )
@@ -980,22 +1051,13 @@ function AlarmContent({
     entries.push({
       key: `disposal-${index}`,
       title,
-      detail: content,
+      detail: content.replace(/^(值班员|管理员|admin)?接收告警，?/i, ''),
       actor,
       at: parsed?.[1],
       timestamp: timelineTimestamp(alarm, parsed?.[1]),
       kind,
     });
   });
-  if (!entries.some((item) => item.kind === 'alert'))
-    entries.push({
-      key: 'received',
-      title: '接收告警',
-      detail: alarm.source,
-      at: base?.time ?? alarm.at,
-      timestamp: timelineTimestamp(alarm, base?.time ?? alarm.at),
-      kind: 'alert',
-    });
   entries.sort((a, b) => {
     if (a.timestamp === undefined) return b.timestamp === undefined ? 0 : 1;
     if (b.timestamp === undefined) return -1;
@@ -1022,31 +1084,26 @@ function AlarmContent({
           embedded={embedded}
         />
       ) : (
-        <section className="panel-section execution-section">
-          <div className="execution-timeline-heading">
-            <span>共 {entries.length} 条记录，最新在前</span>
-          </div>
-          <ol className="activity-list">
-            {entries.map((entry, index) => (
-              <li key={entry.key} className={`timeline-event timeline-${entry.kind}`}>
-                <span className="timeline-event-icon" aria-hidden="true">
-                  {timelineIcon(entry.kind)}
-                </span>
-                <div className="timeline-event-content">
-                  <div className="timeline-event-heading">
-                    <strong>{entry.title}</strong>
-                    {index === 0 && <Badge tone="info">最近</Badge>}
-                  </div>
-                  {entry.detail && <p>{entry.detail}</p>}
-                  <small>
-                    {entry.actor ?? '记录来源未注明'}
-                    <span aria-hidden="true">，</span>
-                    {entry.at ?? '时间未记录'}
-                  </small>
-                </div>
-              </li>
-            ))}
-          </ol>
+        <section className="panel-section execution-section" aria-label="人工处置记录">
+          {!entries.length ? (
+            <p className="record-empty">暂无人工处置记录</p>
+          ) : (
+            <>
+              <OperationTimeline
+                entries={entries.map((entry) => ({
+                  key: entry.key,
+                  icon: timelineIcon(entry.kind),
+                  title: entry.title,
+                  result: entry.result,
+                  actor: entry.actor,
+                  at: entry.at,
+                  detail: entry.detail.replace(/^(值班员|管理员|admin)\s*/i, ''),
+                }))}
+                selectedKey={selectedKey}
+                onSelect={selectRecord}
+              />
+            </>
+          )}
         </section>
       )}
     </div>
@@ -1075,7 +1132,77 @@ export default function AlertAgent() {
       : /识别|分析|研判/.test(agent.duty)
         ? 'analysis'
         : 'general';
-  const [state, setState] = useState(restore);
+  const [state, setState] = useState(() => {
+    const viewerPage = (window as Window & { __VIEWER_PAGE__?: string }).__VIEWER_PAGE__;
+    if (!viewerPage) return restore();
+    const seed = initialState();
+    if (viewerPage === 'details') {
+      const alarm = seed.alarms['AL-002'];
+      seed.alarms['AL-002'] = {
+        ...alarm,
+        flight: 'onsite',
+        drone: '巡查无人机 UAV-002',
+        flightTaskStatus: 'task_finish',
+        suspiciousTargets: [1, 2, 3].map((n) => ({
+          id: `DETAIL-GROUND-${n}`,
+          label: '手持遥控器目标',
+          source: '北侧停车场 CAM-07',
+          sourceType: 'ground-camera' as const,
+          capturedAt: `14:1${5 + n}:10`,
+          confidence: 0.92 - n * 0.03,
+          frame: n,
+        })),
+        algorithmTargets: [1, 2, 3].map((n) => ({
+          id: `DETAIL-AIR-${n}`,
+          label: '手持遥控器目标',
+          source: 'UAV-002 机载识别算法',
+          sourceType: 'drone-algorithm' as const,
+          capturedAt: `14:1${5 + n}:30`,
+          confidence: 0.94 - n * 0.03,
+          frame: n,
+        })),
+        verification: {
+          result: '现场未见异常',
+          note: '已核对地面及无人机线索。',
+          operator: '值班员',
+          at: '14:20:00',
+        },
+        completed: {
+          result: '误报结束',
+          note: '现场复核完成，结束本次告警。',
+          operator: '值班员',
+          at: '14:22:00',
+        },
+        activity: [
+          {
+            title: '开启实时分析',
+            detail: '对北侧停车场周边摄像头开启实时分析。',
+            actor: '值班员',
+            at: '14:13:00',
+          },
+          {
+            title: '指派无人机到现场',
+            detail: '指派 UAV-002 前往北侧停车场进行现场核查。',
+            actor: '值班员',
+            at: '14:15:00',
+          },
+          {
+            title: '提交人工核验',
+            detail: '现场未见异常；已核对地面及无人机线索。',
+            actor: '值班员',
+            at: '14:20:00',
+          },
+          {
+            title: '结束告警',
+            detail: '误报结束；现场复核完成。',
+            actor: '值班员',
+            at: '14:22:00',
+          },
+        ],
+      };
+    }
+    return viewerPage === 'processing' ? openAlarmChat(seed, 'AL-001') : seed;
+  });
   const pendingCount = Object.values(state.alarms).filter(
     (a) => !a.hidden && !!a.coordinates && inboxStatus(a) === '待处理',
   ).length;
@@ -1132,6 +1259,7 @@ export default function AlertAgent() {
   }
   const detailTrigger = useRef<HTMLElement | null>(null);
   function collapseWorkspace() {
+    if ((window as Window & { __VIEWER_PAGE__?: string }).__VIEWER_PAGE__ === 'details') return;
     const trigger = detailTrigger.current;
     requestAnimationFrame(() => {
       if (trigger?.isConnected) trigger.focus();
@@ -2256,7 +2384,8 @@ export default function AlertAgent() {
                           <div className="alarm-choices">
                             {entry.choices.slice(0, limit[entry.id] ?? 3).map((id) => {
                               const item = state.alarms[id];
-                              const status = item.completed ? '已处理' : inboxStatus(item);
+                              const device = events.find((event) => event.id === id);
+                              const status = inboxStatus(item);
                               const tone = item.completed
                                 ? 'done'
                                 : status === '处理中'
@@ -2271,23 +2400,48 @@ export default function AlertAgent() {
                                   }
                                   onClick={() => setState((previous) => choose(previous, id))}
                                 >
-                                  <span className="choice-icon">
-                                    <EnvironmentOutlined />
+                                  <span className="choice-content">
+                                    <span className="choice-heading">
+                                      <strong>{alarmLabel(item)}</strong>
+                                      <span className="choice-status">{status}</span>
+                                    </span>
+                                    <span className="choice-meta">
+                                      {item.id}
+                                      <span>{eventTime(item)}</span>
+                                    </span>
+                                    <span className="choice-devices">
+                                      {[
+                                        {
+                                          name: '告警无人机',
+                                          model: device?.droneName,
+                                          sn: device?.droneSn,
+                                          coordinates: item.coordinates,
+                                        },
+                                        {
+                                          name: '遥控器',
+                                          model: device?.remoteModel,
+                                          sn: device?.remoteSn,
+                                          coordinates: device?.remoteCoordinates,
+                                        },
+                                      ].map((target) => (
+                                        <span className="choice-device" key={target.name}>
+                                          <span className="choice-device-name">{target.name}</span>
+                                          <span className="choice-fact">
+                                            <span>型号</span>
+                                            <span>{target.model || '未识别'}</span>
+                                          </span>
+                                          <span className="choice-fact">
+                                            <span>SN</span>
+                                            <span>{target.sn || '未识别'}</span>
+                                          </span>
+                                          <span className="choice-fact">
+                                            <span>坐标</span>
+                                            <span>{target.coordinates || '待设备补充'}</span>
+                                          </span>
+                                        </span>
+                                      ))}
+                                    </span>
                                   </span>
-                                  <span>
-                                    <strong>
-                                      {item.at} {alarmLabel(item)}
-                                    </strong>
-                                    <small>
-                                      {item.id} · {item.source}
-                                    </small>
-                                    <small className="choice-coordinates">
-                                      {item.coordinates
-                                        ? `经度 ${item.coordinates.split(',')[0].trim()} · 纬度 ${item.coordinates.split(',')[1]?.trim() || '未提供'}`
-                                        : '经纬度未提供'}
-                                    </small>
-                                  </span>
-                                  <span className="choice-status">{status}</span>
                                   <RightOutlined />
                                 </button>
                               );

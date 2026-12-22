@@ -1,9 +1,9 @@
 [
+  "desc/a01-alert-agent--alerts.html",
+  "desc/a01-alert-agent--details.html",
+  "desc/a01-alert-agent--processing.html",
+  "desc/a01-alert-agent--tasks.html",
+  "desc/a01-alert-agent--workbench.html",
   "desc/agent-settings.html",
-  "desc/alerts.html",
-  "desc/appearance.html",
-  "desc/details.html",
-  "desc/processing.html",
-  "desc/tasks.html",
-  "desc/workbench.html"
+  "desc/appearance.html"
 ]

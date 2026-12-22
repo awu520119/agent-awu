@@ -1,549 +1,241 @@
 .task-center {
-  color: var(--design-text);
   container: jobs / inline-size;
+  color: var(--design-text);
   overflow-wrap: anywhere;
 }
+
 .task-center-drawer .ant-drawer-body {
   padding-top: 8px;
 }
-.task-center .ant-tabs-nav {
-  margin: 0 0 8px;
-}
-.task-tab-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-}
-.task-tab-label strong {
-  font-weight: 500;
-}
-.task-tab-label small {
-  min-width: 20px;
-  padding: 0 6px;
-  border-radius: 999px;
-  background: var(--design-page);
-  color: var(--design-helper);
-  font-size: 11px;
-  line-height: 18px;
-  text-align: center;
-}
-.job-main,
-.job-detail header,
-.job-link,
-.job-back {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.job-main,
-.job-back,
-.job-link {
-  border: 0;
-  background: none;
-  font: inherit;
-  text-align: left;
-  padding: 0;
-  cursor: pointer;
-  color: inherit;
-}
-.job-main {
-  flex: 1;
-  min-width: 0;
-}
-.job-main:hover strong,
-.job-back:hover,
-.job-link:hover {
-  color: var(--design-primary);
-}
+
 .task-center :is(button, summary):focus-visible {
   outline: 2px solid var(--design-primary);
   outline-offset: 2px;
 }
-.job-detail header {
-  flex-wrap: wrap;
-  gap: 6px 10px;
-  align-items: flex-start;
-}
-.job-state {
-  display: inline-flex;
-  align-items: center;
-  width: fit-content;
-  font-size: 12px;
-  line-height: 20px;
-  padding: 0 7px;
-  border-radius: 6px;
-  background: var(--design-page);
-  color: var(--design-muted);
-}
-.job-state[data-section='需要我处理'] {
-  background: var(--design-warningBg);
-  color: var(--design-warning);
-}
-.job-state[data-status='运行中'] {
-  background: var(--design-primaryLight);
-  color: var(--design-primary);
-}
-.job-state[data-status='已完成'] {
-  background: var(--design-successBg);
-  color: var(--design-success);
-}
-.job-state[data-status='执行失败'] {
-  background: var(--design-errorBg);
-  color: var(--design-error);
-}
-.job-detail small,
-.job-detail time,
-.job-back {
-  font-size: 13px;
-  color: var(--design-helper);
-  line-height: 21px;
-}
-.job-detail time {
-  margin-right: 12px;
-}
-.job-link b {
-  font-weight: 500;
-  color: var(--design-primary);
-  margin-right: 6px;
-}
-.job-detail h2 {
-  font-size: 19px;
-  margin: 0;
-}
-.job-detail-title {
-  flex: 1;
-  min-width: 0;
-}
-.job-detail-title h2 {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.job-chat-link {
-  display: inline-flex;
-  height: auto;
-  padding: 0;
-  margin-top: 7px;
-  font-size: 12px;
-}
-.job-detail header {
-  margin-top: 14px;
-}
-.job-identity {
-  display: grid;
-  gap: 8px;
-  margin: 0;
-}
-.job-identity > div {
-  display: grid;
-  grid-template-columns: 64px minmax(0, 1fr);
-  align-items: baseline;
-  gap: 12px;
-}
-.job-identity dt {
-  color: var(--design-helper);
-  font-size: 12px;
-}
-.job-identity dd {
-  min-width: 0;
-  margin: 0;
-  color: var(--design-text);
-  font-size: 13px;
-  font-weight: 500;
-  overflow-wrap: anywhere;
-}
-.job-identity h2 {
-  font-size: 16px;
-  line-height: 24px;
-  white-space: normal;
-}
-.job-detail section,
-.job-detail details {
-  border-top: 1px solid var(--design-divider);
-  padding: 16px 0;
-}
-.job-detail > .job-action,
-.job-detail > .ant-progress,
-.job-detail > p {
-  margin-bottom: 18px;
-}
-.job-detail h3 {
-  font-size: 14px;
-  margin: 0 0 10px;
-}
-.job-detail-section h3 {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-.job-detail-section h3 .anticon {
-  color: var(--design-helper);
-  font-size: 14px;
-}
-.job-detail p {
-  margin: 8px 0;
-  line-height: 1.7;
-}
-.job-result {
-  padding: 10px 12px;
-  border-radius: var(--design-control-radius);
-  background: var(--design-page);
-  color: var(--design-text);
-  font-size: 13px;
-  line-height: 21px;
-}
-.job-detail summary {
-  cursor: pointer;
-}
-.job-records > summary {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 10px;
-  border: 1px solid var(--design-divider);
-  border-radius: var(--design-control-radius);
-  background: var(--design-surface);
-  color: var(--design-text);
-  font-size: 13px;
-  font-weight: 500;
-  list-style: none;
-}
-.job-records > summary::-webkit-details-marker {
-  display: none;
-}
-.job-records > summary:hover,
-.job-records > summary:focus-visible {
-  border-color: var(--design-primaryBorder);
-  background: var(--design-primaryLight);
-}
-.job-records > summary .anticon {
-  color: var(--design-helper);
-  font-size: 14px;
-}
-.job-records > summary small {
-  margin-left: auto;
-  color: var(--design-helper);
-  font-weight: 400;
-}
-.job-records-hint {
-  color: var(--design-helper);
-  font-size: 12px;
-  font-weight: 400;
-}
-.job-records-collapse {
-  display: none;
-}
-.job-records[open] .job-records-expand {
-  display: none;
-}
-.job-records[open] .job-records-collapse {
-  display: inline;
-}
-.job-records-chevron {
-  margin-left: 2px;
-  color: var(--design-helper);
-  font-size: 11px;
-  transition: transform 160ms ease;
-}
-.job-records[open] .job-records-chevron {
-  transform: rotate(180deg);
-}
-.job-link {
-  width: 100%;
-  justify-content: space-between;
-  min-height: 56px;
-}
-.job-link-main,
-.job-static-link {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-  text-align: left;
-}
-.job-link-main strong,
-.job-static-link strong {
-  overflow: hidden;
-  font-size: 13px;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.job-link-main small,
-.job-static-link small {
-  display: block;
-  color: var(--design-helper);
-  font-size: 12px;
-  line-height: 18px;
-}
-.job-link-main small span,
-.job-static-link small span {
-  margin-right: 6px;
-  color: var(--design-placeholder);
-}
-.job-link b {
-  flex: none;
-}
-.job-notice {
-  padding: 12px;
-  background: var(--design-primaryLight);
-  color: var(--design-primary);
-  border-radius: var(--design-control-radius);
-}
-@container jobs (max-width:520px) {
-  .job-main {
-    align-items: flex-start;
-  }
-  .job-detail time {
-    display: block;
-  }
-  .job-link {
-    flex-wrap: wrap;
-  }
-}
 
-.job-table {
-  margin-top: 16px;
-}
-.job-table .job-main {
-  display: block;
-  font-size: 14px;
-  line-height: 22px;
-}
-.job-table .job-main > span {
-  display: block;
-  min-width: 0;
-}
-.job-table .job-main strong {
-  display: block;
-  overflow: hidden;
-  font-weight: 600;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.job-table .job-main:hover {
-  color: var(--design-primary);
-}
-.job-table-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.job-table-actions .ant-btn-link {
-  padding-inline: 0;
-}
-.job-progress-cell {
-  display: block;
-  min-width: 0;
-  color: var(--design-muted);
-  font-size: 13px;
-  line-height: 20px;
-}
-.job-progress-line {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-.job-progress-line span {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.job-progress-line b {
-  flex: none;
-  color: var(--design-text);
-  font-size: 12px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.job-progress-cell .ant-progress {
-  display: block;
-  margin-top: 5px;
-  line-height: 1;
-}
-.job-progress-cell .ant-progress-bg {
-  border-radius: 999px;
-}
-
-.job-kind {
-  display: block;
-  margin-top: 4px;
-  color: var(--design-helper);
-  font-size: 12px;
-  font-weight: 400;
-}
-.job-table .ant-table-cell {
-  padding-block: 12px !important;
-  vertical-align: top;
-}
-.job-current {
-  margin: 16px 0 0;
-  padding: 14px 16px;
-  border-radius: var(--design-card-radius);
-  background: var(--design-page);
-}
-.job-current-state {
-  margin: 8px 0 0 !important;
-  color: var(--design-text);
-  font-size: 13px;
-  font-weight: 500;
-}
-.job-detail-actions {
+.task-center-toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 12px;
 }
-.job-detail-actions .job-action,
-.job-detail-actions .job-chat-link {
-  margin: 0;
+
+.task-center-toolbar .ant-input-affix-wrapper {
+  flex: 1 1 150px;
 }
-.job-current-heading {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+
+.task-center-toolbar .ant-select {
+  width: 140px;
 }
-.job-current-heading h3 {
-  margin: 0;
-  color: var(--design-helper);
-  font-weight: 500;
+
+.task-center-toolbar .ant-picker {
+  flex: 1 1 320px;
+  min-width: 0;
 }
-.job-current-heading b {
-  color: var(--design-text);
-  font-size: 16px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+
+.task-center-toolbar .ant-btn {
+  padding-inline: 4px;
 }
-.job-progress-context {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  color: var(--design-helper);
-  font-size: 12px;
-  line-height: 18px;
+
+.job-table {
+  margin-top: 16px;
 }
-.job-progress-context .anticon {
-  color: var(--design-primary);
-  font-size: 13px;
+
+.job-table .ant-table-row {
+  cursor: default;
 }
-.job-progress-context b {
-  color: var(--design-text);
-  font-weight: 500;
+
+.job-table .ant-table-row.job-open > td {
+  background: var(--design-primaryLight);
 }
-.job-current .job-action {
-  margin-top: 8px;
+
+.job-table .ant-table-cell {
+  padding-block: 12px !important;
+  vertical-align: middle;
+  line-height: 22px;
 }
-.job-log-list {
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
-}
-.job-log-list li {
-  padding: 12px 0;
+
+.job-table .job-expanded-row > td {
+  padding: 0 !important;
   border-bottom: 1px solid var(--design-divider);
+  background: var(--design-page);
 }
-.job-log-list li:first-child {
-  padding-top: 0;
-}
-.job-log-list li:last-child {
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-.job-log-list time {
-  display: block;
-  margin: 0 0 6px;
-  font-size: 12px;
+
+.job-table .job-time,
+.job-table .linked-meta {
+  color: var(--design-muted);
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
-.job-detail .job-log-list p {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-.task-activity-list {
-  position: relative;
-  margin: 14px 0 0;
-  padding: 0 0 0 20px;
-  border-left: 1px solid var(--design-border);
-}
-.task-activity-list li {
-  position: relative;
+
+.job-table .job-toggle {
   display: flex;
+  width: 100%;
+  align-items: center;
   gap: 9px;
-  min-height: 42px;
-  padding: 0 0 14px;
+  padding: 0;
   border: 0;
+  background: none;
+  color: var(--design-text);
+  font: inherit;
+  font-weight: 600;
+  line-height: 24px;
+  text-align: left;
 }
-.task-activity-list li:last-child {
-  min-height: 0;
-  padding-bottom: 0;
+
+.job-table .job-toggle:hover,
+.job-table .job-toggle[aria-expanded='true'] {
+  color: var(--design-primary);
 }
-.task-log-icon {
-  position: absolute;
-  top: 0;
-  left: -31px;
-  display: grid;
-  width: 21px;
-  height: 21px;
-  place-items: center;
-  border: 1px solid var(--design-divider);
-  border-radius: 50%;
-  background: var(--design-surface);
+
+.job-table .job-toggle .anticon {
+  flex: 0 0 auto;
   color: var(--design-muted);
   font-size: 11px;
 }
-.task-log-content {
-  display: grid;
-  min-width: 0;
-  gap: 3px;
-}
-.task-log-content strong {
+
+.job-table .job-progress,
+.job-table .channel-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   color: var(--design-text);
   font-size: 13px;
-  font-weight: 500;
-  line-height: 19px;
 }
-.task-log-content time {
-  margin: 0;
-  color: var(--design-helper);
-  font-size: 12px;
-  line-height: 17px;
-  font-variant-numeric: tabular-nums;
+
+.job-table .channel-state.ant-tag,
+.job-table .job-progress.ant-tag {
+  margin-inline-end: 0;
+  border: 0;
 }
-.task-compact-progress {
-  display: flex;
+
+.job-table .job-progress::before,
+.job-table .channel-state::before {
+  width: 6px;
+  height: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--design-helper);
+  content: '';
+}
+
+.job-table .job-progress[data-state='运行中']::before,
+.job-table [data-status='解析中'] .channel-state::before,
+.job-table [data-status='重试中'] .channel-state::before {
+  background: var(--design-primary);
+}
+
+.job-table .job-progress[data-state='已完成']::before,
+.job-table [data-status='已结束'] .channel-state::before {
+  background: var(--design-success);
+}
+
+.job-table .job-progress[data-state='异常']::before,
+.job-table .job-progress[data-state='执行失败']::before,
+.job-table [data-status='异常'] .channel-state::before {
+  background: var(--design-error);
+}
+
+.job-table .job-progress[data-state='已暂停']::before {
+  background: var(--design-warning);
+}
+
+.job-table .task-progress-popover {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 24px;
+}
+
+.job-table .flight-event-timeline,
+.job-table [data-priority='true'] {
+  grid-column: 1 / -1;
+}
+
+.job-table .task-compact-progress {
+  padding: 12px 24px;
+}
+
+.job-table .task-channel-detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: 8px;
+  gap: 6px 12px;
+  padding: 9px 0;
+  font-size: 13px;
 }
-.task-progress-main {
-  flex: 1;
+
+.job-table .task-channel-detail > span:first-child {
   min-width: 0;
-  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.job-table .task-channel-detail small {
+  grid-column: 1 / -1;
   color: var(--design-muted);
+  font-size: 12px;
+  line-height: 20px;
 }
-.task-progress-main .ant-progress {
-  margin: 0;
+
+.job-table .channel-state {
+  margin-left: auto;
 }
+
+.job-table [data-status='异常'] {
+  margin-bottom: 6px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--design-control-radius);
+  background: var(--design-warningBg);
+}
+
+.job-table .task-channel-detail .ant-btn {
+  box-shadow: none;
+}
+
 .task-progress-popover {
-  width: min(380px, calc(100vw - 64px));
+  width: 100%;
   max-height: 360px;
   overflow: auto;
 }
-.task-channel-detail {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--design-divider);
+
+.flight-event-timeline {
+  margin: 12px 0;
+  padding-left: 25px;
+  color: var(--design-text);
+  line-height: 22px;
 }
-.task-channel-detail small {
-  flex-basis: 100%;
+
+.flight-event-timeline li {
+  padding: 0 0 14px 8px;
+  border-left: 1px solid var(--design-border);
+}
+
+.flight-event-timeline time {
   color: var(--design-muted);
+  font-size: 12px;
+}
+
+.flight-event-timeline p {
+  margin: 4px 0;
+}
+
+@container jobs (max-width: 690px) {
+  .job-table .task-progress-popover {
+    grid-template-columns: 1fr;
+  }
+
+  .job-table .task-compact-progress {
+    padding: 0;
+  }
+
+  .task-center-toolbar .ant-picker {
+    flex-basis: 75%;
+  }
+}
+
+@container jobs (max-width: 520px) {
+  .task-center-toolbar .ant-picker {
+    flex-basis: 100%;
+  }
 }

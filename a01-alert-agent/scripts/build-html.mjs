@@ -84,13 +84,13 @@ export function readBuildHtml(projectRoot) {
 
 export function pageHtml(html, page, { viewer = false } = {}) {
   const route = JSON.stringify(page.hash).replace(/</g, '\\u003c');
-  const boot = `<script>window.__PROTOTYPE_INITIAL_ROUTE__=${route};if(!location.hash)location.hash=window.__PROTOTYPE_INITIAL_ROUTE__;</script>`;
+  const boot = `<script>document.documentElement.dataset.viewerPage=${viewer ? JSON.stringify(page.id) : 'null'};window.__VIEWER_PAGE__=${viewer ? JSON.stringify(page.id) : 'null'};window.__PROTOTYPE_INITIAL_ROUTE__=${route};if(!location.hash)location.hash=window.__PROTOTYPE_INITIAL_ROUTE__;</script>`;
   if (!/<body\b[^>]*>/i.test(html)) throw new Error('构建产物缺少 body，无法注入页面路由');
   // The viewer supplies navigation; standalone exports retain the business sidebar.
   if (viewer)
     html = html.replace(
       /<\/head>/i,
-      '<style data-viewer-layout>.app-sider{display:none!important}</style></head>',
+      `<style data-viewer-layout>.app-sider,.module-rail{display:none!important}.agent-workbench{padding-left:0!important}html[data-viewer-page="alerts"] .inbox-workbench{grid-template-columns:0 0 minmax(0,1fr) 0 0!important}html[data-viewer-page="alerts"] .chat-sidebar,html[data-viewer-page="alerts"] .sidebar-resizer{display:none!important}html[data-viewer-page="alerts"] .inbox-main{max-width:none;margin:0;padding:12px}html[data-viewer-page="details"] .evidence-workspace{position:fixed;inset:0 0 0 auto;width:min(800px,100vw);height:100dvh;z-index:1001}html[data-viewer-page="details"] .agent-workbench:before{content:"";position:fixed;inset:0;background:rgb(0 0 0 / 45%);z-index:1000}html[data-viewer-page="details"] .evidence-workspace [aria-label="关闭告警详情"]{display:none}${page.id === 'tasks' ? '.agent-workbench{visibility:hidden}.task-center-drawer{visibility:visible}.task-center-drawer .ant-drawer-mask{display:block;background:rgb(0 0 0 / 45%)}.task-center-drawer .ant-drawer-content-wrapper{box-shadow:none!important}' : ''}</style></head>`,
     );
   return html
     .replace(/<body\b[^>]*>/i, (tag) => `${tag}${boot}`)

@@ -1,18 +1,8 @@
 import { useState } from 'react';
-import {
-  App,
-  Button,
-  Checkbox,
-  DatePicker,
-  Empty,
-  InputNumber,
-  Select,
-  Table,
-  Tabs,
-  Tag,
-} from 'antd';
+import { App, Button, Checkbox, DatePicker, Empty, InputNumber, Select, Table, Tabs } from 'antd';
 import CompactSearch from '../components/ui/CompactSearch';
 import PageCard from '../components/ui/PageCard';
+import StatusTag from '../components/ui/StatusTag';
 
 import { useTablePagination } from '../components/ui/useTablePagination';
 import { useTableScroll } from '../components/ui/useTableScroll';
@@ -237,7 +227,7 @@ export function AlarmInbox({
           <Table<Alarm>
             pagination={pagination}
             rowKey="id"
-            scroll={{ x: 1200, y: tableScroll.y }}
+            scroll={{ x: 1128, y: tableScroll.y }}
             rowClassName={(a) => (a.id === selectedId ? 'inbox-selected-row' : '')}
             dataSource={filtered}
             locale={{
@@ -265,48 +255,51 @@ export function AlarmInbox({
               },
               {
                 title: '告警时间',
-                width: 150,
+                width: 160,
                 sorter: (a, b) => eventTime(a).localeCompare(eventTime(b)),
                 render: (_, a) => <time title={eventTime(a)}>{eventTime(a)}</time>,
               },
               {
-                title: '发生位置',
-                width: 285,
-                render: (_, a) => (
-                  <div>
-                    <strong>{alarmLabel(a)}</strong>
-                    <small>
-                      {
-                        <>
-                          经度 {a.coordinates.split(',')[0]} 纬度 {a.coordinates.split(',')[1]}
-                        </>
-                      }
-                    </small>
-                  </div>
-                ),
-              },
-              {
-                title: '无人机名称',
-                width: 220,
+                title: '告警无人机',
+                width: 212,
                 render: (_, a) => {
                   const source = events.find((e) => e.id === a.id);
                   return (
                     <div>
                       <strong>{source?.droneName || '未识别'}</strong>
+                      <small>坐标 {a.coordinates || '待补充'}</small>
                       <small>SN {source?.droneSn || '待补充'}</small>
                     </div>
                   );
                 },
               },
               {
+                title: '遥控器',
+                width: 224,
+                render: (_, a) => {
+                  const source = events.find((e) => e.id === a.id);
+                  return (
+                    <div>
+                      <strong>{source?.remoteModel || '未识别'}</strong>
+                      <small>坐标 {source?.remoteCoordinates || '待补充'}</small>
+                      <small>SN {source?.remoteSn || '待补充'}</small>
+                    </div>
+                  );
+                },
+              },
+              {
                 title: '状态',
-                width: 120,
-                render: (_, a) => <Tag data-state={inboxStatus(a)}>{inboxStatus(a)}</Tag>,
+                width: 102,
+                render: (_, a) => (
+                  <StatusTag value={inboxStatus(a)} data-state={inboxStatus(a)}>
+                    {inboxStatus(a)}
+                  </StatusTag>
+                ),
               },
               {
                 title: '操作',
                 fixed: 'right',
-                width: 170,
+                width: 160,
                 render: (_, a) => (
                   <div className="inbox-row-actions">
                     <Button

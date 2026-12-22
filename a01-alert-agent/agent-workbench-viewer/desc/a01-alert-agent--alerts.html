@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>对话首页</title>
+  <title>告警列表</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -417,11 +417,11 @@ main.desc pre.desc-code > code {
     <div class="desc-content">
       <main class="desc">
         <div class="desc-body">
-<h1 id="对话首页-PRD">对话首页 PRD</h1>
+<h1 id="告警列表-PRD">告警列表 PRD</h1>
 <blockquote>
-<p>版本 v1.0　日期 2026-12-21　评审稿</p>
+<p>版本 v1.0　日期 2026-12-21　状态：评审稿</p>
 </blockquote>
-<p><em>需求场景　值班人员查询告警，选择处置对象，并在切换会话后继续处理。</em></p>
+<p><em>需求场景：值班人员集中浏览告警，通过时间、地点、设备和状态定位事件，并直接进入查看、处理或历史回顾。</em></p>
 <h2 id="变更记录">变更记录</h2>
 <table>
 <thead>
@@ -441,74 +441,115 @@ main.desc pre.desc-code > code {
 </tr>
 </tbody>
 </table>
-<h2 id="一发起查询">一、发起查询</h2>
+<h2 id="一告警分类与操作">一、告警分类与操作</h2>
 <ol>
 <li>
-<p><strong>新建对话</strong>：</p>
+<p><strong>状态与可执行操作</strong>：</p>
 <ul>
-<li>新建对话保留原会话草稿，不继承原告警或待确认申请。当前会话尚未发送消息时，继续使用该空会话。</li>
-</ul>
-</li>
-<li>
-<p><strong>首页示例</strong>：</p>
-<ul>
-<li>仅在空对话提供以下两条示例。选择后将问题另起一行追加到草稿，允许修改，用户发送后才执行查询。</li>
+<li>「全部」包含当前用户可见的所有告警。每条告警均可通过编号查看详情，其他操作取决于告警当前状态。</li>
 </ul>
 <table>
 <thead>
 <tr>
-<th>首页示例</th>
-<th>查询范围</th>
+<th>状态</th>
+<th>判定条件</th>
+<th>可执行操作</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>查看待处置的告警</td>
-<td>查询状态为「待处理」的告警，不限发生日期，排除处理中和已结束的告警。</td>
+<td>「待处理」</td>
+<td>尚无有效处置。仅查询、选择告警或生成待确认申请不改变状态。</td>
+<td>选择「去处理」，核对告警信息并选择处理方式。</td>
 </tr>
 <tr>
-<td>今天有哪些告警</td>
-<td>按发生时间查询当天告警，包含待处理、处理中和已结束。</td>
+<td>「处理中」</td>
+<td>告警尚未结束，且满足任一条件：至少一项任务已受理、首次提交结果待核实、人工核验已保存（即使未启动分析或飞行）。</td>
+<td>选择「继续处理」，恢复最新进展</td>
+</tr>
+<tr>
+<td>「已结束」</td>
+<td>结束操作已成功，即使飞行或资源释放仍有待返回的回执。</td>
+<td>选择「查看记录」回顾处置过程</td>
 </tr>
 </tbody>
 </table>
 </li>
 <li>
-<p><strong>发送与停止</strong>：</p>
+<p><strong>数量统计</strong>：</p>
+<p>按告警编号去重统计，每个编号只计一次，不受关联任务数量影响。</p>
 <ul>
-<li>按 Enter 发送，Shift + Enter 换行。</li>
-<li>输入法选词时按 Enter 不发送，空白内容不可提交。</li>
-<li>连续发送的请求在原会话排队，结果按发生顺序写回。</li>
-<li>选择「停止本轮」后，将未完成的请求恢复为草稿，已受理的业务任务继续执行。</li>
+<li><strong>分类数量</strong>：按当前用户可见的全部告警统计，不受关键词、时间范围或分页影响。</li>
+<li><strong>查询结果总数</strong>：仅统计同时满足当前状态、关键词和发生时间条件的告警。</li>
 </ul>
 </li>
 </ol>
-<h2 id="二选择告警">二、选择告警</h2>
+<h2 id="二查询与筛选">二、查询与筛选</h2>
+<p>各条件独立生效，查询时取所有已生效条件的交集。</p>
+<table>
+<thead>
+<tr>
+<th>条件</th>
+<th>匹配范围</th>
+<th>生效与清除</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态</td>
+<td>「全部」「待处理」「处理中」「已结束」</td>
+<td>切换后立即生效。选择「全部」取消状态限制。</td>
+</tr>
+<tr>
+<td>关键词</td>
+<td>告警编号、区域、地点、坐标、侦测来源、目标标识、无人机名称及 SN</td>
+<td>选择「查询」或按 Enter 后去除首尾空格并查询。提交前沿用上次已提交的关键词，清空并提交后取消限制。</td>
+</tr>
+<tr>
+<td>发生时间</td>
+<td>按统一业务时区比较告警发生时间，包含起止时刻。跨日时按完整日期和时间判断。</td>
+<td>起止时间选齐后立即生效。只选一端时沿用原范围，清空后取消时间限制。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="三列表说明">三、列表说明</h2>
 <ol>
 <li>
-<p><strong>查询范围与结果</strong>：</p>
-<ul>
-<li>支持按编号、地点、发生时间和状态查询。</li>
-<li>两条示例的结果按发生时间倒序返回，包含编号、时间、地点、经纬度和处理状态。</li>
-<li>匹配多条时由用户选择。</li>
-<li>无匹配时允许修改条件，查询失败时保留原输入和已关联告警，允许重试。</li>
-</ul>
+<p><strong>告警信息</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>内容与缺失处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>告警编号</td>
+<td>每条告警创建时分配唯一编号，格式为「AL-」加递增序号。序号不足 3 位时左侧补零，超过 3 位时保留完整数字。</td>
+</tr>
+<tr>
+<td>告警时间</td>
+<td>完整日期和时间。</td>
+</tr>
+<tr>
+<td>告警无人机</td>
+<td>无人机型号、SN号、经度和纬度。</td>
+</tr>
+<tr>
+<td>遥控器</td>
+<td>遥控器型号、SN号、经度和纬度。</td>
+</tr>
+</tbody>
+</table>
 </li>
-</ol>
-<h2 id="三会话管理">三、会话管理</h2>
-<ol>
 <li>
-<p><strong>查找与恢复</strong>：</p>
+<p><strong>排序与分页</strong>：</p>
+<p>默认按发生时间倒序排列，时间相同时按告警编号保持稳定顺序。用户切换排序后按所选顺序排列。</p>
 <ul>
-<li>会话按最近活动排序，按名称和消息正文搜索，清空关键词恢复全部会话。</li>
-<li>重命名时按 Enter 保存，Escape 取消，输入法选词时不保存。</li>
-<li>切换会话后恢复消息、草稿、排队请求及待确认申请。从告警列表进入时优先恢复该告警最近的有效会话，没有时新建并关联。</li>
-</ul>
-</li>
-<li>
-<p><strong>删除会话</strong>：</p>
-<ul>
-<li>删除对话前需二次确认，删除当前会话后返回空对话。</li>
+<li>筛选条件或每页数量改变时，返回第一页。</li>
+<li>主动刷新或使用相同条件重新查询时，保留当前页。</li>
+<li>刷新或处理后若当前页超出总页数，则返回最后一个有效页。若已无结果，则按无匹配处理。</li>
 </ul>
 </li>
 </ol>
@@ -516,7 +557,7 @@ main.desc pre.desc-code > code {
       </main>
       <div class="toc-divider" data-toc-divider></div>
       <aside class="toc-wrap">
-<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#对话首页-PRD" data-toc-id="对话首页-PRD">对话首页 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一发起查询" data-toc-id="一发起查询">一、发起查询</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二选择告警" data-toc-id="二选择告警">二、选择告警</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三会话管理" data-toc-id="三会话管理">三、会话管理</a></span></li></ul></li></ul></nav>
+<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#告警列表-PRD" data-toc-id="告警列表-PRD">告警列表 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一告警分类与操作" data-toc-id="一告警分类与操作">一、告警分类与操作</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二查询与筛选" data-toc-id="二查询与筛选">二、查询与筛选</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三列表说明" data-toc-id="三列表说明">三、列表说明</a></span></li></ul></li></ul></nav>
       </aside>
     </div>
   </div>

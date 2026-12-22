@@ -11,6 +11,7 @@ export type Target = {
   label: string;
   confidence: number;
   source: string;
+  sourceType?: 'ground-camera' | 'drone-algorithm';
 };
 export type LiveFeed = {
   id: string;
@@ -62,6 +63,7 @@ export interface Alarm {
   completed?: { result: string; note: string; operator?: string; at: string };
   verification?: { result: string; note: string; operator: string; at: string };
   suspiciousTargets?: Target[];
+  algorithmTargets?: Target[];
   radius?: number;
   refreshCount?: number;
   refreshedAt?: string;
@@ -273,6 +275,62 @@ const seedAlarms: Alarm[] = [
     paused: id === 'AL-004',
     ...(id === 'AL-006'
       ? {
+          algorithmTargets: [
+            {
+              id: 'AIR-006-1',
+              label: '低空飞行目标',
+              confidence: 0.91,
+              source: 'UAV-006 机载识别算法',
+              sourceType: 'drone-algorithm' as const,
+              capturedAt: '10:24:12',
+              frame: 1,
+            },
+            {
+              id: 'AIR-006-2',
+              label: '疑似无人机目标',
+              confidence: 0.87,
+              source: 'UAV-006 机载识别算法',
+              sourceType: 'drone-algorithm' as const,
+              capturedAt: '10:24:18',
+              frame: 2,
+            },
+            {
+              id: 'AIR-006-3',
+              label: '低空飞行目标',
+              confidence: 0.83,
+              source: 'UAV-006 机载识别算法',
+              sourceType: 'drone-algorithm' as const,
+              capturedAt: '10:24:26',
+              frame: 3,
+            },
+            {
+              id: 'AIR-006-4',
+              label: '疑似遥控器目标',
+              confidence: 0.79,
+              source: 'UAV-006 机载识别算法',
+              sourceType: 'drone-algorithm' as const,
+              capturedAt: '10:24:34',
+              frame: 4,
+            },
+            {
+              id: 'AIR-006-5',
+              label: '低空飞行目标',
+              confidence: 0.74,
+              source: 'UAV-006 机载识别算法',
+              sourceType: 'drone-algorithm' as const,
+              capturedAt: '10:24:42',
+              frame: 5,
+            },
+            {
+              id: 'AIR-006-6',
+              label: '疑似无人机目标',
+              confidence: 0.68,
+              source: 'UAV-006 机载识别算法',
+              sourceType: 'drone-algorithm' as const,
+              capturedAt: '10:24:51',
+              frame: 6,
+            },
+          ],
           camera: '机场外围 CAM-01',
           drone: identifier,
           liveFeeds: [
@@ -819,7 +877,10 @@ export function request(state: DemoState, intent: Intent, input = ''): DemoState
     return reply(`分析任务 ${alarm.taskId} 已在运行，可在候选线索中查看分析结果。`);
   }
   if (intent === 'flight') {
-    if (!alarm.deviceAvailable) return reply('当前没有可用的现场查看设备，飞行任务尚未发起。');
+    if (!alarm.deviceAvailable)
+      return reply(
+        '当前没有可用的现场查看设备，飞行任务尚未发起。可以开启实时分析核查地面画面，或提交人工核验后结束告警。',
+      );
     if (alarm.flight !== 'idle') return reply(`当前飞行状态为「${flightLabels[alarm.flight]}」。`);
   }
 
@@ -941,8 +1002,11 @@ export function confirm(
             verify: '人工核验',
             end: '结束告警',
           }[proposal.intent],
-          (proposal.intent === 'end' ? '结束原因：' + values.result + '。' : '') +
-            text +
+          (proposal.intent === 'analysis'
+            ? analysisRecord(next)
+            : proposal.intent === 'flight'
+              ? flightRecord(next)
+              : (proposal.intent === 'end' ? '结束原因：' + values.result + '。' : '') + text) +
             (values.note ? ' 备注：' + values.note : ''),
           '值班员',
         ),
@@ -1057,6 +1121,48 @@ export function confirm(
       );
     }
   }
+}
+
+export function disposalHistory(alarm: Alarm) {
+  const history = [...(alarm.activity ?? [])];
+  // 仅为预置样例补录明确的人工操作，自动启动的任务不计入处置记录。
+  const analysisTime =
+    alarm.id === 'AL-002' && alarm.taskId === 'AN-021'
+      ? '14:13:00'
+      : alarm.id === 'AL-005' && alarm.taskId === 'AN-018'
+        ? '12:30:00'
+        : undefined;
+  const flightTime =
+    alarm.id === 'AL-004' ? '13:55:00' : alarm.id === 'AL-006' ? '10:23:00' : undefined;
+  if (analysisTime && !history.some((e) => /启动分析|开启实时分析|关联分析/.test(e.title)))
+    history.unshift({
+      title: '启动分析',
+      actor: '值班员',
+      at: analysisTime,
+      detail: analysisRecord(alarm),
+    });
+  if (flightTime && alarm.flight !== 'idle' && !history.some((e) => e.title.includes('指派无人机')))
+    history.unshift({
+      title: '指派无人机',
+      actor: '值班员',
+      at: flightTime,
+      detail: flightRecord(alarm),
+    });
+
+  return history;
+}
+function analysisRecord(a: Alarm) {
+  return `任务 ${a.taskId}，半径 ${a.radius ?? demoRadius} 米，${cameras(a).length} 路摄像头`;
+}
+
+function flightRecord(a: Alarm) {
+  return [
+    a.drone || '执行设备未记录',
+    '目标 ' + alarmLabel(a),
+    a.flightHeight && '悬停高度 ' + a.flightHeight + ' 米',
+  ]
+    .filter(Boolean)
+    .join('，');
 }
 
 export function simulateReport(state: DemoState, scenario: ReportScenario): DemoState {

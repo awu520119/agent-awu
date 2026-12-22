@@ -179,3 +179,190 @@
     gap: 12px;
   }
 }
+
+/* Align device facts within the card without changing detail-page typography. */
+.chat-alert-devices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--design-divider);
+}
+.chat-alert-devices .device-info {
+  min-width: 0;
+  padding-right: 20px;
+  overflow-wrap: anywhere;
+}
+.chat-alert-devices .device-info + .device-info {
+  padding-right: 0;
+  padding-left: 20px;
+  border-left: 1px solid var(--design-divider);
+}
+.chat-alert-devices .device-info h4 {
+  margin: 0 0 12px;
+  color: var(--design-text);
+  font-size: 13px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.chat-alert-devices .ant-descriptions-item {
+  padding-bottom: 8px;
+}
+.chat-alert-devices .ant-descriptions-row:last-child .ant-descriptions-item {
+  padding-bottom: 0;
+}
+.chat-alert-devices .ant-descriptions-item-container {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+}
+.chat-alert-devices .ant-descriptions-item-label {
+  color: var(--design-helper);
+  font-size: 12px;
+  line-height: 22px;
+}
+.chat-alert-devices .ant-descriptions-item-content {
+  min-width: 0;
+  color: var(--design-text);
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+}
+.chat-alert-devices .copy-value {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.chat-alert-devices .copy-value > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.chat-alert-devices .copy-value .ant-btn {
+  flex-shrink: 0;
+  color: var(--design-helper);
+}
+.chat-alert-card .chat-alert-meta {
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+}
+.chat-alert-card .chat-alert-meta > span {
+  padding-left: 12px;
+  border-left: 1px solid var(--design-divider);
+}
+@container reply (max-width: 560px) {
+  .chat-alert-devices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .chat-alert-devices .device-info {
+    padding-right: 0;
+  }
+  .chat-alert-devices .device-info + .device-info {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--design-divider);
+  }
+}
+@media (max-width: 760px) {
+  .chat-alert-devices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .chat-alert-devices .device-info {
+    padding-right: 0;
+  }
+  .chat-alert-devices .device-info + .device-info {
+    padding: 16px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--design-divider);
+  }
+}
+
+.alarm-choices .alarm-choice {
+  padding: 16px;
+  border-left: 1px solid var(--design-border);
+  align-items: center;
+  text-align: left;
+}
+.alarm-choices .choice-content {
+  flex: 1;
+  min-width: 0;
+}
+.alarm-choices .choice-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.alarm-choices .choice-heading strong {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--design-text);
+}
+.alarm-choices .choice-status {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 400;
+}
+.alarm-choices .choice-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 4px;
+  color: var(--design-helper);
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.alarm-choices .choice-meta > span {
+  padding-left: 12px;
+  border-left: 1px solid var(--design-divider);
+}
+.alarm-choices .choice-devices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--design-divider);
+}
+.alarm-choices .choice-device {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.alarm-choices .choice-device-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--design-text);
+  margin-bottom: 2px;
+}
+.alarm-choices .choice-fact {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 12px;
+  line-height: 20px;
+  font-variant-numeric: tabular-nums;
+}
+.alarm-choices .choice-fact > span:first-child {
+  color: var(--design-helper);
+}
+.alarm-choices .choice-fact > span:last-child {
+  color: var(--design-text);
+  overflow-wrap: anywhere;
+}
+@container reply (max-width:560px) {
+  .alarm-choices .choice-devices {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+}
+.alarm-choices .alarm-choice > .anticon {
+  flex: 0 0 auto;
+  align-self: center;
+}

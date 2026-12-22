@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { CheckOutlined } from '@ant-design/icons';
-import { Button, Input, Modal } from 'antd';
+import { Button, ColorPicker, Input, Modal } from 'antd';
 import { accentChoices, normalizeAccent, useAccent } from '../design/accent';
 import './workspace-settings.css';
 
@@ -46,11 +46,10 @@ export default function WorkspaceSettings({ onClose }: { onClose: () => void }) 
           }}
         >
           <label htmlFor="accent-hex">自定义颜色</label>
-          <input
-            type="color"
+          <ColorPicker
             aria-label="主题色取色器"
             value={accent}
-            onChange={(event) => apply(event.currentTarget.value)}
+            onChange={(color) => apply(color.toHexString())}
           />
           <Input
             id="accent-hex"

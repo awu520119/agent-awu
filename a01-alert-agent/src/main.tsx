@@ -4,6 +4,9 @@ import { HashRouter, MemoryRouter } from 'react-router-dom';
 import App from './App';
 import { WorkspaceTheme } from './design/accent';
 import './styles.css';
+import './styles/components.css';
+import './styles/evidence.css';
+import './styles/conversation.css';
 import { defaultPath } from './pages';
 
 // srcdoc / Blob 嵌入没有可供 HashRouter 解析的文件基址。

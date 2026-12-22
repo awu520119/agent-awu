@@ -1,0 +1,249 @@
+/* 现场画面与候选线索的公共交互样式 */
+.evidence-workspace .clue-browse-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.evidence-workspace .clue-source-tabs.ant-segmented {
+  padding: 3px;
+  border-radius: var(--design-control-radius);
+  background: var(--design-page);
+  color: var(--design-muted);
+  font-size: 13px;
+}
+
+.evidence-workspace .clue-source-tabs .ant-segmented-item-selected {
+  box-shadow: 0 0 0 1px var(--design-border);
+  color: var(--design-text);
+  font-weight: 600;
+}
+
+.evidence-workspace .clue-source-status {
+  color: var(--design-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.evidence-workspace .clue-sort-trigger {
+  padding-inline: 6px;
+  color: var(--design-muted);
+  font-size: 13px;
+}
+
+.evidence-workspace .finding-list {
+  display: grid;
+  gap: 1px;
+  background: var(--design-divider);
+}
+
+.evidence-workspace .finding-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  border: 0;
+  background: var(--design-surface);
+  color: var(--design-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-workspace .finding-row .frame-thumb {
+  display: block;
+  width: 128px;
+  height: auto;
+  flex: none;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--design-control-radius);
+}
+
+.evidence-workspace .finding-row .frame-thumb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.evidence-workspace .finding-info {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 4px;
+}
+
+.evidence-workspace .finding-score {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.evidence-workspace .finding-info strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evidence-workspace .finding-info strong,
+.evidence-workspace .finding-score b {
+  color: var(--design-text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.evidence-workspace .finding-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.evidence-workspace .finding-info .finding-source {
+  color: var(--design-muted);
+}
+
+.evidence-workspace .finding-source .anticon {
+  color: var(--design-primary);
+  font-size: 12px;
+}
+
+.evidence-workspace .finding-row:is(:hover, :focus-visible) {
+  border-radius: var(--design-control-radius);
+  background: var(--design-page);
+}
+
+.evidence-workspace .finding-row:focus-visible {
+  outline: 2px solid var(--design-primary);
+  outline-offset: -2px;
+}
+
+.evidence-workspace .candidate-pagination,
+.evidence-workspace .clue-preview-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--design-muted);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.evidence-workspace .candidate-pagination .ant-btn,
+.evidence-workspace .clue-preview-nav .ant-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 4px;
+}
+
+.evidence-workspace .clue-preview-nav {
+  justify-content: center;
+  padding-top: 4px;
+  border-top: 1px solid var(--design-divider);
+}
+
+.finding-viewer .finding-title,
+.finding-viewer .ant-modal-body,
+.finding-viewer .clue-detail-summary,
+.finding-viewer .clue-preview-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+
+.finding-viewer .finding-title {
+  margin-bottom: 14px;
+  padding-right: 32px;
+}
+
+.finding-viewer .finding-title strong {
+  color: var(--design-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.finding-viewer .finding-title span,
+.finding-viewer .clue-detail-summary,
+.finding-viewer .clue-preview-nav small {
+  color: var(--design-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.finding-viewer .ant-modal-body {
+  justify-content: space-between;
+  row-gap: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.finding-viewer .frame-preview-large,
+.finding-viewer .scene-preview {
+  width: 100%;
+}
+
+.finding-viewer .scene-preview {
+  border-radius: var(--design-control-radius);
+}
+
+.finding-viewer .scene-caption {
+  display: none;
+}
+
+.finding-viewer .clue-detail-summary {
+  gap: 4px 16px;
+  overflow-wrap: anywhere;
+}
+
+.finding-viewer .clue-preview-nav {
+  justify-content: center;
+  margin-left: auto;
+  gap: 8px;
+}
+
+.finding-viewer .clue-preview-nav .ant-btn {
+  background: var(--design-page);
+  box-shadow: none;
+}
+
+.finding-viewer .clue-preview-nav span:not(.anticon) {
+  min-width: 48px;
+  text-align: center;
+}
+
+.finding-viewer .clue-preview-nav small {
+  margin-right: 6px;
+}
+
+@container (max-width: 480px) {
+  .evidence-workspace .finding-row {
+    gap: 8px;
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+
+  .evidence-workspace .finding-row .frame-thumb {
+    width: 28%;
+  }
+
+  .evidence-workspace .finding-score {
+    display: grid;
+    text-align: right;
+  }
+
+  .evidence-workspace .finding-row > .anticon {
+    display: none;
+  }
+
+  .evidence-workspace .clue-source-tabs .ant-segmented-item-label {
+    padding-inline: 6px;
+  }
+}

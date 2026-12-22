@@ -1,6 +1,6 @@
 {
   "projectName": "反无Agent原型查看器",
-  "lastSyncAt": "2026-12-21 16:39:21",
+  "lastSyncAt": "2026-12-22 15:55:53",
   "tree": [
     {
       "id": "dialogue",
@@ -8,27 +8,42 @@
       "order": 0,
       "children": [
         {
-          "id": "workbench",
+          "id": "a01-alert-agent--workbench",
           "title": "对话首页",
-          "htmlPath": "pages/workbench.html",
-          "mdPath": "desc/对话首页PRD-20261220.md",
           "order": 0,
+          "templateType": "screen",
+          "routeHash": "#/agent",
+          "ready": {
+            "selector": ".agent-workbench"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/workbench.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/对话首页PRD-20261220.md",
           "children": []
         },
         {
-          "id": "processing",
+          "id": "a01-alert-agent--processing",
           "title": "告警处理",
-          "htmlPath": "pages/processing.html",
-          "mdPath": "desc/告警处理PRD-20261220.md",
           "order": 1,
+          "templateType": "screen",
+          "routeHash": "#/agent",
+          "ready": {
+            "selector": ".agent-workbench"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/processing.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/告警处理PRD-20261220.md",
           "children": []
         },
         {
-          "id": "tasks",
+          "id": "a01-alert-agent--tasks",
           "title": "任务管理",
-          "htmlPath": "pages/tasks.html",
-          "mdPath": "desc/任务管理PRD-20261220.md",
           "order": 2,
+          "templateType": "screen",
+          "routeHash": "#/agent?review=tasks",
+          "ready": {
+            "selector": ".task-center"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/tasks.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/任务管理PRD-20261220.md",
           "children": []
         }
       ]
@@ -39,19 +54,29 @@
       "order": 1,
       "children": [
         {
-          "id": "alerts",
+          "id": "a01-alert-agent--alerts",
           "title": "告警列表",
-          "htmlPath": "pages/alerts.html",
-          "mdPath": "desc/告警列表PRD-20261220.md",
           "order": 0,
+          "templateType": "screen",
+          "routeHash": "#/events",
+          "ready": {
+            "selector": ".structural-shell"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/alerts.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/告警列表PRD-20261220.md",
           "children": []
         },
         {
-          "id": "details",
+          "id": "a01-alert-agent--details",
           "title": "告警详情",
-          "htmlPath": "pages/details.html",
-          "mdPath": "desc/告警详情PRD-20261220.md",
           "order": 1,
+          "templateType": "screen",
+          "routeHash": "#/agent",
+          "ready": {
+            "selector": ".evidence-workspace"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/details.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/告警详情PRD-20261220.md",
           "children": []
         }
       ]
@@ -63,7 +88,7 @@
       "children": [
         {
           "id": "agent-settings",
-          "title": "Agent 配置",
+          "title": "Agent配置",
           "htmlPath": "pages/agent-settings.html",
           "mdPath": "desc/Agent配置PRD-20261220.md",
           "order": 0,

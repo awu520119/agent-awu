@@ -15,6 +15,7 @@ function run(command, args, cwd) {
 }
 function main() {
   const config = readConfig(root);
+  if (config.viewer.pages) config.pages = config.viewer.pages;
   const viewer = resolve(root, config.viewer.projectPath);
   const marker = JSON.parse(readFileSync(join(viewer, '.prototype-viewer.json'), 'utf8'));
   if (marker.schemaVersion !== 1 || marker.toolkitVersion !== 5)

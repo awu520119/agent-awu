@@ -1,0 +1,84 @@
+{
+  "sourceId": "a01-alert-agent",
+  "tree": [
+    {
+      "id": "a01-alert-agent--dialogue",
+      "title": "对话",
+      "order": 0,
+      "children": [
+        {
+          "id": "a01-alert-agent--workbench",
+          "title": "对话首页",
+          "order": 0,
+          "templateType": "screen",
+          "routeHash": "#/agent",
+          "ready": {
+            "selector": ".agent-workbench"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/workbench.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/对话首页PRD-20261220.md",
+          "children": []
+        },
+        {
+          "id": "a01-alert-agent--processing",
+          "title": "告警处理",
+          "order": 1,
+          "templateType": "screen",
+          "routeHash": "#/agent",
+          "ready": {
+            "selector": ".agent-workbench"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/processing.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/告警处理PRD-20261220.md",
+          "children": []
+        },
+        {
+          "id": "a01-alert-agent--tasks",
+          "title": "任务管理",
+          "order": 2,
+          "templateType": "screen",
+          "routeHash": "#/agent?review=tasks",
+          "ready": {
+            "selector": ".task-center"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/tasks.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/任务管理PRD-20261220.md",
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "a01-alert-agent--alarm",
+      "title": "告警",
+      "order": 1,
+      "children": [
+        {
+          "id": "a01-alert-agent--alerts",
+          "title": "告警列表",
+          "order": 0,
+          "templateType": "screen",
+          "routeHash": "#/events",
+          "ready": {
+            "selector": ".structural-shell"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/alerts.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/告警列表PRD-20261220.md",
+          "children": []
+        },
+        {
+          "id": "a01-alert-agent--details",
+          "title": "告警详情",
+          "order": 1,
+          "templateType": "screen",
+          "routeHash": "#/agent",
+          "ready": {
+            "selector": ".evidence-workspace"
+          },
+          "htmlPath": ".published/a01-alert-agent/pages/details.html",
+          "mdPath": ".published/a01-alert-agent/desc/prd/告警详情PRD-20261220.md",
+          "children": []
+        }
+      ]
+    }
+  ]
+}

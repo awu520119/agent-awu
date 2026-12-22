@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>告警详情</title>
+  <title>告警处理</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -417,11 +417,11 @@ main.desc pre.desc-code > code {
     <div class="desc-content">
       <main class="desc">
         <div class="desc-body">
-<h1 id="告警详情-PRD">告警详情 PRD</h1>
+<h1 id="告警处理-PRD">告警处理 PRD</h1>
 <blockquote>
 <p>版本 v1.0　日期 2026-12-21　评审稿</p>
 </blockquote>
-<p><em>需求场景　值班人员按告警核对现场证据、跟踪任务进度并追溯处置过程。</em></p>
+<p><em>需求场景　值班人员在对话中处理告警，按需开启实时分析或指派无人机，结合现场证据提交核验结论、结束告警并跟踪资源释放。</em></p>
 <h2 id="变更记录">变更记录</h2>
 <table>
 <thead>
@@ -441,108 +441,110 @@ main.desc pre.desc-code > code {
 </tr>
 </tbody>
 </table>
-<h2 id="一查看告警">一、查看告警</h2>
+<h2 id="一告警处置操作">一、告警处置操作</h2>
 <ol>
 <li>
-<p><strong>查看入口</strong>：</p>
+<p><strong>可执行操作</strong>：</p>
 <ul>
-<li>从列表选择告警或「详情」时打开对应告警，。</li>
-<li>选择「查看记录」时直接查询处置记录。</li>
+<li>按当前告警状态提供「开启实时分析」「指派无人机到现场」「提交人工核验」「结束这条告警」。已结束的告警仅供查阅。</li>
 </ul>
 </li>
 <li>
-<p><strong>告警信息</strong>：</p>
+<p><strong>任务申请</strong>：</p>
 <ul>
-<li>按告警编号核对发生时间、地点、处理状态、侦测设备、目标编号和经纬度。支持复制告警编号和目标坐标。</li>
-<li>告警核查包含低空目标信息、现场画面及候选线索。</li>
+<li>实时分析和无人机飞行分别确认。提交前核对目标坐标及对应任务的执行条件。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>核对内容</th>
+<th>条件不满足时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「开启实时分析」</td>
+<td>分析半径、覆盖范围、可用摄像头数量及共享影响。</td>
+<td>无可用摄像头时禁止提交，可调整范围或改用无人机。共享范围变化时须重新确认。</td>
+</tr>
+<tr>
+<td>「指派无人机到现场」</td>
+<td>执行无人机可用，悬停高度为正数。</td>
+<td>设备失效时须重新选择，高度无效时须修改后再提交。</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ol>
+<h2 id="二任务执行与重试">二、任务执行与重试</h2>
+<ol>
+<li>
+<p><strong>实时分析与核查</strong>：</p>
+<ul>
+<li>启动前：配置实际分析范围（默认500m，可调整），实时查询周边监控路数。</li>
+<li>无可用摄像头时禁止启动。</li>
+<li>启动后，可在告警上下文查看现场画面、候选线索。</li>
+</ul>
+</li>
+<li>
+<p><strong>无人机飞行</strong>：</p>
+<ul>
+<li>指令接收、到达现场、画面回传和飞行结束分别以对应回执为准。</li>
+<li>可在「关联任务进度」中查询飞行回执、摄像头状态及算力释放情况。</li>
 </ul>
 </li>
 </ol>
-<h2 id="二现场画面">二、现场画面</h2>
+<h2 id="三人工核验与结束告警">三、人工核验与结束告警</h2>
 <ol>
+<li>多条告警共享分析任务时，每条告警独立核验和结束。</li>
 <li>
-<p><strong>地面画面</strong>：</p>
-<ul>
-<li>可同时选择 1～4 路摄像头，首次使用第一路有效通道。选满后须先移除再添加，至少保留一路。</li>
-<li>各路独立记录加载中、可播放、离线或加载失败，播放重试仅刷新所选通道。</li>
-</ul>
-</li>
-<li>
-<p><strong>无人机画面</strong>：</p>
-<ul>
-<li>以飞行回执确认到场，以视频回传确认可播放。</li>
-<li>尚未到场时返回飞行阶段，已到场但未回传时提示等待画面。</li>
-</ul>
-</li>
-<li>
-<p><strong>切换与放大</strong>：</p>
-<ul>
-<li>地面和无人机画面可切换、放大。</li>
-<li>机场场景同时具备机场和无人机画面时，可独立预览两种来源。</li>
-</ul>
+<p>核验与结束分别确认，备注选填。成功后记录操作人、时间、所选结论或原因及备注。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>必选项（三选一）</th>
+<th>成功结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>「提交人工核验」</td>
+<td>「现场未见异常」「现场有异常」「证据不足」</td>
+<td>告警转为或保持「处理中」，不释放算力。</td>
+</tr>
+<tr>
+<td>「结束这条告警」</td>
+<td>「取消告警」「误报结束」「超时结束」</td>
+<td>告警转为「已结束」，禁止再次启动分析、指派无人机或重复结束。</td>
+</tr>
+</tbody>
+</table>
 </li>
 </ol>
-<h2 id="三候选线索">三、候选线索</h2>
+<h2 id="四算力释放">四、算力释放</h2>
 <ol>
 <li>
-<p><strong>线索范围与数量</strong>：</p>
+<p><strong>释放条件</strong>：</p>
 <ul>
-<li>按抓拍时间倒序返回全部去重线索，每页 6 条。</li>
-<li>每条保留抓拍、来源摄像头、抓拍时间、置信度和已有识别信息。</li>
+<li><strong>未关联分析任务</strong>：无需释放算力。</li>
+<li><strong>仍有其他未结束告警使用</strong>：仅解除当前告警与任务的关联，其他告警继续使用原任务。</li>
+<li><strong>最后一条有效关联解除</strong>：停止分析，逐路跟踪释放回执。</li>
 </ul>
 </li>
 <li>
-<p><strong>放大与切换</strong>：</p>
-<ul>
-<li>放大后可跨页连续查看上一条和下一条，同步更新序号、总数、抓拍和来源信息。</li>
-</ul>
-</li>
-<li>
-<p><strong>刷新与无结果</strong>：</p>
-<ul>
-<li>刷新时合并新增线索，保留正在查看的历史线索。</li>
-</ul>
-</li>
-</ol>
-<h2 id="四处置记录">四、处置记录</h2>
-<ol>
-<li>
-<p><strong>记录内容</strong>：</p>
-<ul>
-<li>按告警记录分析、飞行、人工核验、结束和资源释放事件。</li>
-<li>每条包含事件名称、详情、来源或操作人及时间。</li>
-<li>核验记录保留结论和备注。</li>
-</ul>
-</li>
-<li>
-<p><strong>去重与排序</strong>：</p>
-<ul>
-<li>同一事件的重复回执只计一次。按时间倒序，时间相同时按业务发生顺序排列。</li>
-</ul>
-</li>
-</ol>
-<h2 id="五关联任务进度">五、关联任务进度</h2>
-<ol>
-<li>
-<p><strong>任务查询与重试</strong>：</p>
-<ul>
-<li>查看实时算法分析时可逐路查询摄像头状态和原因，仅异常通道可重试。</li>
-<li>查看无人机飞行时按设备回执确认阶段。、</li>
-</ul>
-</li>
-<li>
-<p><strong>共享与释放</strong>：</p>
-<ul>
-<li>解除关联时，若仍有其他告警使用分析任务，则保留共享资源。</li>
-<li>最后一条关联解除后，跟踪已释放、剩余和待核实的路数。</li>
-</ul>
+<p><strong>释放进度与异常</strong>：</p>
+<p>释放进度 = 已确认释放路数 ÷ 总路数 × 100%。<br>
+剩余路数 = 总路数 − 已确认释放路数。<br>
+若总路数未知或为零，则标记为「进度待确认」。</p>
 </li>
 </ol>
         </div>
       </main>
       <div class="toc-divider" data-toc-divider></div>
       <aside class="toc-wrap">
-<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#告警详情-PRD" data-toc-id="告警详情-PRD">告警详情 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一查看告警" data-toc-id="一查看告警">一、查看告警</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二现场画面" data-toc-id="二现场画面">二、现场画面</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三候选线索" data-toc-id="三候选线索">三、候选线索</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#四处置记录" data-toc-id="四处置记录">四、处置记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#五关联任务进度" data-toc-id="五关联任务进度">五、关联任务进度</a></span></li></ul></li></ul></nav>
+<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#告警处理-PRD" data-toc-id="告警处理-PRD">告警处理 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一告警处置操作" data-toc-id="一告警处置操作">一、告警处置操作</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二任务执行与重试" data-toc-id="二任务执行与重试">二、任务执行与重试</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三人工核验与结束告警" data-toc-id="三人工核验与结束告警">三、人工核验与结束告警</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#四算力释放" data-toc-id="四算力释放">四、算力释放</a></span></li></ul></li></ul></nav>
       </aside>
     </div>
   </div>

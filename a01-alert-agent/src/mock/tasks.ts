@@ -115,7 +115,7 @@ function alarmTasks(state: DemoState): WorkTask[] {
               alarm.flightTaskStatus ?? '',
             ) && ['pending', 'accepted', 'unknown', 'onsite'].includes(alarm.flight)
           : !alarm.completed && alarm.analysis === 'running';
-    const paused = type === 'analysis' && alarm.paused;
+    const paused = type !== 'release' && alarm.paused && running;
     const status = failed ? '执行失败' : paused ? '已暂停' : running ? '运行中' : '已完成';
     const category = failed || paused ? '需要我处理' : running ? '进行中' : '已完成';
     const kind =
@@ -250,10 +250,12 @@ function alarmTasks(state: DemoState): WorkTask[] {
           : undefined,
       logs: group
         .flatMap((item) =>
-          (item.activity ?? []).map((event) => ({
-            at: event.at,
-            text: event.title + ' ' + event.detail,
-          })),
+          (item.activity ?? [])
+            .filter((event) => type !== 'flight' || /指派无人机|飞行回执/.test(event.title))
+            .map((event) => ({
+              at: event.at,
+              text: event.title + ' ' + event.detail,
+            })),
         )
         .reverse(),
     } satisfies WorkTask;

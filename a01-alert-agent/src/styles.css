@@ -118,6 +118,7 @@ body,
 .muted {
   color: var(--design-muted);
 }
+
 .design-drawer .ant-drawer-footer {
   padding: 12px var(--design-drawer-padding);
   display: flex;

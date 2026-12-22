@@ -1,90 +1,670 @@
 [
   {
-    "page": "events",
-    "name": "详情任务进度与全局任务一致",
+    "page": "alert-agent",
+    "name": "告警摘要分别展示无人机与遥控器设备信息",
     "steps": [
-      { "action": "click", "selector": "[data-row-key=\"AL-002\"] .event-link" },
-      { "action": "click", "selector": ".object-tabs [role=tab]:has-text(\"关联任务进度\")" },
+      {
+        "action": "fill",
+        "selector": ".composer textarea",
+        "value": "AL-001"
+      },
+      {
+        "action": "press",
+        "selector": ".composer textarea",
+        "value": "Enter"
+      },
       {
         "action": "visible",
-        "selector": ".linked-task-progress .task-compact-progress",
-        "checkpoint": true
+        "selector": ".chat-alert-card .device-info[aria-label=\"告警无人机\"]"
       },
-      { "action": "count", "selector": ".linked-task-progress .ant-progress", "value": 0 },
-      { "action": "count", "selector": ".linked-task-heading:has-text(\"展览中心 西广场\")", "value": 0 },
-      { "action": "count", "selector": "button:has-text(\"核对并结束告警\")", "value": 0 }
+      {
+        "action": "visible",
+        "selector": ".chat-alert-card .device-info[aria-label=\"遥控器\"]"
+      }
     ]
   },
   {
     "page": "events",
-    "name": "任务进度悬浮详情",
+    "name": "视觉整理保留处置记录键盘路径",
     "steps": [
-      { "action": "click", "selector": ".background-entry" },
-      { "action": "click", "selector": "[aria-label=\"查看摄像头分析进度\"]", "index": 0 },
-      { "action": "visible", "selector": ".task-progress-popover", "checkpoint": true }
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-005] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"处置记录\")"
+      },
+      {
+        "action": "visible",
+        "selector": ".record-actor"
+      },
+      {
+        "action": "press",
+        "selector": ".record-item[aria-current]",
+        "value": "ArrowRight"
+      },
+      {
+        "action": "text",
+        "selector": ".record-item[aria-current]",
+        "value": "人工核验"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "关联任务保留四列表头",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-002] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"关联任务进度\")"
+      },
+      {
+        "action": "visible",
+        "selector": ".alarm-jobs .ant-table-thead"
+      },
+      {
+        "action": "visible",
+        "selector": ".alarm-jobs th:last-child"
+      },
+      {
+        "action": "text",
+        "selector": ".alarm-jobs .ant-table-thead",
+        "value": "当前进度"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "人工分析记录",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-005] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"处置记录\")"
+      },
+      {
+        "action": "text",
+        "selector": ".activity-list",
+        "value": "开启实时分析"
+      },
+      {
+        "action": "text",
+        "selector": ".activity-list",
+        "value": "AN-018",
+        "checkpoint": true
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "现场指派记录",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-006] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"处置记录\")"
+      },
+      {
+        "action": "text",
+        "selector": ".activity-list",
+        "value": "指派无人机到现场"
+      },
+      {
+        "action": "text",
+        "selector": ".activity-list",
+        "value": "UAV-006",
+        "checkpoint": true
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "告警无人机及人工处置结果",
+    "steps": [
+      {
+        "action": "text",
+        "selector": ".inbox-card .ant-table-header",
+        "value": "告警无人机"
+      },
+      {
+        "action": "text",
+        "selector": "[data-row-key=AL-001] td:nth-child(4)",
+        "value": "120.1680, 30.2473"
+      },
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-005] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"处置记录\")"
+      },
+      {
+        "action": "text",
+        "selector": ".record-outcome",
+        "index": 0,
+        "value": "误报",
+        "checkpoint": true
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "低空目标默认展开及键盘收起",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-001] .event-link"
+      },
+      {
+        "action": "text",
+        "selector": ".target-devices",
+        "value": "RC-PRO-240118",
+        "checkpoint": true
+      },
+      {
+        "action": "press",
+        "selector": ".alarm-information > summary",
+        "value": "Enter"
+      },
+      {
+        "action": "hidden",
+        "selector": ".target-facts"
+      },
+      {
+        "action": "press",
+        "selector": ".alarm-information > summary",
+        "value": "Enter"
+      },
+      {
+        "action": "visible",
+        "selector": ".target-facts"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "关联任务异常恢复",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-002] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"关联任务进度\")"
+      },
+      {
+        "action": "count",
+        "selector": ".alarm-jobs .task-channel-detail",
+        "value": 0
+      },
+      {
+        "action": "text",
+        "selector": ".alarm-jobs .job-progress",
+        "value": "1 路异常"
+      },
+      {
+        "action": "press",
+        "selector": ".alarm-jobs .job-toggle",
+        "value": "Enter"
+      },
+      {
+        "action": "count",
+        "selector": ".alarm-jobs .task-channel-detail",
+        "value": 8,
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "selector": ".alarm-jobs .task-channel-detail button"
+      },
+      {
+        "action": "text",
+        "selector": ".alarm-jobs .channel-state",
+        "index": 0,
+        "value": "解析中"
+      },
+      {
+        "action": "click",
+        "selector": ".alarm-jobs .job-toggle"
+      },
+      {
+        "action": "hidden",
+        "selector": ".alarm-jobs .task-progress-popover"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "处置记录方向键切换",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-005] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"处置记录\")"
+      },
+      {
+        "action": "press",
+        "selector": ".record-item[aria-current]",
+        "value": "ArrowRight"
+      },
+      {
+        "action": "text",
+        "selector": ".record-item[aria-current]",
+        "value": "人工核验",
+        "checkpoint": true
+      },
+      {
+        "action": "press",
+        "selector": ".record-item[aria-current]",
+        "value": "ArrowLeft"
+      },
+      {
+        "action": "text",
+        "selector": ".record-item[aria-current]",
+        "value": "结束告警"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "候选大图左右键和首条边界",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-005] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".finding-row",
+        "index": 0
+      },
+      {
+        "action": "press",
+        "selector": ".finding-viewer .ant-modal-close",
+        "value": "ArrowRight"
+      },
+      {
+        "action": "text",
+        "selector": ".clue-detail-summary",
+        "value": "12:33:36",
+        "checkpoint": true
+      },
+      {
+        "action": "press",
+        "selector": ".finding-viewer .ant-modal-close",
+        "value": "ArrowLeft"
+      },
+      {
+        "action": "text",
+        "selector": ".clue-detail-summary",
+        "value": "12:33:58"
+      },
+      {
+        "action": "visible",
+        "selector": ".clue-preview-nav button:disabled"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "线索排序",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-005] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".clue-sort-trigger"
+      },
+      {
+        "action": "click",
+        "selector": ".ant-dropdown-menu-item:has-text(\"置信度从高到低\")"
+      },
+      {
+        "action": "text",
+        "selector": ".finding-row",
+        "index": 1,
+        "value": "86%"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "候选线索按识别来源分别查看",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-006\"] .event-link"
+      },
+      {
+        "action": "text",
+        "selector": ".finding-row",
+        "value": "UAV-006",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "selector": ".clue-source-tabs .ant-segmented-item:has-text(\"地面摄像头\")"
+      },
+      {
+        "action": "text",
+        "selector": "[data-section=targets]",
+        "value": "地面摄像头识别暂无候选线索",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "selector": ".clue-source-tabs .ant-segmented-item:has-text(\"无人机\")"
+      },
+      {
+        "action": "text",
+        "selector": ".finding-row",
+        "value": "91%",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "selector": ".finding-row"
+      },
+      {
+        "action": "text",
+        "selector": ".clue-detail-summary",
+        "value": "UAV-006",
+        "checkpoint": true
+      },
+      {
+        "action": "press",
+        "selector": ".ant-modal",
+        "value": "Escape"
+      },
+      {
+        "action": "visible",
+        "selector": ".clue-browse-toolbar"
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "按名称筛选与展开飞行任务",
+    "steps": [
+      {
+        "action": "click",
+        "selector": ".background-entry"
+      },
+      {
+        "action": "fill",
+        "selector": ".task-center-toolbar input[aria-label=任务名称]",
+        "value": "机场"
+      },
+      {
+        "action": "count",
+        "selector": ".job-toggle",
+        "value": 1
+      },
+      {
+        "action": "click",
+        "selector": ".job-toggle"
+      },
+      {
+        "action": "visible",
+        "selector": ".job-table .flight-event-timeline",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "selector": ".job-toggle"
+      },
+      {
+        "action": "hidden",
+        "selector": ".job-table .flight-event-timeline"
+      },
+      {
+        "action": "click",
+        "selector": ".task-center-toolbar .ant-btn-link"
+      },
+      {
+        "action": "count",
+        "selector": ".job-toggle",
+        "value": 4
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "详情任务进度与全局任务一致",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-002\"] .event-link"
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"关联任务进度\")"
+      },
+      {
+        "action": "visible",
+        "selector": ".alarm-jobs .job-toggle",
+        "checkpoint": true
+      },
+      {
+        "action": "count",
+        "selector": ".alarm-jobs .ant-progress",
+        "value": 0
+      },
+      {
+        "action": "count",
+        "selector": ".alarm-jobs .job-toggle:has-text(\"展览中心 西广场\")",
+        "value": 0
+      },
+      {
+        "action": "count",
+        "selector": "button:has-text(\"核对并结束告警\")",
+        "value": 0
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "展开任务明细",
+    "steps": [
+      {
+        "action": "click",
+        "selector": ".background-entry"
+      },
+      {
+        "action": "click",
+        "selector": ".job-toggle",
+        "index": 0
+      },
+      {
+        "action": "visible",
+        "selector": ".task-progress-popover",
+        "checkpoint": true
+      }
     ]
   },
   {
     "page": "events",
     "name": "对话操作视觉层级",
     "steps": [
-      { "action": "click", "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")" },
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")"
+      },
       {
         "action": "text",
         "selector": ".quick-actions .primary-action",
         "value": "开启实时分析",
         "checkpoint": true
       },
-      { "action": "count", "selector": ".quick-actions .primary-action", "value": 1 }
+      {
+        "action": "count",
+        "selector": ".quick-actions .primary-action",
+        "value": 1
+      }
     ]
   },
   {
     "page": "events",
     "name": "任务管理直接展示全部任务",
     "steps": [
-      { "action": "click", "selector": ".background-entry" },
-      { "action": "visible", "selector": ".job-table", "checkpoint": true },
-      { "action": "count", "selector": ".task-center .ant-tabs", "value": 0 },
-      { "action": "text", "selector": ".job-table", "value": "无人机飞行" },
-      { "action": "text", "selector": ".job-table", "value": "实时算法分析" }
+      {
+        "action": "click",
+        "selector": ".background-entry"
+      },
+      {
+        "action": "visible",
+        "selector": ".job-table",
+        "checkpoint": true
+      },
+      {
+        "action": "click",
+        "selector": ".job-table .ant-table-row td:nth-child(2)",
+        "index": 0
+      },
+      {
+        "action": "text",
+        "selector": ".job-table .task-channel-detail",
+        "index": 0,
+        "value": "异常"
+      },
+      {
+        "action": "press",
+        "selector": ".job-toggle",
+        "index": 0,
+        "value": "Enter"
+      },
+      {
+        "action": "hidden",
+        "selector": ".task-progress-popover"
+      },
+      {
+        "action": "count",
+        "selector": ".task-center .ant-tabs",
+        "value": 0
+      },
+      {
+        "action": "text",
+        "selector": ".job-table",
+        "value": "无人机飞行"
+      },
+      {
+        "action": "text",
+        "selector": ".job-table",
+        "value": "实时算法分析"
+      }
     ]
   },
   {
     "page": "events",
     "name": "任务管理四列与摄像头子任务状态及重试",
     "steps": [
-      { "action": "click", "selector": ".background-entry" },
-      { "action": "text", "selector": ".job-table", "value": "实时算法分析" },
-      { "action": "text", "selector": ".job-table", "value": "任务时间" },
-      { "action": "click", "selector": ".job-table [aria-label=\"查看摄像头分析进度\"]", "index": 0 },
+      {
+        "action": "click",
+        "selector": ".background-entry"
+      },
+      {
+        "action": "text",
+        "selector": ".job-table",
+        "value": "实时算法分析"
+      },
+      {
+        "action": "text",
+        "selector": ".job-table",
+        "value": "任务时间"
+      },
+      {
+        "action": "click",
+        "selector": ".job-table .job-toggle",
+        "index": 0
+      },
       {
         "action": "text",
         "selector": ".task-progress-popover",
         "value": "等待调度",
         "checkpoint": true
       },
-      { "action": "text", "selector": ".task-progress-popover", "value": "解析中" },
-      { "action": "text", "selector": ".task-progress-popover", "value": "已结束" },
-      { "action": "text", "selector": ".task-progress-popover", "value": "重试中" },
-      { "action": "text", "selector": ".task-progress-popover", "value": "异常" },
-      { "action": "text", "selector": ".task-progress-popover", "value": "未解析" },
-      { "action": "text", "selector": ".task-progress-popover", "value": "等待解析" },
-      { "action": "text", "selector": ".task-progress-popover", "value": "停止中" },
-      { "action": "click", "selector": ".task-progress-popover button:has-text(\"重试\")" },
-      { "action": "count", "selector": ".task-progress-popover button:has-text(\"重试\")", "value": 0, "checkpoint": true }
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "解析中"
+      },
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "已结束"
+      },
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "重试中"
+      },
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "异常"
+      },
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "未解析"
+      },
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "等待解析"
+      },
+      {
+        "action": "text",
+        "selector": ".task-progress-popover",
+        "value": "停止中"
+      },
+      {
+        "action": "click",
+        "selector": ".task-progress-popover button:has-text(\"重试\")"
+      },
+      {
+        "action": "count",
+        "selector": ".task-progress-popover button:has-text(\"重试\")",
+        "value": 0,
+        "checkpoint": true
+      }
     ]
   },
   {
     "page": "events",
     "name": "未指派告警保留无人机入口",
     "steps": [
-      { "action": "click", "selector": "[data-row-key=\"AL-002\"] button:has-text(\"继续处理\")" },
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-002\"] button:has-text(\"继续处理\")"
+      },
       {
         "action": "visible",
         "selector": ".quick-actions button[aria-label=\"指派无人机到现场\"]",
         "checkpoint": true
       },
-      { "action": "click", "selector": ".quick-actions button[aria-label=\"指派无人机到现场\"]" },
+      {
+        "action": "click",
+        "selector": ".quick-actions button[aria-label=\"指派无人机到现场\"]"
+      },
       {
         "action": "text",
         "selector": ".conversation-content",
@@ -133,9 +713,20 @@
     "page": "events",
     "name": "初始告警坐标与核心操作",
     "steps": [
-      { "action": "click", "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")" },
-      { "action": "text", "selector": ".chat-alert-coordinates", "value": "120.1680, 30.2473" },
-      { "action": "text", "selector": ".chat-alert-status", "value": "待处理" },
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-coordinates",
+        "value": "120.1680, 30.2473"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-status",
+        "value": "待处理"
+      },
       {
         "action": "visible",
         "selector": ".quick-actions button:has-text(\"提交人工核验\")",
@@ -147,9 +738,20 @@
     "page": "events",
     "name": "去处理跳转告警对话",
     "steps": [
-      { "action": "click", "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")" },
-      { "action": "visible", "selector": ".chat-main", "checkpoint": true },
-      { "action": "text", "selector": ".context-id", "value": "AL-001" }
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-001\"] button:has-text(\"去处理\")"
+      },
+      {
+        "action": "visible",
+        "selector": ".chat-main",
+        "checkpoint": true
+      },
+      {
+        "action": "text",
+        "selector": ".context-id",
+        "value": "AL-001"
+      }
     ]
   },
   {
@@ -180,18 +782,40 @@
     "page": "events",
     "name": "MVP 核查与关联任务进度分组",
     "steps": [
-      { "action": "click", "selector": "[data-row-key=\"AL-002\"] .event-link" },
-      { "action": "visible", "selector": ".media-primary", "checkpoint": true },
-      { "action": "count", "selector": ".verification-result", "value": 0 },
-      { "action": "click", "selector": ".object-tabs [role=tab]:has-text(\"关联任务进度\")" },
-      { "action": "visible", "selector": ".task-section", "checkpoint": true },
+      {
+        "action": "click",
+        "selector": "[data-row-key=\"AL-002\"] .event-link"
+      },
+      {
+        "action": "visible",
+        "selector": ".media-primary",
+        "checkpoint": true
+      },
+      {
+        "action": "count",
+        "selector": ".verification-result",
+        "value": 0
+      },
+      {
+        "action": "click",
+        "selector": ".object-tabs [role=tab]:has-text(\"关联任务进度\")"
+      },
+      {
+        "action": "visible",
+        "selector": ".task-section",
+        "checkpoint": true
+      },
       {
         "action": "text",
-        "selector": ".linked-task-progress",
+        "selector": ".alarm-jobs",
         "value": "实时算法分析",
         "checkpoint": true
       },
-      { "action": "count", "selector": ".media-primary", "value": 0 }
+      {
+        "action": "count",
+        "selector": ".media-primary",
+        "value": 0
+      }
     ]
   },
   {
@@ -836,9 +1460,9 @@
         "checkpoint": true
       },
       {
-        "action": "text",
-        "selector": ".execution-timeline-heading",
-        "value": "条记录"
+        "action": "count",
+        "selector": ".execution-timeline-heading, .record-nav",
+        "value": 0
       }
     ]
   },
@@ -1066,8 +1690,8 @@
         "checkpoint": true
       },
       {
-        "action": "click",
-        "selector": ".alarm-information > summary"
+        "action": "visible",
+        "selector": ".alarm-information[open] > summary"
       },
       {
         "action": "click",
@@ -1265,13 +1889,13 @@
         "value": "待设备补充"
       },
       {
-        "action": "hidden",
-        "selector": ".alarm-information .detail-fields",
+        "action": "visible",
+        "selector": ".alarm-information .target-facts",
         "checkpoint": true
       },
       {
-        "action": "click",
-        "selector": ".alarm-information > summary"
+        "action": "visible",
+        "selector": ".alarm-information[open] > summary"
       },
       {
         "action": "visible",
@@ -3133,8 +3757,8 @@
         "selector": "[data-row-key=\"AL-001\"] .event-link"
       },
       {
-        "action": "hidden",
-        "selector": ".alarm-information .detail-fields"
+        "action": "visible",
+        "selector": ".alarm-information .target-facts"
       },
       {
         "action": "count",
@@ -3162,8 +3786,8 @@
         "value": 1
       },
       {
-        "action": "click",
-        "selector": ".alarm-information > summary"
+        "action": "visible",
+        "selector": ".alarm-information[open] > summary"
       },
       {
         "action": "text",
@@ -3256,8 +3880,8 @@
         "value": 0
       },
       {
-        "action": "hidden",
-        "selector": ".alarm-information .detail-fields"
+        "action": "visible",
+        "selector": ".alarm-information .target-facts"
       },
       {
         "action": "text",
@@ -4127,6 +4751,51 @@
         "action": "visible",
         "selector": ".airport-floating-feed",
         "checkpoint": true
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "告警详情底部不展示处置操作入口",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-001] .event-link"
+      },
+      {
+        "action": "count",
+        "selector": ".detail-action-label",
+        "value": 0,
+        "checkpoint": true
+      }
+    ]
+  },
+  {
+    "page": "events",
+    "name": "候选线索来源状态与降噪",
+    "steps": [
+      {
+        "action": "click",
+        "selector": "[data-row-key=AL-006] .event-link"
+      },
+      {
+        "action": "text",
+        "selector": ".clue-source-status",
+        "value": "全部来源"
+      },
+      {
+        "action": "click",
+        "selector": ".clue-source-tabs .ant-segmented-item:has-text(\"无人机\")"
+      },
+      {
+        "action": "text",
+        "selector": ".clue-source-status",
+        "value": "无人机识别"
+      },
+      {
+        "action": "text",
+        "selector": ".finding-source",
+        "value": "无人机识别"
       }
     ]
   }

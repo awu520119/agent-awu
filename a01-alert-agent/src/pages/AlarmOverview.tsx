@@ -18,16 +18,19 @@ import {
 } from '../mock/alertAgent';
 import { events, eventTime } from '../mock/eventDetails';
 import CopyValue from '../components/CopyValue';
+import DetailSection from '../components/ui/DetailSection';
+import DeviceInfo from '../components/ui/DeviceInfo';
+import SectionHeader from '../components/ui/SectionHeader';
 import { Preview, type EvidenceKind } from './EvidenceWorkspace';
 import { alarmPresentation } from './alarmPresentation';
 import { groupedTasks } from '../mock/tasks';
-import { TaskProgressCell } from './TaskCenter';
-import type { ReactNode } from 'react';
+import { TaskList } from './TaskCenter';
+import { useState, type ReactNode } from 'react';
 
 export function LowAltitudeTargetInfo({ alarm: a }: { alarm: Alarm }) {
   const base = events.find((e) => e.id === a.id);
   return (
-    <details className="overview-disclosure alarm-information" id="alarm-information">
+    <details open className="overview-disclosure alarm-information" id="alarm-information">
       <summary className="task-overview-title">
         <h3 className="review-heading">
           <InfoCircleOutlined />
@@ -35,30 +38,31 @@ export function LowAltitudeTargetInfo({ alarm: a }: { alarm: Alarm }) {
         </h3>
         <span className="task-disclosure-icon" aria-hidden="true" />
       </summary>
-      <dl className="detail-fields">
-        <dt>告警来源</dt>
-        <dd>{a.source}</dd>
-        <dt>告警坐标</dt>
-        <dd>
-          {a.coordinates ? (
-            <CopyValue value={a.coordinates} label="告警坐标" />
-          ) : (
-            <span className="missing-information">待设备补充</span>
-          )}
-        </dd>
-        <dt>无人机名称</dt>
-        <dd>{base?.droneName || '未识别'}</dd>
-        <dt>无人机 SN</dt>
-        <dd>
-          {base?.droneSn && base.droneSn !== '未识别' ? (
-            <CopyValue value={base.droneSn} label="无人机 SN" />
-          ) : (
-            '未识别'
-          )}
-        </dd>
-      </dl>
-      <details className="raw-detail overview-disclosure">
-        <summary>原始事件数据</summary>
+      <div className="target-facts">
+        <div className="target-origin">
+          <span>告警来源</span>
+          {a.source}
+        </div>
+        <div className="target-devices">
+          {[
+            {
+              name: '无人机',
+              model: base?.droneName,
+              sn: base?.droneSn,
+              coordinates: a.coordinates,
+            },
+            {
+              name: '遥控器',
+              model: base?.remoteModel,
+              sn: base?.remoteSn,
+              coordinates: base?.remoteCoordinates,
+            },
+          ].map((device) => (
+            <DeviceInfo key={device.name} {...device} />
+          ))}
+        </div>
+      </div>
+      <DetailSection className="raw-detail overview-disclosure" summary="原始事件数据">
         <pre>
           {JSON.stringify(
             base?.rawEvent
@@ -68,7 +72,7 @@ export function LowAltitudeTargetInfo({ alarm: a }: { alarm: Alarm }) {
             2,
           )}
         </pre>
-      </details>
+      </DetailSection>
     </details>
   );
 }
@@ -90,6 +94,7 @@ export default function AlarmOverview({
   embedded?: boolean;
   tasksOnly?: boolean;
 }) {
+  const [expanded, setExpanded] = useState<string[]>([]);
   const view = alarmPresentation(a);
   const emphasized =
     !a.completed && !a.verification && (!a.coordinates || a.paused || a.analysis === 'failed');
@@ -111,10 +116,11 @@ export default function AlarmOverview({
           : analysis;
   const tasks = (
     <section className="overview-section task-section" aria-label="核查任务">
-      <div className="task-section-heading task-progress-heading">
-        <ProfileOutlined aria-hidden="true" />
-        <strong>任务进度</strong>
-      </div>
+      <SectionHeader
+        className="task-section-heading task-progress-heading"
+        icon={<ProfileOutlined />}
+        title="任务进度"
+      />
       <div className="dossier-facts task-overview" aria-label="核查任务进展">
         <article className={a.analysis === 'failed' ? 'task-has-error' : ''}>
           {a.taskId && (
@@ -210,23 +216,24 @@ export default function AlarmOverview({
     </section>
   );
   if (tasksOnly) {
-    const linked = groupedTasks(state).filter((task) =>
-      task.related.some((item) => item.id === a.id),
+    const linked = groupedTasks(state).filter(
+      (task) => task.kind !== '资源释放' && task.related.some((item) => item.id === a.id),
     );
     return (
       <section className="overview-section task-section" aria-label="关联任务进度">
-        {linked.length ? (
-          linked.map((task) => (
-            <article className="linked-task-progress" key={task.id}>
-              <div className="linked-task-heading">
-                <h3>{task.kind}</h3>
-              </div>
-              <TaskProgressCell task={task} compact />
-            </article>
-          ))
-        ) : (
-          <Empty image={Empty.PRESENTED_IMAGE_SIMPLE} description="暂无关联任务" />
-        )}
+        <div className="task-center alarm-jobs">
+          <TaskList
+            tasks={linked}
+            expanded={expanded}
+            toggle={(id) =>
+              setExpanded((ids) =>
+                ids.includes(id) ? ids.filter((key) => key !== id) : [...ids, id],
+              )
+            }
+            emptyText="暂无关联任务"
+            release={release}
+          />
+        </div>
       </section>
     );
   }

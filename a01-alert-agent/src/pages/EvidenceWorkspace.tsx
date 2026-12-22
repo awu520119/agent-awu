@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
-import { Button, Empty, Modal, Select, Tooltip } from 'antd';
+import { Button, Dropdown, Empty, Modal, Select, Segmented, Tooltip } from 'antd';
 import {
   CloseOutlined,
   CompressOutlined,
-  AuditOutlined,
   ClockCircleOutlined,
   CheckCircleOutlined,
   ExclamationCircleOutlined,
@@ -18,6 +17,7 @@ import {
   FileSearchOutlined,
   LeftOutlined,
   RightOutlined,
+  DownOutlined,
 } from '@ant-design/icons';
 import { cameras, alarmLabel, type Alarm } from '../mock/alertAgent';
 
@@ -225,7 +225,34 @@ export default function EvidenceWorkspace({
   const presentation = alarmPresentation(alarm);
   const [reading, setReading] = useState<Alarm>();
   const visibleBatch = reading ?? alarm;
-  const clues = visibleBatch.suspiciousTargets?.slice().reverse() ?? [];
+  const [clueSource, setClueSource] = useState<'all' | 'ground' | 'air'>('all');
+  const [clueSort, setClueSort] = useState('latest');
+  const groundClues = (visibleBatch.suspiciousTargets ?? []).filter(
+    (target) => target.sourceType !== 'drone-algorithm',
+  );
+  const airClues = [
+    ...(visibleBatch.algorithmTargets ?? []),
+    ...(visibleBatch.suspiciousTargets ?? []).filter(
+      (target) => target.sourceType === 'drone-algorithm',
+    ),
+  ];
+  const isAirClue = (target: (typeof airClues)[number]) =>
+    airClues.some((item) => item.id === target.id);
+  const clues = (
+    clueSource === 'all'
+      ? [...groundClues, ...airClues]
+      : clueSource === 'air'
+        ? airClues
+        : groundClues
+  )
+    .slice()
+    .sort((a, b) =>
+      clueSort === 'confidence'
+        ? b.confidence - a.confidence
+        : (b.capturedAt ?? '').localeCompare(a.capturedAt ?? '', 'zh-CN', { numeric: true }),
+    );
+  const clueSourceLabel =
+    clueSource === 'all' ? '全部来源' : clueSource === 'air' ? '无人机识别' : '地面摄像头识别';
   const pending = reading && reading.refreshCount !== alarm.refreshCount;
   const StatusIcon =
     presentation.tone === 'success'
@@ -279,7 +306,7 @@ export default function EvidenceWorkspace({
   useEffect(() => {
     setCluePage(1);
     setActiveClueIndex(undefined);
-  }, [alarm.id, clues.length]);
+  }, [alarm.id, clues.length, clueSource, clueSort]);
   useEffect(() => {
     const node = body.current;
     if (!node) return;
@@ -328,11 +355,12 @@ export default function EvidenceWorkspace({
     return () => window.removeEventListener('keydown', escape);
   }, [full, zoom, onClose, collapsed]);
   const openClue = (index: number) => {
+    setReading(visibleBatch);
     const target = clues[index];
     if (!target) return;
     const shot: Source = {
-      kind: 'ground',
-      title: '监控抓拍',
+      kind: isAirClue(target) ? 'air' : 'ground',
+      title: `${isAirClue(target) ? '无人机识别' : '地面摄像头识别'}抓拍`,
       name: target.source,
       at: target.capturedAt ?? '未记录',
     };
@@ -340,6 +368,32 @@ export default function EvidenceWorkspace({
     setCapture({ ...shot, frame: target.frame ?? index + 1 });
     setZoom(true);
   };
+  const changeClueSource = (value: string) => {
+    setClueSource(value as 'all' | 'ground' | 'air');
+    setCluePage(1);
+    setActiveClueIndex(undefined);
+    setCapture(undefined);
+    setZoom(false);
+  };
+  const activeClue = activeClueIndex === undefined ? undefined : clues[activeClueIndex];
+  useEffect(() => {
+    if (!zoom || activeClueIndex === undefined || clues.length < 2) return;
+    const navigateClues = (event: KeyboardEvent) => {
+      if (
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey ||
+        event.defaultPrevented
+      )
+        return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      openClue(activeClueIndex + (event.key === 'ArrowLeft' ? -1 : 1));
+    };
+    window.addEventListener('keydown', navigateClues);
+    return () => window.removeEventListener('keydown', navigateClues);
+  });
   const targetsSection = (
     <section
       tabIndex={-1}
@@ -365,13 +419,39 @@ export default function EvidenceWorkspace({
       <h3 className="review-heading">
         <FileSearchOutlined />
         候选线索
-        {clues.length > 0 && (
-          <span className="clue-count">
-            累计 {alarm.totalClues ?? alarm.suspiciousTargets?.length ?? 0} 条
-          </span>
-        )}
       </h3>
-      {(alarm.refreshError || alarm.refreshedAt) && (
+      <div className="clue-browse-toolbar">
+        <Segmented
+          className="clue-source-tabs"
+          aria-label="线索来源"
+          value={clueSource}
+          onChange={changeClueSource}
+          options={[
+            { value: 'all', label: '全部 ' + (groundClues.length + airClues.length) },
+            { value: 'ground', label: '地面摄像头 ' + groundClues.length },
+            { value: 'air', label: '无人机 ' + airClues.length },
+          ]}
+        />
+        {clues.length > 1 && (
+          <Dropdown
+            menu={{
+              items: [
+                { key: 'latest', label: '最新抓拍优先' },
+                { key: 'confidence', label: '置信度从高到低' },
+              ],
+              selectable: true,
+              selectedKeys: [clueSort],
+              onClick: ({ key }) => setClueSort(key),
+            }}
+            trigger={['click']}
+          >
+            <Button type="text" className="clue-sort-trigger" aria-label="线索排序">
+              {clueSort === 'latest' ? '最新抓拍' : '置信度'} <DownOutlined />
+            </Button>
+          </Dropdown>
+        )}
+      </div>
+      {(alarm.refreshError || pending) && (
         <div role="status" className={`refresh-note${alarm.refreshError ? ' overview-error' : ''}`}>
           {alarm.refreshError ? (
             alarm.refreshError + (alarm.refreshedAt ? '，当前为上次结果。' : '')
@@ -379,52 +459,62 @@ export default function EvidenceWorkspace({
             <Button type="link" size="small" onClick={() => setReading(alarm)}>
               查看最新线索
             </Button>
-          ) : (
-            '结果更新于 ' + visibleBatch.refreshedAt
-          )}
+          ) : null}
         </div>
       )}
       {clues.length ? (
-        <div className="candidate-grid">
+        <div className="finding-list">
           {visibleClues.map((t, index) => {
             const clueIndex = (cluePage - 1) * cluePageSize + index;
             const frame = t.frame ?? clueIndex + 1;
             const shot: Source = {
-              kind: 'ground',
-              title: '监控抓拍',
+              kind: isAirClue(t) ? 'air' : 'ground',
+              title: `${isAirClue(t) ? '无人机识别' : '地面摄像头识别'}抓拍`,
               name: t.source,
               at: t.capturedAt ?? '未记录',
             };
             return (
-              <article key={t.id} className="candidate">
-                <div className="clue-top">
-                  <strong>
-                    {t.label.replace(/疑似无人机目标|疑似低空飞行目标/g, '手持遥控器目标')}
-                  </strong>
-                  <b>AI置信度 {Math.round(t.confidence * 100)}%</b>
-                </div>
-                <button
-                  className="capture-frame"
-                  aria-label="放大监控抓拍"
-                  onClick={() => openClue(clueIndex)}
-                >
-                  <Preview source={shot} thumbnail capture={frame} />
-                  <ExpandOutlined />
-                </button>
-                <dl className="clue-fields">
-                  <dt>抓拍时间</dt>
-                  <dd>{shot.at}</dd>
-                  <dt>来源</dt>
-                  <dd>{t.source}</dd>
-                </dl>
-              </article>
+              <button
+                key={t.id}
+                type="button"
+                className="finding-row"
+                onClick={() => openClue(clueIndex)}
+              >
+                <Preview source={shot} thumbnail capture={frame} />
+                <span className="finding-info">
+                  <strong>{t.label}</strong>
+                  <span className="finding-source" title={t.source}>
+                    {isAirClue(t) ? (
+                      <SendOutlined aria-label="无人机" />
+                    ) : (
+                      <VideoCameraOutlined aria-label="地面摄像头" />
+                    )}{' '}
+                    {isAirClue(t) ? '无人机识别' : '地面摄像头识别'}，{t.source}
+                  </span>
+                  <time>{shot.at}</time>
+                </span>
+                <span className="finding-score">
+                  置信度 <b>{Math.round(t.confidence * 100)}%</b>
+                </span>
+                <RightOutlined />
+              </button>
             );
           })}
         </div>
       ) : (
         <Empty
           image={Empty.PRESENTED_IMAGE_SIMPLE}
-          description={alarm.completed ? '未留存候选线索' : '暂无候选线索'}
+          description={
+            <span>
+              {clueSourceLabel}
+              {alarm.completed ? '未留存候选线索' : '暂无候选线索'}
+              {clueSource !== 'all' && groundClues.length + airClues.length > 0 && (
+                <Button type="link" onClick={() => setClueSource('all')}>
+                  查看全部线索
+                </Button>
+              )}
+            </span>
+          }
           aria-label={alarm.completed ? '未留存候选线索' : '候选线索暂为空'}
         />
       )}
@@ -440,7 +530,7 @@ export default function EvidenceWorkspace({
             上一页
           </Button>
           <span>
-            第 {cluePage} / {cluePageCount} 页，共 {clues.length} 条
+            第 {cluePage} / {cluePageCount} 页
           </span>
           <Button
             type="text"
@@ -451,12 +541,6 @@ export default function EvidenceWorkspace({
             下一页
             <RightOutlined />
           </Button>
-        </div>
-      )}
-      {!alarm.verification && !alarm.completed && clues.length > 0 && (
-        <div className="evidence-next-step" role="note">
-          <AuditOutlined aria-hidden="true" />
-          <span>候选线索为 AI 识别结果，尚未经人工确认。</span>
         </div>
       )}
     </section>
@@ -718,15 +802,25 @@ export default function EvidenceWorkspace({
       )}
       <div className="object-footer">{footer}</div>
       <Modal
-        className="evidence-preview-modal"
-        title={capture?.title ?? current?.title}
+        zIndex={1100}
+        className={activeClue ? 'evidence-preview-modal finding-viewer' : 'evidence-preview-modal'}
+        title={
+          activeClue ? (
+            <div className="finding-title">
+              <strong>{activeClue.label}</strong>
+              <span>AI 置信度 {Math.round(activeClue.confidence * 100)}%</span>
+            </div>
+          ) : (
+            (capture?.title ?? current?.title)
+          )
+        }
         open={zoom}
         onCancel={() => {
           setZoom(false);
           setActiveClueIndex(undefined);
         }}
         footer={null}
-        width="min(1100px,90vw)"
+        width={activeClue ? 'min(1100px,94vw,calc(200dvh - 320px))' : 'min(1100px,90vw)'}
         centered
       >
         {(capture || current) && (
@@ -734,25 +828,37 @@ export default function EvidenceWorkspace({
             <Preview source={(capture ?? current)!} capture={capture?.frame} />
           </div>
         )}
+        {activeClue && (
+          <div className="clue-detail-summary" aria-live="polite" aria-atomic="true">
+            <span>
+              {isAirClue(activeClue) ? <SendOutlined /> : <VideoCameraOutlined />}{' '}
+              {isAirClue(activeClue) ? '无人机' : '地面摄像头'}，{activeClue.source}
+            </span>
+            <time>抓拍于 {activeClue.capturedAt ?? '时间未记录'}</time>
+          </div>
+        )}
         {activeClueIndex !== undefined && clues.length > 1 && (
           <div className="clue-preview-nav" aria-label="候选线索放大查看导航">
+            <small>← → 切换</small>
             <Button
               type="text"
               disabled={activeClueIndex === 0}
               aria-label="上一条候选线索"
-              title="上一条"
+              aria-keyshortcuts="ArrowLeft"
+              title="上一条（←）"
               onClick={() => openClue(activeClueIndex - 1)}
             >
               <LeftOutlined />
             </Button>
             <span>
-              第 {activeClueIndex + 1} / {clues.length} 条
+              {activeClueIndex + 1} / {clues.length}
             </span>
             <Button
               type="text"
               disabled={activeClueIndex === clues.length - 1}
               aria-label="下一条候选线索"
-              title="下一条"
+              aria-keyshortcuts="ArrowRight"
+              title="下一条（→）"
               onClick={() => openClue(activeClueIndex + 1)}
             >
               <RightOutlined />

@@ -63,7 +63,15 @@ def sync(project: Path, verbose: bool = False) -> None:
             if fragment.get('sourceId') != source_dir.name:
                 fail(f'{fragment_path} 的 sourceId 与目录不一致')
             validate_tree(fragment_tree, f"发布源 {source_dir.name}", ids, paths, project=project, prefix=source_dir.name)
-            combined.extend(fragment_tree)
+            for published_node in fragment_tree:
+                existing = next((node for node in combined
+                                 if node.get("title") == published_node.get("title")
+                                 and not node.get("htmlPath")
+                                 and not published_node.get("htmlPath")), None)
+                if existing is None:
+                    combined.append(published_node)
+                else:
+                    existing.setdefault("children", []).extend(published_node.get("children", []))
 
     sort_tree(combined)
     data = {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>任务管理</title>
+  <title>告警详情</title>
   <style>
     :root {
       --bg: #ffffff;
@@ -417,11 +417,11 @@ main.desc pre.desc-code > code {
     <div class="desc-content">
       <main class="desc">
         <div class="desc-body">
-<h1 id="任务管理-PRD">任务管理 PRD</h1>
+<h1 id="告警详情-PRD">告警详情 PRD</h1>
 <blockquote>
 <p>版本 v1.0　日期 2026-12-21　评审稿</p>
 </blockquote>
-<p><em>需求场景　值班人员查看分析和飞行进度，定位异常摄像头并单独重试。</em></p>
+<p><em>需求场景　值班人员按告警核对现场证据、跟踪任务进度并追溯处置过程。</em></p>
 <h2 id="变更记录">变更记录</h2>
 <table>
 <thead>
@@ -441,56 +441,97 @@ main.desc pre.desc-code > code {
 </tr>
 </tbody>
 </table>
-<h2 id="一任务范围">一、任务范围</h2>
+<h2 id="一查看告警">一、查看告警</h2>
 <ol>
 <li>
-<p><strong>任务信息</strong>：</p>
+<p><strong>查看入口</strong>：</p>
 <ul>
-<li>查询全部「实时算法分析」和「无人机飞行」任务。</li>
-<li>每条任务包含任务类型、任务名称、任务时间和当前进度。</li>
-<li>任务名称取关联告警名称，任务时间取实际开启时间。</li>
-</ul>
-</li>
-<li>
-<p><strong>统计范围</strong>：</p>
-<ul>
-<li>每个任务编号独立计算总进度。同一告警的分析和飞行进度分别更新。</li>
-<li>多条告警共享同一分析任务时，只计算一次，任务管理与各关联告警使用同一结果。</li>
+<li>从列表选择告警或「详情」时打开对应告警详情。</li>
+<li>选择「查看记录」时直接查询处置记录。</li>
 </ul>
 </li>
 </ol>
-<h2 id="二实时算法分析">二、实时算法分析</h2>
+<h2 id="二现场画面">二、现场画面</h2>
 <ol>
 <li>
-<p><strong>总任务进度</strong>：</p>
+<p><strong>地面画面</strong>：</p>
 <ul>
-<li><strong>实时分析完成比例</strong>：若需在运行期间提供完成百分比，按 <strong>「已结束」通道路数 ÷ 任务总通道路数 × 100%</strong> 计算。</li>
-<li>任务确认完成后，总进度记为 100%。算力释放进度单独计算。</li>
+<li>可同时选择 1～4 路摄像头，首次使用第一路有效通道。选满后须先移除再添加，至少保留一路。</li>
+<li>各路独立记录加载中、可播放、离线或加载失败，播放重试仅刷新所选通道。</li>
 </ul>
 </li>
 <li>
-<p><strong>摄像头子任务</strong>：沿用原状态进度。</p>
-<p>原状态进度：未解析、等待调度、等待解析、解析中、异常、重试中、停止中。</p>
-</li>
-<li>
-<p><strong>单路重试</strong>：仅「异常」通道允许「重试」。</p>
+<p><strong>无人机画面</strong>：</p>
 <ul>
-<li>
-<p>受理后转为「重试中」，期间禁止重复提交。</p>
-</li>
-<li>
-<p>成功后转为「解析中」，失败后转回「异常」并更新原因。</p>
-</li>
+<li>以飞行回执确认到场，以视频回传确认可播放。</li>
+<li>尚未到场时返回飞行阶段，已到场但未回传时提示等待画面。</li>
 </ul>
-<p>每次状态变化均更新汇总路数，重试不增加通道总数。</p>
+</li>
+<li>
+<p><strong>切换与放大</strong>：</p>
+<ul>
+<li>地面和无人机画面可切换、放大。</li>
+<li>机场场景同时具备机场和无人机画面时，可独立预览两种来源。</li>
+</ul>
 </li>
 </ol>
-<h2 id="三无人机飞行">三、无人机飞行</h2>
+<h2 id="三候选线索">三、候选线索</h2>
 <ol>
 <li>
-<p><strong>总任务进度</strong>：</p>
+<p><strong>线索范围与数量</strong>：</p>
 <ul>
-<li>按飞行任务更新「指令已下发」「准备起飞」「飞往目标点」「已到达目标点」「任务已结束」等阶段。（具体已实现为准）</li>
+<li>「地面摄像头」识别到的手持遥控器目标：</li>
+<li>「无人机飞行任务」中识别到的手持遥控器目标；</li>
+<li>每条保留目标抓拍、识别来源、抓拍时间、置信度和已有识别信息。</li>
+<li>地面线索注明来源摄像头，无人机线索注明对应无人机识别来源。</li>
+<li>支持按「全部」「地面摄像头」「无人机」筛选线索来源，线索去重后默认按抓拍时间倒序，可切换为置信度从高到低，每页 6 条。</li>
+</ul>
+</li>
+<li>
+<p><strong>放大与切换</strong>：</p>
+<ul>
+<li>放大后可跨页连续查看上一条和下一条（支持键盘左右切换），同步更新序号、总数、抓拍和来源信息。</li>
+</ul>
+</li>
+<li>
+<p><strong>刷新与无结果</strong>：</p>
+<ul>
+<li>刷新时合并新增线索，保留正在查看的历史线索。</li>
+</ul>
+</li>
+</ol>
+<h2 id="四处置记录">四、处置记录</h2>
+<ol>
+<li>
+<p><strong>记录内容</strong>：</p>
+<ul>
+<li>包括「开启实时分析」「指派无人机到现场」「提交人工核验」「结束告警」。</li>
+<li>每条含操作名称、操作详情、操作人及操作时间；</li>
+<li>人工核验保留核验结论和备注，结束告警保留结束原因和备注。</li>
+</ul>
+</li>
+<li>
+<p><strong>去重与排序</strong>：</p>
+<ul>
+<li>同一次人员操作仅保留一条记录；</li>
+<li>不同次实际操作分别记录。按操作时间倒序，时间相同时按业务发生顺序排列。</li>
+</ul>
+</li>
+</ol>
+<h2 id="五关联任务进度">五、关联任务进度</h2>
+<ol>
+<li>
+<p><strong>任务查询与重试</strong>：</p>
+<ul>
+<li>查看实时算法分析时可逐路查询摄像头状态和原因，仅异常通道可重试。</li>
+<li>查看无人机飞行时按设备回执确认阶段。</li>
+</ul>
+</li>
+<li>
+<p><strong>共享与释放</strong>：</p>
+<ul>
+<li>解除关联时，若仍有其他告警使用分析任务，则保留共享资源。</li>
+<li>最后一条关联解除后，跟踪已释放、剩余和待核实的路数。</li>
 </ul>
 </li>
 </ol>
@@ -498,7 +539,7 @@ main.desc pre.desc-code > code {
       </main>
       <div class="toc-divider" data-toc-divider></div>
       <aside class="toc-wrap">
-<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#任务管理-PRD" data-toc-id="任务管理-PRD">任务管理 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一任务范围" data-toc-id="一任务范围">一、任务范围</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二实时算法分析" data-toc-id="二实时算法分析">二、实时算法分析</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三无人机飞行" data-toc-id="三无人机飞行">三、无人机飞行</a></span></li></ul></li></ul></nav>
+<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#告警详情-PRD" data-toc-id="告警详情-PRD">告警详情 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一查看告警" data-toc-id="一查看告警">一、查看告警</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二现场画面" data-toc-id="二现场画面">二、现场画面</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三候选线索" data-toc-id="三候选线索">三、候选线索</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#四处置记录" data-toc-id="四处置记录">四、处置记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#五关联任务进度" data-toc-id="五关联任务进度">五、关联任务进度</a></span></li></ul></li></ul></nav>
       </aside>
     </div>
   </div>
