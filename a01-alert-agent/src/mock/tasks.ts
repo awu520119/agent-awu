@@ -1,5 +1,6 @@
 import { alarmLabel, demoRadius, flightLabels, releaseInfo, type DemoState } from './alertAgent';
 import { eventTime } from './eventDetails';
+import dayjs from 'dayjs';
 
 export type TaskAction = 'pause' | 'resume' | 'cancel';
 export type ChannelStatus =
@@ -77,36 +78,47 @@ export function groupedTasks(state: DemoState): WorkTask[] {
   return [...alarmTasks(state), ...other, ...legacy];
 }
 
-type AlarmTaskType = 'analysis' | 'flight' | 'release';
+type AlarmTaskType = 'analysis' | 'retro' | 'flight' | 'release';
 function alarmTasks(state: DemoState): WorkTask[] {
   const alarms = Object.values(state.alarms).filter((a) => !a.hidden);
   const records: { id: string; type: AlarmTaskType }[] = [
     ...new Set(alarms.filter((a) => a.taskId).map((a) => a.taskId!)),
   ].map((id) => ({ id, type: 'analysis' }));
+  [...new Set(alarms.filter((a) => a.retro).map((a) => a.retro!.id))].map((id) =>
+    records.push({ id, type: 'retro' }),
+  );
   alarms
     .filter((a) => a.flight !== 'idle')
     .forEach((a) => records.push({ id: 'flight:' + a.id, type: 'flight' }));
-  [...new Set(alarms.filter((a) => a.completed && a.taskId).map((a) => a.taskId!))].forEach(
-    (id) => {
-      const sample = alarms.find((a) => a.taskId === id);
-      if (sample && !releaseInfo(state, sample).done)
-        records.push({ id: 'release:' + id, type: 'release' });
-    },
-  );
+  [
+    ...new Set(
+      alarms.filter((a) => a.taskId && (a.completed || a.releaseStarted)).map((a) => a.taskId!),
+    ),
+  ].forEach((id) => {
+    const sample = alarms.find((a) => a.taskId === id);
+    if (sample && !releaseInfo(state, sample).done)
+      records.push({ id: 'release:' + id, type: 'release' });
+  });
 
   return records.map(({ id, type }) => {
     const taskId = type === 'flight' ? '' : id.replace('release:', '');
     const group = alarms.filter((a) =>
       type === 'analysis'
         ? a.taskId === taskId
-        : type === 'flight'
-          ? id === 'flight:' + a.id
-          : a.taskId === taskId && !!a.completed,
+        : type === 'retro'
+          ? a.retro?.id === taskId
+          : type === 'flight'
+            ? id === 'flight:' + a.id
+            : a.taskId === taskId && (!!a.completed || !!a.releaseStarted),
     );
     const alarm = group[0];
     const release = type === 'release' ? releaseInfo(state, alarm) : undefined;
     const failed =
-      type === 'flight' ? !!alarm.flightError : !!alarm.refreshError || alarm.analysis === 'failed';
+      type === 'flight'
+        ? !!alarm.flightError
+        : type === 'retro'
+          ? false
+          : !!alarm.refreshError || alarm.analysis === 'failed';
     const running =
       type === 'release'
         ? !release?.done
@@ -114,12 +126,28 @@ function alarmTasks(state: DemoState): WorkTask[] {
           ? !['task_finish', 'wayline_cancel', 'wayline_failed'].includes(
               alarm.flightTaskStatus ?? '',
             ) && ['pending', 'accepted', 'unknown', 'onsite'].includes(alarm.flight)
-          : !alarm.completed && alarm.analysis === 'running';
+          : type === 'retro'
+            ? !alarm.completed && alarm.retro?.status === 'running'
+            : !alarm.completed && alarm.analysis === 'running';
     const paused = type !== 'release' && alarm.paused && running;
-    const status = failed ? '执行失败' : paused ? '已暂停' : running ? '运行中' : '已完成';
+    const status = failed
+      ? '执行失败'
+      : paused
+        ? '已暂停'
+        : running
+          ? '运行中'
+          : type === 'retro' && alarm.retro?.status === 'stopped'
+            ? '已提前终止'
+            : '已完成';
     const category = failed || paused ? '需要我处理' : running ? '进行中' : '已完成';
     const kind =
-      type === 'analysis' ? '实时算法分析' : type === 'flight' ? '无人机飞行' : '资源释放';
+      type === 'analysis'
+        ? '实时算法分析'
+        : type === 'retro'
+          ? '回溯任务'
+          : type === 'flight'
+            ? '无人机飞行'
+            : '资源释放';
     const related = group.map((item) => ({
       id: item.id,
       label: alarmLabel(item),
@@ -138,7 +166,7 @@ function alarmTasks(state: DemoState): WorkTask[] {
           ? 100
           : undefined;
     const channels =
-      type === 'analysis' || type === 'release'
+      type === 'analysis' || type === 'retro' || type === 'release'
         ? alarm.taskId
           ? releaseInfo(state, alarm).names
           : []
@@ -148,18 +176,22 @@ function alarmTasks(state: DemoState): WorkTask[] {
       kind,
       title: alarmLabel(alarm),
       startedAt:
-        alarm.activity?.find((event) =>
-          type === 'analysis'
-            ? /启动分析|关联分析/.test(event.title)
-            : /指派无人机/.test(event.title),
-        )?.at ??
-        {
-          'AL-002': '2026-12-16 14:13:00',
-          'AL-004': '2026-12-16 13:55:00',
-          'AL-005': '2026-12-16 12:30:00',
-          'AL-006': '2026-12-16 10:23:00',
-        }[alarm.id] ??
-        '2026-12-16 14:06:00',
+        type === 'retro' && alarm.retro
+          ? dayjs(alarm.retro.startedAt).format('YYYY-MM-DD HH:mm:ss')
+          : type === 'release' && alarm.releaseStarted
+            ? dayjs(alarm.releaseStarted).format('YYYY-MM-DD HH:mm:ss')
+            : (alarm.activity?.find((event) =>
+                type === 'analysis'
+                  ? /启动分析|关联分析/.test(event.title)
+                  : /指派无人机/.test(event.title),
+              )?.at ??
+              {
+                'AL-002': '2026-12-16 14:13:00',
+                'AL-004': '2026-12-16 13:55:00',
+                'AL-005': '2026-12-16 12:30:00',
+                'AL-006': '2026-12-16 10:23:00',
+              }[alarm.id] ??
+              '2026-12-16 14:06:00'),
       status,
       category,
       summary: failed
@@ -181,7 +213,17 @@ function alarmTasks(state: DemoState): WorkTask[] {
                     timeout: '回执超时',
                   }[alarm.flightTaskStatus]
                 : flightLabels[alarm.flight]
-              : '候选线索持续更新中',
+              : type === 'retro'
+                ? alarm.retro?.status === 'stopped'
+                  ? `随告警结束提前终止，回溯 ${alarm.retro.from}～${alarm.retro.to}`
+                  : alarm.retro?.status === 'completed'
+                    ? `回溯 ${alarm.retro.from}～${alarm.retro.to} 完成，发现 ${alarm.retro.clueCount} 条历史线索`
+                    : `回溯 ${alarm.retro?.from}～${alarm.retro?.to}，已发现 ${alarm.retro?.clueCount ?? 0} 条历史线索`
+                : alarm.analysisStopReason === 'early'
+                  ? '随告警结束提前终止'
+                  : alarm.analysisStopReason === 'timeout'
+                    ? '已运行 30 分钟到期停止'
+                    : '候选线索持续更新中',
       percent:
         type === 'flight'
           ? alarm.flightTaskStatus === 'task_finish'
@@ -195,10 +237,10 @@ function alarmTasks(state: DemoState): WorkTask[] {
       targetId: alarm.id,
       channels,
       channelStates:
-        type === 'analysis'
+        type === 'analysis' || type === 'retro'
           ? channels.map((name, index) => ({
               name,
-              status: (alarm.completed
+              status: (alarm.completed || (type === 'retro' && alarm.retro?.status !== 'running')
                 ? '已结束'
                 : paused
                   ? index === 0
@@ -233,8 +275,9 @@ function alarmTasks(state: DemoState): WorkTask[] {
             }))
           : undefined,
       resource:
-        type === 'analysis'
-          ? `周边 ${alarm.radius ?? demoRadius} 米，${channels.length} 路摄像头`
+        type === 'analysis' || type === 'retro'
+          ? `周边 ${alarm.radius ?? demoRadius} 米，${channels.length} 路摄像头` +
+            (type === 'retro' && alarm.retro ? `；回溯 ${alarm.retro.from}～${alarm.retro.to}` : '')
           : type === 'flight'
             ? (alarm.drone ?? '无人机待确认')
             : release
@@ -242,11 +285,13 @@ function alarmTasks(state: DemoState): WorkTask[] {
               : undefined,
       result:
         status === '已完成'
-          ? type === 'analysis'
-            ? `已生成 ${group.reduce((count, item) => count + (item.suspiciousTargets?.length ?? 0), 0)} 条候选线索`
-            : type === 'flight'
-              ? '现场画面已回传'
-              : undefined
+          ? type === 'retro'
+            ? `回溯发现 ${alarm.retro?.clueCount ?? 0} 条历史线索`
+            : type === 'analysis'
+              ? `已生成 ${group.reduce((count, item) => count + (item.suspiciousTargets?.length ?? 0), 0)} 条候选线索`
+              : type === 'flight'
+                ? '现场画面已回传'
+                : undefined
           : undefined,
       logs: group
         .flatMap((item) =>

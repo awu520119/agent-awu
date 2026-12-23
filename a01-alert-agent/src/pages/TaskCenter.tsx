@@ -47,6 +47,7 @@ function TaskProgressCell({ task }: { task: WorkTask }) {
       <div className="linked-meta">
         {flight ? '飞行记录' : task.id}，{task.resource}
       </div>
+      {task.kind === '回溯任务' && <p>{task.summary}</p>}
       <div className="task-progress-popover">
         {channels ? (
           channels.map((channel) => {
@@ -112,7 +113,7 @@ export default function TaskCenter({
   onChat: (id: string) => void;
   onAction: (task: WorkTask, action: TaskAction, done: () => void) => void;
 }) {
-  const kinds = ['实时算法分析', '无人机飞行'];
+  const kinds = ['实时算法分析', '回溯任务', '无人机飞行'];
   const [kind, setKind] = useState<string>();
   const [query, setQuery] = useState('');
   const [range, setRange] = useState<[Dayjs, Dayjs] | null>(null);

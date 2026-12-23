@@ -1,148 +1,190 @@
 {
   "details": {
-    "id": "AL-001",
+    "id": "AL-002",
     "area": "体育馆",
-    "place": "东门",
+    "place": "北侧停车场",
     "date": "2026-12-20",
-    "at": "14:05",
-    "source": "侦测设备 东门站",
-    "coordinates": "120.1680, 30.2473",
-    "identifier": "UAV-028",
-    "analysis": "running",
-    "camera": "东门广场 CAM-03",
+    "at": "14:12",
+    "source": "侦测设备 北侧站",
+    "coordinates": "120.1672, 30.2481",
+    "identifier": "UAV-029",
+    "analysis": "idle",
+    "camera": "北侧停车场 CAM-07",
     "channels": [
-      "东门广场 CAM-03",
-      "体育馆入口 CAM-15",
-      "体育馆外围 CAM-12"
+      "北侧停车场 CAM-07",
+      "北侧入口 CAM-08",
+      "北侧道路 CAM-09",
+      "体育馆东门 CAM-03",
+      "体育馆西门 CAM-04",
+      "停车场出口 CAM-10",
+      "体育馆外围 CAM-12",
+      "停车场高点 CAM-11"
     ],
-    "taskId": "AN-020",
-    "flight": "onsite",
-    "deviceAvailable": true,
-    "drone": "巡查二号（EVO II Pro）",
-    "flightHeight": 80,
+    "taskId": "AN-021",
     "radius": 300,
-    "totalClues": 12,
-    "closure": "released",
-    "completed": {
-      "result": "取消告警",
-      "note": "现场异常已核查并移交值班人员跟进。",
-      "operator": "值班员",
-      "at": "2026-12-20 14:25:00"
+    "retro": {
+      "id": "HS-021",
+      "taskId": "AN-021",
+      "from": "13:42",
+      "to": "14:12",
+      "startedAt": 1797747120000,
+      "analysisEndsAt": 1797748920000,
+      "status": "completed",
+      "clueCount": 4
     },
-    "verification": {
-      "result": "现场有异常",
-      "note": "已复核地面抓拍与无人机回传画面，确认现场存在异常目标。",
-      "operator": "值班员",
-      "at": "2026-12-20 14:23:00"
-    },
+    "analysisEndsAt": 1797748920000,
+    "analysisStopReason": "early",
+    "totalClues": 10,
+    "flight": "onsite",
+    "drone": "巡查无人机 UAV-002",
+    "flightTaskStatus": "task_finish",
+    "deviceAvailable": false,
     "suspiciousTargets": [
       {
-        "id": "CL-001",
-        "label": "疑似无人机",
-        "confidence": 0.95,
-        "source": "东门广场 CAM-03",
-        "capturedAt": "2026-12-20 14:16:00",
+        "id": "DETAIL-GROUND-1",
+        "label": "手持遥控器目标",
+        "source": "北侧停车场 CAM-07",
+        "sourceType": "ground-camera",
+        "capturedAt": "14:16:10",
+        "confidence": 0.89,
         "frame": 1
       },
       {
-        "id": "CL-002",
-        "label": "疑似无人机",
-        "confidence": 0.94,
-        "source": "体育馆入口 CAM-15",
-        "capturedAt": "2026-12-20 14:17:00",
+        "id": "DETAIL-GROUND-2",
+        "label": "手持遥控器目标",
+        "source": "北侧停车场 CAM-07",
+        "sourceType": "ground-camera",
+        "capturedAt": "14:17:10",
+        "confidence": 0.86,
         "frame": 2
       },
       {
-        "id": "CL-003",
-        "label": "疑似无人机",
-        "confidence": 0.93,
-        "source": "体育馆外围 CAM-12",
-        "capturedAt": "2026-12-20 14:18:00",
+        "id": "DETAIL-GROUND-3",
+        "label": "手持遥控器目标",
+        "source": "北侧停车场 CAM-07",
+        "sourceType": "ground-camera",
+        "capturedAt": "14:18:10",
+        "confidence": 0.83,
         "frame": 3
       },
       {
-        "id": "CL-004",
-        "label": "疑似无人机",
-        "confidence": 0.92,
-        "source": "东门广场 CAM-03",
-        "capturedAt": "2026-12-20 14:19:00",
-        "frame": 4
+        "id": "DETAIL-RETRO-1",
+        "label": "手持遥控器目标",
+        "source": "北侧停车场 CAM-07",
+        "sourceType": "ground-camera",
+        "capturedAt": "13:48:20",
+        "confidence": 0.9,
+        "frame": 4,
+        "phase": "retro"
       },
       {
-        "id": "CL-005",
-        "label": "疑似无人机",
-        "confidence": 0.91,
-        "source": "体育馆入口 CAM-15",
-        "capturedAt": "2026-12-20 14:20:00",
-        "frame": 5
+        "id": "DETAIL-RETRO-2",
+        "label": "手持遥控器目标",
+        "source": "北侧入口 CAM-08",
+        "sourceType": "ground-camera",
+        "capturedAt": "13:55:40",
+        "confidence": 0.87,
+        "frame": 5,
+        "phase": "retro"
+      },
+      {
+        "id": "DETAIL-RETRO-3",
+        "label": "手持遥控器目标",
+        "source": "北侧道路 CAM-09",
+        "sourceType": "ground-camera",
+        "capturedAt": "14:03:10",
+        "confidence": 0.84,
+        "frame": 6,
+        "phase": "retro"
+      },
+      {
+        "id": "DETAIL-RETRO-4",
+        "label": "手持遥控器目标",
+        "source": "体育馆东门 CAM-03",
+        "sourceType": "ground-camera",
+        "capturedAt": "14:08:50",
+        "confidence": 0.81,
+        "frame": 7,
+        "phase": "retro"
       }
     ],
+    "algorithmTargets": [
+      {
+        "id": "DETAIL-AIR-1",
+        "label": "手持遥控器目标",
+        "source": "UAV-002 机载识别算法",
+        "sourceType": "drone-algorithm",
+        "capturedAt": "14:16:30",
+        "confidence": 0.91,
+        "frame": 1
+      },
+      {
+        "id": "DETAIL-AIR-2",
+        "label": "手持遥控器目标",
+        "source": "UAV-002 机载识别算法",
+        "sourceType": "drone-algorithm",
+        "capturedAt": "14:17:30",
+        "confidence": 0.88,
+        "frame": 2
+      },
+      {
+        "id": "DETAIL-AIR-3",
+        "label": "手持遥控器目标",
+        "source": "UAV-002 机载识别算法",
+        "sourceType": "drone-algorithm",
+        "capturedAt": "14:18:30",
+        "confidence": 0.85,
+        "frame": 3
+      }
+    ],
+    "verification": {
+      "result": "现场未见异常",
+      "note": "已核对地面、无人机线索及 4 条回溯抓拍。",
+      "operator": "值班员",
+      "at": "14:20:00"
+    },
+    "completed": {
+      "result": "误报结束",
+      "note": "现场复核完成，结合 4 条回溯抓拍确认误报，结束本次告警。",
+      "operator": "值班员",
+      "at": "14:22:00"
+    },
     "activity": [
       {
-        "title": "接收告警",
-        "detail": "东门站上报告警，记录目标坐标。",
-        "actor": "系统",
-        "at": "2026-12-20 14:05:00"
-      },
-      {
-        "title": "启动实时分析",
-        "detail": "分析任务 AN-020，半径 300 米，3 路摄像头。",
+        "title": "开启周边摄像头分析",
+        "detail": "回溯任务 HS-021（13:42～14:12），分析任务 AN-021，半径 300 米，8 路摄像头；实时至 14:42。",
         "actor": "值班员",
-        "at": "2026-12-20 14:06:00"
+        "at": "14:13:00"
       },
       {
-        "title": "分析任务已受理",
-        "detail": "3 路摄像头持续分析。",
+        "title": "回溯分析完成",
+        "detail": "回溯时段 13:42～14:12 历史画面解析完成，产出 4 条回溯抓拍。",
         "actor": "分析服务",
-        "at": "2026-12-20 14:07:00"
+        "at": "14:13:30"
+      },
+      {
+        "title": "指派无人机到现场",
+        "detail": "指派 UAV-002 前往北侧停车场进行现场核查。",
+        "actor": "值班员",
+        "at": "14:15:00"
       },
       {
         "title": "发现候选线索",
-        "detail": "已累计产生 12 条候选线索，保留近期抓拍。",
+        "detail": "累计产生 10 条候选线索，含 4 条回溯抓拍。",
         "actor": "分析服务",
-        "at": "2026-12-20 14:16:00"
-      },
-      {
-        "title": "指派无人机",
-        "detail": "巡查二号（EVO II Pro），悬停高度 80 米。",
-        "actor": "值班员",
-        "at": "2026-12-20 14:17:00"
-      },
-      {
-        "title": "飞行任务已接收",
-        "detail": "执行无人机已确认飞行申请。",
-        "actor": "设备平台",
-        "at": "2026-12-20 14:18:00"
-      },
-      {
-        "title": "无人机到达现场",
-        "detail": "开始回传现场画面。",
-        "actor": "设备平台",
-        "at": "2026-12-20 14:20:00"
+        "at": "14:19:00"
       },
       {
         "title": "提交人工核验",
-        "detail": "现场有异常，已复核地面抓拍与无人机画面。",
+        "detail": "现场未见异常；已核对地面、无人机线索及 4 条回溯抓拍。",
         "actor": "值班员",
-        "at": "2026-12-20 14:23:00"
+        "at": "14:20:00"
       },
       {
         "title": "结束告警",
-        "detail": "取消告警，现场异常已移交跟进。",
+        "detail": "误报结束；实时分析提前终止并释放算力，回溯线索已留存。",
         "actor": "值班员",
-        "at": "2026-12-20 14:25:00"
-      },
-      {
-        "title": "释放分析资源",
-        "detail": "解除最后一条关联，开始释放 3 路资源。",
-        "actor": "系统",
-        "at": "2026-12-20 14:26:00"
-      },
-      {
-        "title": "资源释放完成",
-        "detail": "3 路分析资源已全部释放。",
-        "actor": "分析服务",
-        "at": "2026-12-20 14:27:00"
+        "at": "14:22:00"
       }
     ]
   }

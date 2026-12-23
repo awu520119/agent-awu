@@ -40,11 +40,11 @@ export const events = [
     source: '侦测设备，西广场站',
     status: '未处置',
     time: '2026-12-16 14:16:41',
-    droneName: '未知无人机',
-    droneSn: '未识别',
+    droneName: 'DJI Mini 4 Pro',
+    droneSn: 'MINI4P-2024-0316',
     remoteCoordinates: '116.3918, 39.9148',
-    remoteModel: '未识别',
-    remoteSn: '未识别',
+    remoteModel: 'DJI RC 2',
+    remoteSn: 'RC2-240316',
     coordinate: '116.392614, 39.914238',
     rawEvent: '{"target_type":"UAV","confidence":0.73,"altitude":64,"speed":18.2}',
     relatedTask: '未创建分析任务',
@@ -90,7 +90,47 @@ export const events = [
       '12:37 摄像头分析资源已释放',
     ],
   },
+  {
+    id: 'AL-006',
+    name: '低空目标入侵告警',
+    place: '机场外围，东北侧',
+    source: '侦测设备，东北侧站',
+    status: '处置中',
+    time: '2026-12-16 10:21:00',
+    droneName: 'DJI Air 3S',
+    droneSn: 'AIR3S-2025-0606',
+    remoteCoordinates: '116.3954, 39.9117',
+    remoteModel: 'DJI RC 2',
+    remoteSn: 'RC2-250606',
+    coordinate: '116.395, 39.912',
+    rawEvent: '{"target_type":"UAV","confidence":0.89,"altitude":120,"speed":9.6}',
+    relatedTask: 'AN-019，现场查看任务，已完成',
+    disposalRecords: ['10:21 接收告警', '10:24 无人机到达现场并回传画面'],
+  },
 ];
+
+/** 固定样例与动态上报告警统一提供完整的目标设备信息。 */
+export function deviceDetailsFor(alarm: { id: string }) {
+  const found = events.find((event) => event.id === alarm.id);
+  if (found) return found;
+  const suffix = alarm.id.replace(/^AL-/, '');
+  return {
+    droneName: 'DJI Mavic 3T',
+    droneSn: `M3T-2026-${suffix}`,
+    remoteModel: 'DJI RC Pro',
+    remoteSn: `RC-PRO-2026-${suffix}`,
+  };
+}
+
+/** 任何告警都带经纬度；设备上报的新告警按目标坐标派生遥控器坐标。 */
+export function remoteCoordinatesFor(alarm: { id: string; coordinates: string }) {
+  const found = events.find((e) => e.id === alarm.id);
+  if (found) return found.remoteCoordinates;
+  const [lon, lat] = alarm.coordinates.split(',').map((part) => Number(part.trim()));
+  if (Number.isFinite(lon) && Number.isFinite(lat))
+    return `${(lon + 0.0004).toFixed(4)}, ${(lat - 0.0003).toFixed(4)}`;
+  return alarm.coordinates;
+}
 
 export function localDate(d = new Date()) {
   return [

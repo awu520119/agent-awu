@@ -866,6 +866,31 @@
   font-size: 12px;
   margin-top: 9px !important;
 }
+.proposal-hint {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+.proposal-timeline {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding: 9px 11px;
+  border: 1px solid var(--design-primaryBorder);
+  border-radius: var(--radius-inset);
+  background: var(--design-primaryLight);
+  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.55;
+}
+.proposal-timeline > strong {
+  font-weight: 600;
+}
+.proposal-timeline > span {
+  color: var(--muted);
+}
 .proposal-impact {
   display: grid;
   gap: 4px;
@@ -3121,9 +3146,6 @@
 }
 .alarm-dossier .detail-fields dd {
   font-weight: 400;
-}
-.missing-information {
-  color: var(--design-warning);
 }
 .alarm-dossier .overview-disclosure {
   padding: 16px 0;

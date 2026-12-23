@@ -419,9 +419,9 @@ main.desc pre.desc-code > code {
         <div class="desc-body">
 <h1 id="任务管理-PRD">任务管理 PRD</h1>
 <blockquote>
-<p>版本 v1.0　日期 2026-12-21　评审稿</p>
+<p>版本 v1.1　日期 2026-12-23　评审稿</p>
 </blockquote>
-<p><em>需求场景　值班人员查看分析和飞行任务状态，定位异常摄像头并单独重试。</em></p>
+<p><em>需求场景　值班人员查看回溯、分析和飞行任务状态，定位异常摄像头并单独重试。</em></p>
 <h2 id="变更记录">变更记录</h2>
 <table>
 <thead>
@@ -434,6 +434,12 @@ main.desc pre.desc-code > code {
 </thead>
 <tbody>
 <tr>
+<td>v1.1</td>
+<td>2026-12-23</td>
+<td>加入回溯任务</td>
+<td>awu</td>
+</tr>
+<tr>
 <td>v1.0</td>
 <td>2026-12-21</td>
 <td>初版</td>
@@ -444,19 +450,31 @@ main.desc pre.desc-code > code {
 <h2 id="一任务范围">一、任务范围</h2>
 <ol>
 <li>
-<p>查询全部「实时算法分析」和「无人机飞行」任务。每条任务包含任务类型、任务名称、任务时间和当前进度；</p>
+<p>查询全部「实时算法分析」「回溯任务」和「无人机飞行」任务。每条任务包含任务类型、任务名称、任务时间和当前进度；</p>
 </li>
 <li>
 <p>「当前进度」以总任务状态或飞行阶段表达。</p>
 </li>
 <li>「任务名称」取关联「告警名称」，任务时间取实际开启时间。</li>
 </ol>
-<h2 id="二实时算法分析">二、实时算法分析</h2>
+<h2 id="二回溯任务">二、回溯任务</h2>
+<ol>
+<li>
+<p><strong>任务范围与状态</strong>：</p>
+<ul>
+<li>开启周边摄像头分析时同步创建，任务名称取关联「告警名称」，任务时间取本次分析发起时间。</li>
+<li>回溯时段为发起时间往前 30 分钟；总任务状态包含「运行中」「已完成」「已提前终止」。</li>
+<li>实时分析满 30 分钟到期时转为「已完成」，随告警结束提前终止时转为「已提前终止」。</li>
+<li>展开后展示回溯时段、历史线索数及逐路摄像头状态，仅异常通道可重试。</li>
+</ul>
+</li>
+</ol>
+<h2 id="三实时算法分析">三、实时算法分析</h2>
 <ol>
 <li>
 <p><strong>总任务状态</strong>：</p>
 <ul>
-<li>总任务状态包含「运行中」「已暂停」「执行失败」「已完成」。</li>
+<li>总任务状态包含「运行中」「已暂停」「执行失败」「已完成」「已提前终止」。</li>
 <li>存在异常摄像头时，同时标明异常路数；</li>
 <li>单路异常不等同于整个任务执行失败，整任务失败以任务执行结果为准。</li>
 </ul>
@@ -468,7 +486,7 @@ main.desc pre.desc-code > code {
 </ul>
 </li>
 </ol>
-<h2 id="三无人机飞行">三、无人机飞行</h2>
+<h2 id="四无人机飞行">四、无人机飞行</h2>
 <ol>
 <li>
 <p><strong>总任务状态</strong>：</p>
@@ -481,7 +499,7 @@ main.desc pre.desc-code > code {
       </main>
       <div class="toc-divider" data-toc-divider></div>
       <aside class="toc-wrap">
-<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#任务管理-PRD" data-toc-id="任务管理-PRD">任务管理 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一任务范围" data-toc-id="一任务范围">一、任务范围</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二实时算法分析" data-toc-id="二实时算法分析">二、实时算法分析</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三无人机飞行" data-toc-id="三无人机飞行">三、无人机飞行</a></span></li></ul></li></ul></nav>
+<nav class="toc-nav" aria-label="大纲"><div class="toc-header"><span class="toc-title">大纲</span><button class="toc-action toc-toggle-all" type="button" title="展开/折叠全部">全部展开</button></div><ul class="toc-list"><li class="toc-item toc-h1 is-expanded"><span class="toc-row"><span class="toc-chevron" data-toc-chevron role="button" tabindex="-1" aria-label="折叠/展开"></span><a href="#任务管理-PRD" data-toc-id="任务管理-PRD">任务管理 PRD</a></span><ul class="toc-list"><li class="toc-item toc-h2"><span class="toc-row"><a href="#变更记录" data-toc-id="变更记录">变更记录</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#一任务范围" data-toc-id="一任务范围">一、任务范围</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#二回溯任务" data-toc-id="二回溯任务">二、回溯任务</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#三实时算法分析" data-toc-id="三实时算法分析">三、实时算法分析</a></span></li><li class="toc-item toc-h2"><span class="toc-row"><a href="#四无人机飞行" data-toc-id="四无人机飞行">四、无人机飞行</a></span></li></ul></li></ul></nav>
       </aside>
     </div>
   </div>

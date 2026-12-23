@@ -127,6 +127,22 @@ def main() -> int:
         if temporary and temporary.exists():
             temporary.unlink()
     print(f"✅ 已导出 {output.relative_to(project)}（{output.stat().st_size / 1024 / 1024:.2f} MB）")
+    # 两个日常分享入口使用同一份内容，避免中文入口停留在旧版本。
+    share_outputs = {
+        project / "share/prototype-viewer.html",
+        project / "share/反无Agent原型查看器.html",
+    }
+    if output in share_outputs:
+        for alias in share_outputs - {output}:
+            with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=alias.parent, delete=False) as handle:
+                alias_temporary = Path(handle.name)
+                handle.write(html)
+            try:
+                os.replace(alias_temporary, alias)
+            finally:
+                if alias_temporary.exists():
+                    alias_temporary.unlink()
+            print(f"✅ 已同步分享入口 {alias.relative_to(project)}")
     return 0
 
 

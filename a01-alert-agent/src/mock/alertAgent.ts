@@ -1,9 +1,21 @@
 import { eventTime, localDate } from './eventDetails.ts';
-export type Analysis = 'idle' | 'running' | 'blocked' | 'failed';
+export type Analysis = 'idle' | 'running' | 'failed';
 export type Flight = 'idle' | 'pending' | 'accepted' | 'onsite' | 'unknown';
 type Closure = 'none' | 'shared' | 'release-pending' | 'released';
 export type ReportScenario = 'valid' | 'missing' | 'failure';
 export type Intent = 'pause' | 'resume' | 'analysis' | 'flight' | 'verify' | 'end';
+export type RetroStatus = 'running' | 'completed' | 'stopped';
+export interface RetroAnalysis {
+  id: string;
+  taskId: string;
+  from: string;
+  to: string;
+  startedAt: number;
+  analysisEndsAt: number;
+  status: RetroStatus;
+  clueCount: number;
+  stoppedAt?: string;
+}
 export type Target = {
   capturedAt?: string;
   frame?: number;
@@ -12,6 +24,7 @@ export type Target = {
   confidence: number;
   source: string;
   sourceType?: 'ground-camera' | 'drone-algorithm';
+  phase?: 'retro' | 'realtime';
 };
 export type LiveFeed = {
   id: string;
@@ -69,6 +82,9 @@ export interface Alarm {
   refreshedAt?: string;
   refreshError?: string;
   liveFeeds?: LiveFeed[];
+  retro?: RetroAnalysis;
+  analysisEndsAt?: number;
+  analysisStopReason?: 'early' | 'timeout';
 }
 
 export interface Message {
@@ -89,6 +105,7 @@ export interface Message {
     alarmId: string;
     radius?: string;
     result?: string;
+    window?: AnalysisWindow;
   };
 }
 
@@ -118,11 +135,42 @@ export interface DemoState {
   entries?: { id: string; name: string; note: string }[];
 }
 
+export interface AnalysisWindow {
+  retroFrom: string;
+  retroTo: string;
+  realtimeTo: string;
+}
 export const drones = ['巡查一号（Mavic 3T）', '巡查二号（EVO II Pro）'];
 export const demoRadius = 300;
+export const retroMinutes = 30;
+export const analysisMinutes = 30;
+export const retroDurationMs = retroMinutes * 60 * 1000;
+export const analysisDurationMs = analysisMinutes * 60 * 1000;
 export const demoStateStorageKey = 'a01-alert-agent-v3';
 const simulationStorageKey = 'a01-simulation-config-v2';
 export const simulationConfigStorageKey = simulationStorageKey;
+
+export function clockOf(ms: number, withSeconds = false) {
+  const text = new Date(ms).toLocaleTimeString('zh-CN', { hour12: false });
+  return withSeconds ? text : text.slice(0, 5);
+}
+export function dateTimeOf(ms: number) {
+  return new Date(ms).toLocaleString('zh-CN', {
+    month: 'numeric',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+}
+export function analysisWindow(now = Date.now()): AnalysisWindow {
+  return {
+    retroFrom: clockOf(now - retroDurationMs),
+    retroTo: clockOf(now),
+    realtimeTo: clockOf(now + analysisDurationMs),
+  };
+}
 
 function simulationToolResult(): 'success' | 'failure' | 'timeout' | 'empty' {
   try {
@@ -162,7 +210,6 @@ export const flightLabels: Record<Flight, string> = {
 export const analysisLabels: Record<Analysis, string> = {
   idle: '尚未启动',
   running: '运行中',
-  blocked: '尚未启动',
   failed: '启动失败',
 };
 export const intentLabels: Record<Intent, string> = {
@@ -252,6 +299,7 @@ const seedAlarms: Alarm[] = [
     at: '14:16',
     source: '侦测设备 西广场站',
     coordinates: '116.392614, 39.914238',
+    identifier: 'MINI4P-2024-0316',
     camera: '西广场 CAM-01',
     analysis: 'idle',
     flight: 'idle',
@@ -401,11 +449,13 @@ export function summary(alarm: Alarm) {
   if (alarm.analysis === 'failed') return '分析启动失败，未找到可用摄像头。';
   if (alarm.suspiciousTargets?.length) return '发现候选线索，请查看证据后人工核验。';
   if (alarm.analysis === 'running')
-    return '正在分析 ' + cameras(alarm).length + ' 路摄像头，发现线索后会提醒你。';
+    return `回溯与实时分析运行中，正在分析 ${cameras(alarm).length} 路摄像头，发现线索后会提醒你。`;
+  if (alarm.retro?.status === 'completed' || alarm.analysisStopReason === 'timeout')
+    return '实时分析已到期停止，请查看回溯与实时线索后提交人工核验。';
   return cameras(alarm).length
     ? '周边有 ' +
         cameras(alarm).length +
-        ' 路可用摄像头，建议先开启实时分析，再根据线索决定是否调度无人机。'
+        ' 路可用摄像头，建议先开启周边摄像头分析，再根据线索决定是否调度无人机。'
     : '请先查看现场证据。';
 }
 
@@ -549,7 +599,7 @@ export function assignAnalysis(state: DemoState, alarm: Alarm): Alarm {
 
 export function cameras(a: Alarm) {
   if (a.channels?.length) return a.channels;
-  if (!a.camera || !a.coordinates) return [];
+  if (!a.camera) return [];
   const radius = a.radius ?? demoRadius;
   return [
     a.camera || a.place + ' CAM-01',
@@ -557,12 +607,27 @@ export function cameras(a: Alarm) {
     ...(radius >= 300 ? [a.area + '外围 CAM-12'] : []),
   ];
 }
+export function retroIdFor(taskId: string) {
+  return 'HS-' + taskId.slice(3);
+}
+function retroTargets(a: Alarm, now: number): Target[] {
+  const channels = cameras(a);
+  return Array.from({ length: 3 }, (_, i) => ({
+    id: `retro-${a.id}-${now}-${i}`,
+    label: '手持遥控器目标',
+    source: channels[i % channels.length] ?? a.camera ?? '地面摄像头',
+    capturedAt: clockOf(now - Math.round(retroDurationMs * (0.2 + i * 0.25)), true),
+    frame: i + 1,
+    confidence: [0.91, 0.84, 0.88][i],
+    phase: 'retro' as const,
+  }));
+}
 export const channelDelay = 2000;
 export function releaseInfo(state: DemoState, alarm: Alarm, now = Date.now()) {
   const group = Object.values(state.alarms).filter((a) => a.taskId && a.taskId === alarm.taskId);
   const owner = group.find((a) => a.releaseStarted) || group.find((a) => a.closure === 'released');
   const names = owner?.channels ?? [...new Set(group.flatMap(cameras))];
-  const active = group.filter((a) => !a.completed).length;
+  const active = group.filter((a) => !a.completed && a.analysis === 'running').length;
   const count = active
     ? 0
     : owner?.closure === 'released'
@@ -716,6 +781,50 @@ export function tickTasks(state: DemoState, now = Date.now()) {
   for (const item of Object.values(state.alarms)) {
     if (item.paused || item.hidden) continue;
     let a = item;
+    if (!a.completed && a.analysis === 'running' && a.analysisEndsAt && now >= a.analysisEndsAt) {
+      const shared = Object.values(next.alarms).some(
+        (other) =>
+          other.id !== a.id &&
+          other.taskId === a.taskId &&
+          !other.completed &&
+          !other.paused &&
+          other.analysis === 'running',
+      );
+      const stoppedAt = clockOf(now, true);
+      const stopped: Alarm = {
+        ...a,
+        analysis: 'idle',
+        analysisEndsAt: undefined,
+        analysisStopReason: 'timeout',
+        ...(a.retro?.status === 'running'
+          ? {
+              retro: {
+                ...a.retro,
+                status: shared ? 'running' : 'completed',
+                stoppedAt: shared ? undefined : stoppedAt,
+              },
+            }
+          : {}),
+        ...(!shared
+          ? {
+              closure: 'release-pending',
+              releaseStarted: now,
+              releaseDelayMs: releaseDelay(),
+              channels: releaseInfo(next, a).names,
+            }
+          : {}),
+      };
+      next = updateAlarm(
+        next,
+        logActivity(
+          stopped,
+          '实时分析到期停止',
+          `实时分析 ${a.taskId} 已运行 ${analysisMinutes} 分钟并自动停止，开始释放算力；告警仍需人工核验后结束。`,
+          '系统',
+        ),
+      );
+      a = next.alarms[a.id];
+    }
     if (
       !a.completed &&
       a.analysis === 'running' &&
@@ -781,7 +890,7 @@ export function handover(state: DemoState, a: Alarm) {
 }
 
 function handlingGuide(a: Alarm) {
-  if (a.completed || a.paused || !a.coordinates) return summary(a);
+  if (a.completed || a.paused) return summary(a);
   if (a.refreshError || a.flightError) return '请先核实任务回执，保留上次成功结果。';
   if (a.verification) return '已记录人工核验，可继续观察或确认结束。';
   if (a.suspiciousTargets?.length) {
@@ -874,18 +983,21 @@ export function request(state: DemoState, intent: Intent, input = ''): DemoState
   if (intent === 'flight') {
   }
   if (intent === 'analysis' && alarm.analysis === 'running') {
-    return reply(`分析任务 ${alarm.taskId} 已在运行，可在候选线索中查看分析结果。`);
+    return reply(
+      `回溯任务 ${alarm.retro?.id} 与分析任务 ${alarm.taskId} 已在运行，可在候选线索中查看分析结果。`,
+    );
   }
   if (intent === 'flight') {
     if (!alarm.deviceAvailable)
       return reply(
-        '当前没有可用的现场查看设备，飞行任务尚未发起。可以开启实时分析核查地面画面，或提交人工核验后结束告警。',
+        '当前没有可用的现场查看设备，飞行任务尚未发起。可以开启周边摄像头分析核查地面画面，或提交人工核验后结束告警。',
       );
     if (alarm.flight !== 'idle') return reply(`当前飞行状态为「${flightLabels[alarm.flight]}」。`);
   }
 
+  const window = intent === 'analysis' ? analysisWindow() : undefined;
   const text = {
-    analysis: '请核对分析范围和可用摄像头，确认后开始分析。',
+    analysis: `请核对回溯时段与实时分析时段、分析范围和可用摄像头，确认后回溯历史 ${retroMinutes} 分钟并开启周边摄像头分析 ${analysisMinutes} 分钟。`,
     flight: '请核对目标位置，选择无人机和悬停高度。',
     verify: `${alarm.suspiciousTargets?.length ? '已收到 ' + alarm.suspiciousTargets.length + ' 条候选线索' : '暂未收到候选线索'}。请根据现场证据填写结论。`,
     end: alarm.verification
@@ -904,6 +1016,7 @@ export function request(state: DemoState, intent: Intent, input = ''): DemoState
         alarmId: alarm.id,
         result,
         followEnd,
+        window,
         affected: intent === 'end' ? affectedIds(state, alarm) : undefined,
       },
     },
@@ -1033,18 +1146,39 @@ export function confirm(
 
   switch (proposal.intent) {
     case 'analysis': {
-      if (!alarm.coordinates || !alarm.camera || alarm.analysis === 'running') return cancel(state);
+      if (!alarm.camera || alarm.analysis === 'running') return cancel(state);
       const radius = Number(proposal.radius ?? demoRadius);
       if (!Number.isSafeInteger(radius) || radius < 1) return state;
-      const next = assignAnalysis(state, { ...alarm, radius });
+      const now = Date.now();
+      const assigned = assignAnalysis(state, { ...alarm, radius });
+      const window = proposal.window ?? analysisWindow(now);
+      const retroId = retroIdFor(assigned.taskId!);
+      const retroClues = retroTargets(assigned, now);
+      const next: Alarm = {
+        ...assigned,
+        analysisEndsAt: now + analysisDurationMs,
+        analysisStopReason: undefined,
+        retro: {
+          id: retroId,
+          taskId: assigned.taskId!,
+          from: window.retroFrom,
+          to: window.retroTo,
+          startedAt: now,
+          analysisEndsAt: now + analysisDurationMs,
+          status: 'running',
+          clueCount: retroClues.length,
+        },
+        suspiciousTargets: [...(assigned.suspiciousTargets ?? []), ...retroClues],
+        totalClues:
+          (assigned.totalClues ?? assigned.suspiciousTargets?.length ?? 0) + retroClues.length,
+      };
       return done(
         next,
-        `已按周边半径 ${radius} 米启动实时分析任务 ${next.taskId}，覆盖 ${cameras(next).length} 路摄像头。此任务与无人机现场查看相互独立，候选线索将自动更新。`,
+        `已启动回溯任务 ${retroId}（回溯 ${window.retroFrom}～${window.retroTo}，发现 ${retroClues.length} 条历史线索）与实时分析任务 ${assigned.taskId}（实时 ${window.retroTo}～${window.realtimeTo}，覆盖 ${cameras(next).length} 路摄像头）。实时分析将在 ${clockOf(next.analysisEndsAt!)} 自动停止，也可在结束告警时提前终止。`,
       );
     }
     case 'flight':
       if (
-        !alarm.coordinates ||
         !alarm.deviceAvailable ||
         alarm.flight !== 'idle' ||
         !values.drone ||
@@ -1086,38 +1220,49 @@ export function confirm(
       if (!values.result) return state;
       const shared = alarm.taskId && sharedCount(state, alarm);
       const closure = !alarm.taskId ? 'none' : shared ? 'shared' : 'release-pending';
+      const now = Date.now();
+      const early =
+        alarm.analysis === 'running' && (!alarm.analysisEndsAt || now < alarm.analysisEndsAt);
+      const stoppedAt = clockOf(now, true);
       const result = {
         none: '告警已结束。本条告警没有关联分析任务。',
         shared: `告警已结束并解除关联。另有 ${shared} 条告警使用 ${alarm.taskId}，共享任务继续运行。`,
         'release-pending': `告警已结束。最后一条关联已解除，正在关闭 ${alarm.taskId}，等待逐路释放回执。`,
       }[closure];
+      const earlyText = !early
+        ? ''
+        : closure === 'shared'
+          ? `已解除本告警与回溯任务 ${alarm.retro?.id} 及实时分析 ${alarm.taskId} 的关联，共享任务继续运行。`
+          : `已提前终止回溯任务 ${alarm.retro?.id} 与实时分析 ${alarm.taskId}（提前结束于 ${stoppedAt}）。`;
       return done(
         {
           ...alarm,
           closure,
           ...(closure === 'release-pending'
             ? {
-                releaseStarted: Date.now(),
+                releaseStarted: now,
                 releaseDelayMs: releaseDelay(),
                 channels: releaseInfo(state, alarm).names,
               }
             : {}),
+          ...(early
+            ? {
+                analysisStopReason: 'early' as const,
+                ...(alarm.retro?.status === 'running' && closure !== 'shared'
+                  ? { retro: { ...alarm.retro, status: 'stopped' as const, stoppedAt } }
+                  : {}),
+              }
+            : {}),
           analysis: 'idle',
+          analysisEndsAt: undefined,
           completed: {
             result: values.result,
             note: values.note || '',
             operator: '值班员',
-            at: new Date().toLocaleString('zh-CN', {
-              month: 'numeric',
-              day: 'numeric',
-              hour: '2-digit',
-              minute: '2-digit',
-              second: '2-digit',
-              hour12: false,
-            }),
+            at: dateTimeOf(now),
           },
         },
-        `处置总结：${alarm.id} ${alarmLabel(alarm)}，结束原因为「${values.result}」。人工核验：${alarm.verification?.result ?? '未提交'}；累计候选线索 ${alarm.totalClues ?? alarm.suspiciousTargets?.length ?? 0} 条。${result}${alarm.flight !== 'idle' ? ' 飞行任务状态仍以原飞行流程的回执为准。' : ''}`,
+        `处置总结：${alarm.id} ${alarmLabel(alarm)}，结束原因为「${values.result}」。人工核验：${alarm.verification?.result ?? '未提交'}；累计候选线索 ${alarm.totalClues ?? alarm.suspiciousTargets?.length ?? 0} 条。${result}${earlyText}${alarm.flight !== 'idle' ? ' 飞行任务状态仍以原飞行流程的回执为准。' : ''}`,
       );
     }
   }
@@ -1134,7 +1279,10 @@ export function disposalHistory(alarm: Alarm) {
         : undefined;
   const flightTime =
     alarm.id === 'AL-004' ? '13:55:00' : alarm.id === 'AL-006' ? '10:23:00' : undefined;
-  if (analysisTime && !history.some((e) => /启动分析|开启实时分析|关联分析/.test(e.title)))
+  if (
+    analysisTime &&
+    !history.some((e) => /启动分析|开启实时分析|开启周边摄像头分析|关联分析/.test(e.title))
+  )
     history.unshift({
       title: '启动分析',
       actor: '值班员',
@@ -1152,7 +1300,10 @@ export function disposalHistory(alarm: Alarm) {
   return history;
 }
 function analysisRecord(a: Alarm) {
-  return `任务 ${a.taskId}，半径 ${a.radius ?? demoRadius} 米，${cameras(a).length} 路摄像头`;
+  const base = `任务 ${a.taskId}，半径 ${a.radius ?? demoRadius} 米，${cameras(a).length} 路摄像头`;
+  return a.retro
+    ? `${base}；回溯 ${a.retro.from}～${a.retro.to}（${a.retro.id}，${a.retro.clueCount} 条历史线索），实时至 ${clockOf(a.retro.analysisEndsAt)}`
+    : base;
 }
 
 function flightRecord(a: Alarm) {
@@ -1176,7 +1327,7 @@ export function simulateReport(state: DemoState, scenario: ReportScenario): Demo
     at: new Date().toTimeString().slice(0, 5),
     source: '侦测设备 南门站',
     coordinates: '120.1681, 30.2460',
-    identifier: scenario === 'missing' ? undefined : `UAV-${number + 60}`,
+    identifier: `UAV-${number + 60}`,
     analysis: 'failed',
     flight: 'idle',
     deviceAvailable: scenario !== 'missing',
@@ -1277,7 +1428,11 @@ export function submit(state: DemoState, input: string): DemoState {
         message('agent', '旧申请已撤销。无法确认修改内容，请重新发起并在表单中核对。'),
       ]);
     const card = message('agent', '分析范围已改为 ' + value + ' 米，原确认已失效。请核对新申请。', {
-      proposal: { ...draft, radius: value },
+      proposal: {
+        ...draft,
+        radius: value,
+        window: draft.intent === 'analysis' ? analysisWindow() : draft.window,
+      },
     });
     return append(cleared, [card], { pending: card.id });
   }
@@ -1331,7 +1486,7 @@ export function submit(state: DemoState, input: string): DemoState {
                     text,
                   )
                 ? 'flight'
-                : /(?:开启|启动)周边摄像头实时分析|(?:启动|开始|进行|只做|做模拟).{0,4}分析|打开.{0,10}(摄像头|分析)|继续核查|开启.{0,4}分析/.test(
+                : /(?:开启|启动)周边摄像头(?:实时)?分析|(?:启动|开始|进行|只做|做模拟).{0,4}分析|打开.{0,10}(摄像头|分析)|继续核查|开启.{0,4}分析/.test(
                       text,
                     )
                   ? 'analysis'
@@ -1372,7 +1527,6 @@ export function submit(state: DemoState, input: string): DemoState {
         (alarm) =>
           simulationDataScenario() !== 'none' &&
           !alarm.hidden &&
-          !!alarm.coordinates &&
           (!/已结束/.test(text) || !!alarm.completed) &&
           (!/处理中/.test(text) || inboxStatus(alarm) === '处理中') &&
           (!/今天|今日/.test(text) || eventTime(alarm).startsWith(localDate())) &&
@@ -1571,11 +1725,8 @@ export function restore(): DemoState {
         state.chats.some((thread) => thread.id === state.active)
       ) {
         for (const alarm of Object.values(state.alarms)) {
-          if (!alarm.coordinates) {
-            alarm.coordinates = '116.392614, 39.914238';
-            alarm.camera ||= alarm.place + ' CAM-01';
-            if (alarm.analysis === 'blocked') alarm.analysis = 'idle';
-          }
+          // 兼容旧版本地数据：告警必然携带经纬度，此处仅补齐缺失字段。
+          alarm.coordinates ||= '116.392614, 39.914238';
         }
         for (const c of state.chats) {
           if (c.queue?.length) {
@@ -1671,7 +1822,7 @@ function answerSingle(next: DemoState, a: Alarm, text: string) {
     return reply(
       a.flight === 'idle'
         ? '尚未指派无人机。可以先核对目标位置，再选择设备。'
-        : `${a.drone || '现场设备'}当前状态为「${flightLabels[a.flight]}」。目标坐标为 ${a.coordinates || '待补充'}。${a.flightHeight ? '设置的悬停高度为 ' + a.flightHeight + ' 米。' : ''}`,
+        : `${a.drone || '现场设备'}当前状态为「${flightLabels[a.flight]}」。目标坐标为 ${a.coordinates}。${a.flightHeight ? '设置的悬停高度为 ' + a.flightHeight + ' 米。' : ''}`,
     );
   if (/证据|画面|候选|线索/.test(text))
     return reply(`告警 ${a.id}：${a.suspiciousTargets?.length ? '已收到 ' + a.suspiciousTargets.length + ' 条候选线索，请逐条核验。' : '暂未收到识别线索。'}

@@ -225,8 +225,11 @@ export default function EvidenceWorkspace({
   const presentation = alarmPresentation(alarm);
   const [reading, setReading] = useState<Alarm>();
   const visibleBatch = reading ?? alarm;
-  const [clueSource, setClueSource] = useState<'all' | 'ground' | 'air'>('all');
+  const [clueSource, setClueSource] = useState<'all' | 'ground' | 'air' | 'retro'>('all');
   const [clueSort, setClueSort] = useState('latest');
+  const retroClues = (visibleBatch.suspiciousTargets ?? []).filter(
+    (target) => target.phase === 'retro',
+  );
   const groundClues = (visibleBatch.suspiciousTargets ?? []).filter(
     (target) => target.sourceType !== 'drone-algorithm',
   );
@@ -241,9 +244,11 @@ export default function EvidenceWorkspace({
   const clues = (
     clueSource === 'all'
       ? [...groundClues, ...airClues]
-      : clueSource === 'air'
-        ? airClues
-        : groundClues
+      : clueSource === 'retro'
+        ? retroClues
+        : clueSource === 'air'
+          ? airClues
+          : groundClues
   )
     .slice()
     .sort((a, b) =>
@@ -252,7 +257,13 @@ export default function EvidenceWorkspace({
         : (b.capturedAt ?? '').localeCompare(a.capturedAt ?? '', 'zh-CN', { numeric: true }),
     );
   const clueSourceLabel =
-    clueSource === 'all' ? '全部来源' : clueSource === 'air' ? '无人机识别' : '地面摄像头识别';
+    clueSource === 'all'
+      ? '全部来源'
+      : clueSource === 'retro'
+        ? '回溯抓拍'
+        : clueSource === 'air'
+          ? '无人机识别'
+          : '地面摄像头识别';
   const pending = reading && reading.refreshCount !== alarm.refreshCount;
   const StatusIcon =
     presentation.tone === 'success'
@@ -360,7 +371,10 @@ export default function EvidenceWorkspace({
     if (!target) return;
     const shot: Source = {
       kind: isAirClue(target) ? 'air' : 'ground',
-      title: `${isAirClue(target) ? '无人机识别' : '地面摄像头识别'}抓拍`,
+      title:
+        target.phase === 'retro'
+          ? '回溯抓拍'
+          : `${isAirClue(target) ? '无人机识别' : '地面摄像头识别'}抓拍`,
       name: target.source,
       at: target.capturedAt ?? '未记录',
     };
@@ -369,7 +383,7 @@ export default function EvidenceWorkspace({
     setZoom(true);
   };
   const changeClueSource = (value: string) => {
-    setClueSource(value as 'all' | 'ground' | 'air');
+    setClueSource(value as 'all' | 'ground' | 'air' | 'retro');
     setCluePage(1);
     setActiveClueIndex(undefined);
     setCapture(undefined);
@@ -430,6 +444,7 @@ export default function EvidenceWorkspace({
             { value: 'all', label: '全部 ' + (groundClues.length + airClues.length) },
             { value: 'ground', label: '地面摄像头 ' + groundClues.length },
             { value: 'air', label: '无人机 ' + airClues.length },
+            ...(retroClues.length ? [{ value: 'retro', label: '回溯 ' + retroClues.length }] : []),
           ]}
         />
         {clues.length > 1 && (
@@ -469,7 +484,10 @@ export default function EvidenceWorkspace({
             const frame = t.frame ?? clueIndex + 1;
             const shot: Source = {
               kind: isAirClue(t) ? 'air' : 'ground',
-              title: `${isAirClue(t) ? '无人机识别' : '地面摄像头识别'}抓拍`,
+              title:
+                t.phase === 'retro'
+                  ? '回溯抓拍'
+                  : `${isAirClue(t) ? '无人机识别' : '地面摄像头识别'}抓拍`,
               name: t.source,
               at: t.capturedAt ?? '未记录',
             };
@@ -489,7 +507,12 @@ export default function EvidenceWorkspace({
                     ) : (
                       <VideoCameraOutlined aria-label="地面摄像头" />
                     )}{' '}
-                    {isAirClue(t) ? '无人机识别' : '地面摄像头识别'}，{t.source}
+                    {t.phase === 'retro'
+                      ? '回溯抓拍'
+                      : isAirClue(t)
+                        ? '无人机识别'
+                        : '地面摄像头识别'}
+                    ，{t.source}
                   </span>
                   <time>{shot.at}</time>
                 </span>
@@ -832,7 +855,12 @@ export default function EvidenceWorkspace({
           <div className="clue-detail-summary" aria-live="polite" aria-atomic="true">
             <span>
               {isAirClue(activeClue) ? <SendOutlined /> : <VideoCameraOutlined />}{' '}
-              {isAirClue(activeClue) ? '无人机' : '地面摄像头'}，{activeClue.source}
+              {activeClue.phase === 'retro'
+                ? '回溯抓拍'
+                : isAirClue(activeClue)
+                  ? '无人机'
+                  : '地面摄像头'}
+              ，{activeClue.source}
             </span>
             <time>抓拍于 {activeClue.capturedAt ?? '时间未记录'}</time>
           </div>

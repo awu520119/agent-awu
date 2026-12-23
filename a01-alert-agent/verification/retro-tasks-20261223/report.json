@@ -1,0 +1,22 @@
+[
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "scenario": "查看器回溯任务筛选展开与重置",
+    "emptyReset": true,
+    "keyboardExpandCollapse": true,
+    "errors": []
+  },
+  {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "scenario": "查看器回溯任务筛选展开与重置",
+    "emptyReset": true,
+    "keyboardExpandCollapse": true,
+    "errors": []
+  }
+]

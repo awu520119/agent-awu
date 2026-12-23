@@ -1,7 +1,7 @@
 // 由 sync_project.py 自动生成；不要手改。
 window.NAV_DATA = {
   "projectName": "反无Agent原型查看器",
-  "lastSyncAt": "2026-12-22 15:55:53",
+  "lastSyncAt": "2026-12-23 11:10:01",
   "tree": [
     {
       "id": "dialogue",

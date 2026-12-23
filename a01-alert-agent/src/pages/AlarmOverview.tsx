@@ -9,6 +9,7 @@ import {
 import { Empty } from 'antd';
 import {
   analysisLabels,
+  clockOf,
   cameras,
   flightLabels,
   demoRadius,
@@ -16,7 +17,7 @@ import {
   type Alarm,
   type DemoState,
 } from '../mock/alertAgent';
-import { events, eventTime } from '../mock/eventDetails';
+import { events, eventTime, remoteCoordinatesFor, deviceDetailsFor } from '../mock/eventDetails';
 import CopyValue from '../components/CopyValue';
 import DetailSection from '../components/ui/DetailSection';
 import DeviceInfo from '../components/ui/DeviceInfo';
@@ -29,6 +30,7 @@ import { useState, type ReactNode } from 'react';
 
 export function LowAltitudeTargetInfo({ alarm: a }: { alarm: Alarm }) {
   const base = events.find((e) => e.id === a.id);
+  const device = deviceDetailsFor(a);
   return (
     <details open className="overview-disclosure alarm-information" id="alarm-information">
       <summary className="task-overview-title">
@@ -47,15 +49,15 @@ export function LowAltitudeTargetInfo({ alarm: a }: { alarm: Alarm }) {
           {[
             {
               name: '无人机',
-              model: base?.droneName,
-              sn: base?.droneSn,
+              model: device.droneName,
+              sn: device.droneSn,
               coordinates: a.coordinates,
             },
             {
               name: '遥控器',
-              model: base?.remoteModel,
-              sn: base?.remoteSn,
-              coordinates: base?.remoteCoordinates,
+              model: device.remoteModel,
+              sn: device.remoteSn,
+              coordinates: remoteCoordinatesFor(a),
             },
           ].map((device) => (
             <DeviceInfo key={device.name} {...device} />
@@ -96,20 +98,20 @@ export default function AlarmOverview({
 }) {
   const [expanded, setExpanded] = useState<string[]>([]);
   const view = alarmPresentation(a);
-  const emphasized =
-    !a.completed && !a.verification && (!a.coordinates || a.paused || a.analysis === 'failed');
+  const emphasized = !a.completed && !a.verification && (a.paused || a.analysis === 'failed');
   const target = a.suspiciousTargets?.at(-1);
   const hasMedia = !!a.camera || a.flight === 'onsite';
   const latest = a.refreshedAt ?? a.suspiciousTargets?.at(-1)?.capturedAt;
   const liveFlight = ['pending', 'accepted', 'unknown'].includes(a.flight);
-  const allocation = a.completed && a.taskId ? releaseInfo(state, a) : undefined;
+  const allocation =
+    (a.completed || a.releaseStarted) && a.taskId ? releaseInfo(state, a) : undefined;
   const releasing = !!allocation && !allocation.active && !allocation.done;
   const recordTime = (value: string) =>
     /^\d{1,2}:\d{2}/.test(value) ? eventTime(a).slice(0, 10) + ' ' + value : value;
   const cameraStatus =
     a.completed && !a.taskId
       ? '未执行'
-      : !a.camera && a.coordinates && a.analysis === 'idle'
+      : !a.camera && a.analysis === 'idle'
         ? '无可用摄像头'
         : a.paused && !a.taskId && a.analysis !== 'running'
           ? analysisLabels[a.analysis]
@@ -136,6 +138,7 @@ export default function AlarmOverview({
                 </span>
                 <small className="task-visible-fact">
                   {cameras(a).length} 路摄像头，{a.suspiciousTargets?.length ?? 0} 条近期线索
+                  {a.retro?.clueCount ? `，含 ${a.retro.clueCount} 条回溯` : ''}
                 </small>
               </summary>
               <dl className="detail-fields">
@@ -147,6 +150,25 @@ export default function AlarmOverview({
                 <dd>
                   半径 {a.radius ?? demoRadius} 米，{cameras(a).length} 路摄像头
                 </dd>
+                {a.retro && (
+                  <>
+                    <dt>回溯任务</dt>
+                    <dd>
+                      <CopyValue value={a.retro.id} label="回溯任务编号" />，{a.retro.from}～
+                      {a.retro.to}，{a.retro.clueCount} 条历史线索
+                    </dd>
+                    <dt>实时时段</dt>
+                    <dd>
+                      {clockOf(a.retro.startedAt)}～
+                      {clockOf(a.analysisEndsAt ?? a.retro.analysisEndsAt)}
+                      {a.analysisStopReason === 'timeout'
+                        ? '（已到期停止）'
+                        : a.analysisStopReason === 'early'
+                          ? '（已提前终止）'
+                          : ''}
+                    </dd>
+                  </>
+                )}
                 <dt>摄像头通道</dt>
                 <dd>{cameras(a).join('、') || '未记录'}</dd>
               </dl>

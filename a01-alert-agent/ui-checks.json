@@ -24,6 +24,54 @@
     ]
   },
   {
+    "page": "alert-agent",
+    "name": "西广场告警完整展示无人机及遥控器型号、SN与坐标",
+    "steps": [
+      {
+        "action": "fill",
+        "selector": ".composer textarea",
+        "value": "AL-003"
+      },
+      {
+        "action": "press",
+        "selector": ".composer textarea",
+        "value": "Enter"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-card .device-info[aria-label=\"告警无人机\"]",
+        "value": "116.392614, 39.914238"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-card .device-info[aria-label=\"遥控器\"]",
+        "value": "116.3918, 39.9148",
+        "checkpoint": true
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-card .device-info[aria-label=\"告警无人机\"]",
+        "value": "DJI Mini 4 Pro"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-card .device-info[aria-label=\"告警无人机\"]",
+        "value": "MINI4P-2024-0316"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-card .device-info[aria-label=\"遥控器\"]",
+        "value": "DJI RC 2"
+      },
+      {
+        "action": "text",
+        "selector": ".chat-alert-card .device-info[aria-label=\"遥控器\"]",
+        "value": "RC2-240316",
+        "checkpoint": true
+      }
+    ]
+  },
+  {
     "page": "events",
     "name": "视觉整理保留处置记录键盘路径",
     "steps": [
@@ -93,7 +141,7 @@
       {
         "action": "text",
         "selector": ".activity-list",
-        "value": "开启实时分析"
+        "value": "开启回溯与实时分析"
       },
       {
         "action": "text",
@@ -511,7 +559,7 @@
       {
         "action": "text",
         "selector": ".quick-actions .primary-action",
-        "value": "开启实时分析",
+        "value": "开启周边摄像头分析",
         "checkpoint": true
       },
       {
@@ -896,7 +944,7 @@
       {
         "action": "text",
         "selector": ".quick-actions button:first-child",
-        "value": "开启实时分析",
+        "value": "开启周边摄像头分析",
         "checkpoint": true
       },
       {
@@ -919,7 +967,7 @@
       {
         "action": "click",
         "role": "button",
-        "name": "开启实时分析"
+        "name": "开启周边摄像头分析"
       },
       {
         "action": "text",
@@ -1522,7 +1570,7 @@
       {
         "action": "click",
         "role": "button",
-        "name": "开启实时分析"
+        "name": "开启周边摄像头分析"
       },
       {
         "action": "text",
@@ -1886,7 +1934,7 @@
       {
         "action": "text",
         "selector": ".alarm-dossier",
-        "value": "待设备补充"
+        "value": "116.3918, 39.9148"
       },
       {
         "action": "visible",
@@ -2052,7 +2100,7 @@
       },
       {
         "action": "click",
-        "selector": ".quick-actions button:has-text(\"开启实时分析\")"
+        "selector": ".quick-actions button:has-text(\"开启周边摄像头分析\")"
       },
       {
         "action": "click",
@@ -2224,7 +2272,7 @@
       },
       {
         "action": "visible",
-        "selector": ".quick-actions button:has-text(\"开启实时分析\")"
+        "selector": ".quick-actions button:has-text(\"开启周边摄像头分析\")"
       },
       {
         "action": "count",
@@ -2299,7 +2347,7 @@
       },
       {
         "action": "click",
-        "selector": ".quick-actions button:has-text(\"开启实时分析\")"
+        "selector": ".quick-actions button:has-text(\"开启周边摄像头分析\")"
       },
       {
         "action": "fill",
@@ -3279,7 +3327,7 @@
       {
         "action": "click",
         "role": "button",
-        "name": "开启实时分析"
+        "name": "开启周边摄像头分析"
       },
       {
         "action": "visible",
@@ -3314,7 +3362,7 @@
       {
         "action": "click",
         "role": "button",
-        "name": "开启实时分析"
+        "name": "开启周边摄像头分析"
       },
       {
         "action": "click",
@@ -4591,7 +4639,7 @@
       {
         "action": "text",
         "selector": ".quick-actions-wrap",
-        "value": "开启实时分析"
+        "value": "开启周边摄像头分析"
       },
       {
         "action": "text",
@@ -4796,6 +4844,53 @@
         "action": "text",
         "selector": ".finding-source",
         "value": "无人机识别"
+      }
+    ]
+  },
+  {
+    "page": "tasks",
+    "name": "查看器回溯任务筛选展开与重置",
+    "steps": [
+      {
+        "action": "text",
+        "selector": ".task-center",
+        "value": "回溯任务"
+      },
+      {
+        "action": "click",
+        "selector": "[aria-label=\"任务类型\"]"
+      },
+      {
+        "action": "click",
+        "selector": ".ant-select-item-option[title=\"回溯任务\"]"
+      },
+      {
+        "action": "count",
+        "selector": ".job-table .ant-table-row",
+        "value": 1
+      },
+      {
+        "action": "click",
+        "selector": ".job-toggle"
+      },
+      {
+        "action": "text",
+        "selector": ".task-compact-progress",
+        "value": "回溯 13:42～14:12 完成，发现 4 条历史线索",
+        "checkpoint": true
+      },
+      {
+        "action": "text",
+        "selector": ".task-compact-progress",
+        "value": "HS-021"
+      },
+      {
+        "action": "click",
+        "selector": ".task-center button:has-text(\"重置\")"
+      },
+      {
+        "action": "hidden",
+        "selector": ".task-progress-popover"
       }
     ]
   }

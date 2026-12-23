@@ -7,7 +7,7 @@ import StatusTag from '../components/ui/StatusTag';
 import { useTablePagination } from '../components/ui/useTablePagination';
 import { useTableScroll } from '../components/ui/useTableScroll';
 import dayjs from 'dayjs';
-import { events, eventTime } from '../mock/eventDetails';
+import { eventTime, remoteCoordinatesFor, deviceDetailsFor } from '../mock/eventDetails';
 import { alarmLabel, drones, inboxStatus, type Alarm, type DemoState } from '../mock/alertAgent';
 import './structural-page.css';
 
@@ -143,7 +143,7 @@ export function AlarmInbox({
   const tableScroll = useTableScroll();
   const all = Object.values(state.alarms).filter((a) => !a.hidden);
   const filtered = all.filter((a) => {
-    const source = events.find((e) => e.id === a.id);
+    const source = deviceDetailsFor(a);
     const text = [
       a.id,
       a.area,
@@ -263,12 +263,12 @@ export function AlarmInbox({
                 title: '告警无人机',
                 width: 212,
                 render: (_, a) => {
-                  const source = events.find((e) => e.id === a.id);
+                  const source = deviceDetailsFor(a);
                   return (
                     <div>
-                      <strong>{source?.droneName || '未识别'}</strong>
-                      <small>坐标 {a.coordinates || '待补充'}</small>
-                      <small>SN {source?.droneSn || '待补充'}</small>
+                      <strong>{source?.droneName}</strong>
+                      <small>坐标 {a.coordinates}</small>
+                      <small>SN {source?.droneSn}</small>
                     </div>
                   );
                 },
@@ -277,12 +277,12 @@ export function AlarmInbox({
                 title: '遥控器',
                 width: 224,
                 render: (_, a) => {
-                  const source = events.find((e) => e.id === a.id);
+                  const source = deviceDetailsFor(a);
                   return (
                     <div>
-                      <strong>{source?.remoteModel || '未识别'}</strong>
-                      <small>坐标 {source?.remoteCoordinates || '待补充'}</small>
-                      <small>SN {source?.remoteSn || '待补充'}</small>
+                      <strong>{source?.remoteModel}</strong>
+                      <small>坐标 {remoteCoordinatesFor(a)}</small>
+                      <small>SN {source?.remoteSn}</small>
                     </div>
                   );
                 },
